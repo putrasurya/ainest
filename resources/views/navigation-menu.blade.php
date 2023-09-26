@@ -94,8 +94,19 @@
 
                         <x-slot name="content">
                             <!-- Account Management -->
-                            <div class="block px-4 py-2 text-xs text-gray-400">
-                                {{ __('Manage Account') }}
+                            <div class="block px-4 py-2">
+                                <div class="flex items-center">
+                                    @if (Laravel\Jetstream\Jetstream::managesProfilePhotos())
+                                        <div class="shrink-0 mr-3">
+                                            <img class="h-10 w-10 rounded-full object-cover" src="{{ Auth::user()->profile_photo_url }}" alt="{{ Auth::user()->name }}" />
+                                        </div>
+                                    @endif
+
+                                    <div>
+                                        <div class="font-medium text-sm text-gray-800 dark:text-gray-200 whitespace-nowrap">{{ Auth::user()->name }}</div>
+                                        <div class="font-medium text-xs text-gray-500">{{ '@'.Auth::user()->username }}</div>
+                                    </div>
+                                </div>
                             </div>
 
                             <x-dropdown-link href="{{ route('profile.show') }}">
@@ -155,7 +166,7 @@
 
                 <div>
                     <div class="font-medium text-base text-gray-800 dark:text-gray-200">{{ Auth::user()->name }}</div>
-                    <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
+                    <div class="font-medium text-sm text-gray-500">{{ '@'.Auth::user()->username }}</div>
                 </div>
             </div>
 
