@@ -26,3 +26,5 @@ Route::middleware([
         return view('dashboard');
     })->name('dashboard');
 });
+
+Route::get('/prompt/create', \App\Livewire\Prompt\CreatePrompt::class)->name('prompt.create');
