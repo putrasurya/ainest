@@ -12,30 +12,36 @@ class PromptPolicy
 
     public function viewAny(User $user): bool
     {
-
+        return false;
     }
 
     public function view(User $user, Prompt $prompt): bool
     {
+        return false;
     }
 
     public function create(User $user): bool
     {
+        return false;
     }
 
     public function update(User $user, Prompt $prompt): bool
     {
+        return $prompt->user()->is($user);
     }
 
     public function delete(User $user, Prompt $prompt): bool
     {
+        return false;
     }
 
     public function restore(User $user, Prompt $prompt): bool
     {
+        return false;
     }
 
     public function forceDelete(User $user, Prompt $prompt): bool
     {
+        return false;
     }
 }

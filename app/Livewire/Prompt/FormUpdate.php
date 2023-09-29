@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Livewire\Prompt;
+
+use App\Livewire\Forms\PromptEditorForm;
+use App\Models\Prompt;
+use Livewire\Attributes\Layout;
+use Livewire\Attributes\Rule;
+use Livewire\Component;
+
+class FormUpdate extends Component
+{
+    public PromptEditorForm $form;
+    public Prompt $prompt;
+    public string $title = 'Update Prompt';
+
+    public function mount($id): void
+    {
+        $this->prompt = Prompt::find($id);
+        $this->form->setPrompt($this->prompt);
+    }
+
+    public function add_input(): void
+    {
+        $this->form->add_input();
+    }
+
+    public function remove_input($index): void
+    {
+        $this->form->remove_input($index);
+    }
+
+    public function save(): void
+    {
+        $this->authorize('update', $this->prompt);
+        $this->form->update();
+    }
+
+    #[Layout('layouts.app')]
+    public function render(): \Illuminate\Contracts\View\View|\Illuminate\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\Foundation\Application
+    {
+        return view('livewire.prompt.form');
+    }
+}

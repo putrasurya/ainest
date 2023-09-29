@@ -1,0 +1,92 @@
+<div class="flex flex-row flex-wrap rounded-2xl relative {{ $detail ? '-mt-1' : 'hover:bg-slate-200 bg-white' }} {{ $class }}">
+
+    <section class="self-start flex flex-col flex-grow">
+        <div class="flex justify-between items-center px-3 pt-3 self-start w-full">
+            @if ($detail)
+                <div href="/u/{{ $user->username }}" class="flex gap-3.5 items-center">
+                    <a href="/u/{{ $user->username }}" class="flex gap-2 items-centerß group">
+                        <figure class="rounded-full overflow-hidden inline-block h-14 w-14"><img alt="profile photo" class="w-full" src="{{ $user->profile_photo_url }}" /></figure>
+                    </a>
+                    <div class="flex flex-col gap-2 flex-grow">
+                        <a href="/u/{{ $user->username }}" class="flex gap-2 items-center group">
+                            <span class="block group-hover:text-blue-400 font-semibold">{{ $user->username }}</span>
+                        </a>
+                        <button class="self-start text-sm py-0.5 px-3 bg-slate-200 rounded-md">Follow</button>
+                    </div>
+                </div>
+            @endif
+
+            @if (!$detail)
+                <div class="flex justify-between w-full items-start">
+                    <a href="/u/{{ $user->username }}" class="flex gap-2 items-center group flex-grow">
+                        <figure class="rounded-full overflow-hidden inline-block h-7 w-7"><img alt="profile photo" class="w-full" src="{{ $user->profile_photo_url }}" /></figure>
+                        <span class="text-sm text-slate-400 group-hover:text-blue-400 group-hover:font-semibold">{{ $user->username }}</span>
+                    </a>
+
+                    @if (Auth::user()->is($user))
+                        <a href="/prompt/update/{{ $prompt->id }}" class="text-slate-500 hover:text-blue-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="20" fill="currentColor"><path d="M5.72 14.456l1.761-.508 10.603-10.73a.456.456 0 0 0-.003-.64l-.635-.642a.443.443 0 0 0-.632-.003L6.239 12.635l-.52 1.82zM18.703.664l.635.643c.876.887.884 2.318.016 3.196L8.428 15.561l-3.764 1.084a.901.901 0 0 1-1.11-.623.915.915 0 0 1-.002-.506l1.095-3.84L15.544.647a2.215 2.215 0 0 1 3.159.016zM7.184 1.817c.496 0 .898.407.898.909a.903.903 0 0 1-.898.909H3.592c-.992 0-1.796.814-1.796 1.817v10.906c0 1.004.804 1.818 1.796 1.818h10.776c.992 0 1.797-.814 1.797-1.818v-3.635c0-.502.402-.909.898-.909s.898.407.898.91v3.634c0 2.008-1.609 3.636-3.593 3.636H3.592C1.608 19.994 0 18.366 0 16.358V5.452c0-2.007 1.608-3.635 3.592-3.635h3.592z"></path></svg>
+                        </a>
+                    @endif
+                </div>
+            @endif
+
+            @if($detail)
+                <button class="flex items-center gap-1 mr-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -4 24 24" width="25" fill="currentColor"><path d="M3.636 7.208L10 13.572l6.364-6.364a3 3 0 1 0-4.243-4.243L10 5.086l-2.121-2.12a3 3 0 0 0-4.243 4.242zM9.293 1.55l.707.707.707-.707a5 5 0 1 1 7.071 7.071l-7.07 7.071a1 1 0 0 1-1.415 0l-7.071-7.07a5 5 0 1 1 7.07-7.071z"></path></svg>
+                    <span class="text-lg">23</span>
+                </button>
+            @endif
+        </div>
+
+        @if (!$detail)
+            <a href="/prompt/{{ $prompt->id }}" class="group px-3 py-2 w-full grow">
+                <h4 class="mt-0 leading-5 text-slate-600 font-semibold group-hover:text-blue-400 line-clamp-3">{{ $prompt->title }}</h4>
+            </a>
+        @endif
+    </section>
+
+    @if($detail)
+        <div class="px-3 py-2">
+            <h4 class="leading-7 text-slate-600 font-semibold text-lg mb-3 mt-3 block">{{ $prompt->title }}</h4>
+            <div class="mb-3 text-slate-600" id="prompt-description">{!! $prompt->description !!}</div>
+            <time class="text-sm text-slate-400">
+                <span>23 Sep</span>
+                <span class="mx-1">•</span>
+                <span>789 times used</span>
+            </time>
+        </div>
+    @endif
+
+    <section class="self-end">
+        <div class="px-3 pb-3 text-slate-400 {{ $detail ? 'text-base flex flex-col mt-2' : 'text-sm' }}">
+            <a href="">#facebook</a>
+            <a href="">#animals</a>
+            <a href="">#totoro</a>
+            <a href="">#fun</a>
+            <a href="">#onepiece</a>
+            <a href="">#nakama</a>
+        </div>
+
+        @if (!$detail)
+            <footer class="px-3 pb-3 flex justify-between">
+                <button class="flex items-center gap-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -4 24 24" width="18" fill="currentColor"><path d="M3.636 7.208L10 13.572l6.364-6.364a3 3 0 1 0-4.243-4.243L10 5.086l-2.121-2.12a3 3 0 0 0-4.243 4.242zM9.293 1.55l.707.707.707-.707a5 5 0 1 1 7.071 7.071l-7.07 7.071a1 1 0 0 1-1.415 0l-7.071-7.07a5 5 0 1 1 7.07-7.071z"></path></svg>
+                    <span class="text-sm">23</span>
+                </button>
+
+                <time class="text-sm text-slate-400">
+                    <span>789 used</span>
+                </time>
+            </footer>
+        @endif
+    </section>
+
+    <style>
+        #prompt-description p:empty {
+            display: block;
+            height: 1rem;
+        }
+    </style>
+</div>
+

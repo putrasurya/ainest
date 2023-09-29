@@ -18,6 +18,9 @@
                     <x-nav-link href="{{ route('prompt.create') }}" :active="request()->routeIs('prompt.create')">
                         {{ __('Create Prompt') }}
                     </x-nav-link>
+                    <x-nav-link href="{{ route('app.collections') }}" :active="request()->routeIs('app.collections')">
+                        {{ __('Collections') }}
+                    </x-nav-link>
                 </div>
             </div>
 
@@ -158,6 +161,9 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link href="{{ route('prompt.create') }}" :active="request()->routeIs('prompt.create')">
                 {{ __('Create Prompt') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link href="{{ route('app.collections') }}" :active="request()->routeIs('app.collections')">
+                {{ __('Collections') }}
             </x-responsive-nav-link>
         </div>
 

@@ -10,12 +10,17 @@ return new class extends Migration {
         Schema::create('prompts', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('description');
-            $table->string('editor');
+            $table->text('description');
+            $table->text('prompt');
             $table->json('input_name')->nullable();
             $table->json('input_label')->nullable();
             $table->softDeletes();
             $table->timestamps();
+
+            $table->foreignId('user_id')
+                ->constrained()
+                ->cascadeOnDelete()
+                ->cascadeOnUpdate();
         });
     }
 
