@@ -1,9 +1,9 @@
 <div class="flex flex-row flex-wrap rounded-2xl relative {{ $detail ? '-mt-1' : 'hover:bg-slate-200 bg-white' }} {{ $class }}">
 
-    <section class="self-start flex flex-col flex-grow">
+    <section class="self-start flex flex-col flex-grow w-full">
         <div class="flex justify-between items-center px-3 pt-3 self-start w-full">
             @if ($detail)
-                <div href="/u/{{ $user->username }}" class="flex gap-3.5 items-center">
+                <div href="/u/{{ $user->username }}" class="flex gap-3.5 items-center flex-grow">
                     <a href="/u/{{ $user->username }}" class="flex gap-2 items-centerß group">
                         <figure class="rounded-full overflow-hidden inline-block h-14 w-14"><img alt="profile photo" class="w-full" src="{{ $user->profile_photo_url }}" /></figure>
                     </a>
@@ -32,10 +32,7 @@
             @endif
 
             @if($detail)
-                <button class="flex items-center gap-1 mr-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -4 24 24" width="25" fill="currentColor"><path d="M3.636 7.208L10 13.572l6.364-6.364a3 3 0 1 0-4.243-4.243L10 5.086l-2.121-2.12a3 3 0 0 0-4.243 4.242zM9.293 1.55l.707.707.707-.707a5 5 0 1 1 7.071 7.071l-7.07 7.071a1 1 0 0 1-1.415 0l-7.071-7.07a5 5 0 1 1 7.07-7.071z"></path></svg>
-                    <span class="text-lg">23</span>
-                </button>
+                <livewire:prompt.button-favorite :prompt="$prompt" :count="$prompt->prompt_favorite_count" size="25" />
             @endif
         </div>
 
@@ -47,7 +44,7 @@
     </section>
 
     @if($detail)
-        <div class="px-3 py-2">
+        <div class="px-3 py-2 w-full">
             <h4 class="leading-7 text-slate-600 font-semibold text-lg mb-3 mt-3 block">{{ $prompt->title }}</h4>
             <div class="mb-3 text-slate-600" id="prompt-description">{!! $prompt->description !!}</div>
             <time class="text-sm text-slate-400">
@@ -70,10 +67,7 @@
 
         @if (!$detail)
             <footer class="px-3 pb-3 flex justify-between">
-                <button class="flex items-center gap-1">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -4 24 24" width="18" fill="currentColor"><path d="M3.636 7.208L10 13.572l6.364-6.364a3 3 0 1 0-4.243-4.243L10 5.086l-2.121-2.12a3 3 0 0 0-4.243 4.242zM9.293 1.55l.707.707.707-.707a5 5 0 1 1 7.071 7.071l-7.07 7.071a1 1 0 0 1-1.415 0l-7.071-7.07a5 5 0 1 1 7.07-7.071z"></path></svg>
-                    <span class="text-sm">23</span>
-                </button>
+                <livewire:prompt.button-favorite :prompt="$prompt" :count="$prompt->prompt_favorite_count" size="18" />
 
                 <time class="text-sm text-slate-400">
                     <span>789 used</span>

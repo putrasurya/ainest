@@ -28,4 +28,9 @@ class Prompt extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function prompt_favorite()
+    {
+        return $this->hasMany(PromptFavorite::class);
+    }
 }

@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
@@ -61,8 +62,13 @@ class User extends Authenticatable
         'profile_photo_url',
     ];
 
-    public function prompt() : HasMany
+    public function prompts(): HasMany
     {
         return $this->hasMany(Prompt::class);
+    }
+
+    public function prompt_favorites(): BelongsToMany
+    {
+        return $this->belongsToMany(Prompt::class, (new PromptFavorite)->getTable());
     }
 }

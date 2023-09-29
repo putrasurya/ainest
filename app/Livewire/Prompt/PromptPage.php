@@ -3,6 +3,7 @@
 namespace App\Livewire\Prompt;
 
 use App\Models\Prompt;
+use App\Models\PromptFavorite;
 use Illuminate\Support\Facades\Route;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
@@ -21,14 +22,15 @@ class PromptPage extends Component
     public bool $is_page_result = false;
     public bool $is_page_discussion = false;
 
-    public function mount()
+    public function mount(): void
     {
         $this->determine_current_page();
         // find and set prompt and author
         $this->prompt = Prompt::findOrFail($this->id);
+        $this->prompt->loadCount((new PromptFavorite)->getTable());
     }
 
-    public function determine_current_page()
+    public function determine_current_page(): void
     {
         $this->is_page_index = 'prompt.page' === Route::currentRouteName();
         $this->is_page_history = 'prompt.page.history' === Route::currentRouteName();
@@ -37,7 +39,7 @@ class PromptPage extends Component
     }
 
     #[Layout('layouts.app')]
-    public function render()
+    public function render(): \Illuminate\Contracts\View\View|\Illuminate\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\Foundation\Application
     {
         return view('livewire.prompt.prompt-page');
     }

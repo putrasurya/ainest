@@ -14,7 +14,7 @@
 
     <section class="px-7 pb-10 grid grid-cols-4 gap-5">
         <h2 class="col-span-4">Favorite Prompts</h2>
-        @foreach($prompts as $prompt)
+        @foreach($prompt_favorites as $prompt)
             <livewire:prompt.card :prompt="$prompt" class="col-span-1" />
         @endforeach
     </section>
