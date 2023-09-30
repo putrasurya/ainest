@@ -3,8 +3,8 @@
      wire:ignore
     {{ $attributes->whereDoesntStartWith(['wire:model', 'placeholder']) }}
 >
-    <div class="bg-white focus-within:ring-slate-300 focus-within:ring-2 p-2 rounded-lg">
-        <div x-ref="editor" class="tiptap-wysiwyg-editor-small pb-3.5 pt-2 px-2 bg-white border-white rounded-b-lg rounded-r-lg" placeholder="write your comment here"></div>
+    <div class="focus-within:ring-slate-300 focus-within:ring-2 ring-1 ring-slate-200 p-2 rounded-lg">
+        <div x-ref="editor" class="tiptap-wysiwyg-editor-small pb-3.5 pt-2 px-2 rounded-b-lg rounded-r-lg" placeholder="write your comment here"></div>
 
         <template x-if="editor">
             <footer class="flex justify-between">

@@ -20,7 +20,7 @@
     <body class="font-sans antialiased text-slate-700">
         <x-banner />
 
-        <div class="min-h-screen bg-slate-50 dark:bg-gray-900">
+        <div class="min-h-screen bg-slate-200 dark:bg-gray-900">
             @livewire('navigation-menu')
 
             <!-- Page Heading -->

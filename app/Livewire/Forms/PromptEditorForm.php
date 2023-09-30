@@ -36,14 +36,12 @@ class PromptEditorForm extends Form
         $this->input_label = array_values($this->input_label);
     }
 
-    public function store(): void
+    public function store(): Prompt
     {
-        auth()
+        return auth()
             ->user()
-            ->prompt()
+            ->prompts()
             ->create($this->validate());
-
-        $this->reset();
     }
 
     public function update(): void

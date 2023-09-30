@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Prompt extends Model
@@ -29,8 +30,13 @@ class Prompt extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function prompt_favorite()
+    public function prompt_favorite(): HasMany
     {
         return $this->hasMany(PromptFavorite::class);
+    }
+
+    public function discussions(): HasMany
+    {
+        return $this->hasMany(PromptDiscussion::class)->whereNull('parent_id');
     }
 }

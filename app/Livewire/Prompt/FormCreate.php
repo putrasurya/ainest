@@ -24,7 +24,8 @@ class FormCreate extends Component
 
     public function save(): void
     {
-        $this->form->store();
+        $prompt = $this->form->store();
+        redirect()->route('prompt.update', $prompt->id);
     }
 
     #[Layout('layouts.app')]

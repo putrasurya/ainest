@@ -32,7 +32,7 @@
             @endif
 
             @if($detail)
-                <livewire:prompt.button-favorite :prompt="$prompt" :count="$prompt->prompt_favorite_count" size="25" />
+                <livewire:prompt.button-favorite :prompt="$prompt" :count="$prompt->prompt_favorite_count" size="28" />
             @endif
         </div>
 
@@ -66,8 +66,8 @@
         </div>
 
         @if (!$detail)
-            <footer class="px-3 pb-3 flex justify-between">
-                <livewire:prompt.button-favorite :prompt="$prompt" :count="$prompt->prompt_favorite_count" size="18" />
+            <footer class="px-3 pb-3 flex justify-between items-end">
+                <livewire:prompt.button-favorite :prompt="$prompt" :count="$prompt->prompt_favorite_count" size="24" />
 
                 <time class="text-sm text-slate-400">
                     <span>789 used</span>
