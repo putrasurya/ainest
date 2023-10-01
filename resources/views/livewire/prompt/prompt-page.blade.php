@@ -6,9 +6,9 @@
             </h2>
 
             <nav class="flex gap-8">
-                <a href="/prompt/{{ $prompt->id }}" class="{{ $is_page_index ? 'border-b-4 border-gray-200' : 'text-slate-600' }}">Use Prompt</a>
-                <a href="/prompt/{{ $prompt->id }}/history" class="{{ $is_page_history || $is_page_result ? 'border-b-4 border-gray-200' : 'text-slate-600' }}">History</a>
-                <a href="/prompt/{{ $prompt->id }}/discussion" class="{{ $is_page_discussion ? 'border-b-4 border-gray-200' : 'text-slate-600' }}">Discussion</a>
+                <a wire:navigate href="/prompt/{{ $prompt->id }}" class="{{ $is_page_index ? 'border-b-4 border-cyan-500' : 'text-slate-600' }}">Use Prompt</a>
+                <a wire:navigate href="/prompt/{{ $prompt->id }}/history" class="{{ $is_page_history || $is_page_result ? 'border-b-4 border-cyan-500' : 'text-slate-600' }}">History</a>
+                <a wire:navigate href="/prompt/{{ $prompt->id }}/discussion" class="{{ $is_page_discussion ? 'border-b-4 border-cyan-500' : 'text-slate-600' }}">Discussion</a>
             </nav>
         </div>
     </x-slot>
@@ -24,7 +24,7 @@
             @endif
 
             @if ($is_page_result)
-                <livewire:prompt.prompt-result :prompt="$prompt" />
+                <livewire:prompt.prompt-result :prompt="$prompt" :result_id="$result_id" />
             @endif
 
             @if ($is_page_history)

@@ -2,17 +2,59 @@
 
 namespace App\Livewire\Prompt;
 
-use App\Models\Prompt;
+use App\Actions\GenerateOpenAICompletion;
+use App\Models;
 use Livewire\Component;
+use OpenAI\Laravel\Facades\OpenAI;
 
 class PromptUse extends Component
 {
     // component param
-    public Prompt $prompt;
+    public Models\Prompt $prompt;
 
-    public function mock_result()
+    public array $user_input = [];
+    public array $user_input_log = [];
+
+    public function mount(): void
     {
-        return redirect('/prompt/'.$this->prompt->id.'/history/1');
+        $this->user_input = $this->prompt->empty_user_input;
+        $this->user_input_log = $this->prompt->empty_user_input_log;
+    }
+
+    public function mock_result(): void
+    {
+        $validator = validator()->make($this->user_input,
+            ['*' => 'required'],
+            ['*' => 'This field is required']
+        );
+
+        if ($validator->fails()) {
+            $this->setErrorBag($validator->messages());
+            return;
+        }
+
+        $this->user_input_log = array_combine(
+            array_keys($this->user_input_log),
+            array_values($this->user_input)
+        );
+
+        $response = app(GenerateOpenAICompletion::class)($this->prompt, $this->user_input);
+
+        $result = new Models\PromptResult;
+        $result->gpt_model = $response->model;
+        $result->result = $response->result;
+        $result->total_words = str()->wordCount($response->result);
+        $result->total_tokens = $response->totalTokens;
+        $result->tokens_prompt = $response->promptTokens;
+        $result->tokens_completion = $response->completionTokens;
+        $result->completion_finish_reason = $response->lastFinishReason;
+        $result->user_input_log = $this->user_input_log;
+        $result->user_id = auth()->id();
+        $result->prompt_id = $this->prompt->id;
+
+        $result->save();
+
+        redirect()->route('prompt.page.result', ['id' => $this->prompt->id, 'result_id' => $result->id]);
     }
 
     public function render()

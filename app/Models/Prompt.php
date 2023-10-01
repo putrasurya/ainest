@@ -2,15 +2,22 @@
 
 namespace App\Models;
 
+use App\Models\Traits\HasOpenAI;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
+use OpenAI\Laravel\Facades\OpenAI;
+use OpenAI\Responses\Completions;
 
 class Prompt extends Model
 {
-    use SoftDeletes, HasFactory;
+    use SoftDeletes;
+    use HasFactory;
+//    use HasOpenAI;
 
     protected $fillable = [
         'title',
@@ -38,5 +45,25 @@ class Prompt extends Model
     public function discussions(): HasMany
     {
         return $this->hasMany(PromptDiscussion::class)->whereNull('parent_id');
+    }
+
+    public function histories()
+    {
+        return $this->hasMany(PromptResult::class)->latest();
+    }
+
+    public function hasHistory($user_id)
+    {
+        return $this->hasMany(PromptResult::class)->where('user_id', $user_id)->exists();
+    }
+
+    public function emptyUserInput(): Attribute
+    {
+        return Attribute::get(fn () => array_fill_keys($this->input_name, ''));
+    }
+
+    public function emptyUserInputLog(): Attribute
+    {
+        return Attribute::get(fn () => array_fill_keys($this->input_label, ''));
     }
 }

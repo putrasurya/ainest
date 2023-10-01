@@ -18,12 +18,12 @@
             <x-slot name="form">
                     <div class="col-span-6">
                         <x-label value="{{ __('Prompt Title') }}" />
-                        <x-input wire:model="form.title" type="text" class="mt-1 block w-full" autocomplete="prompt_title" />
+                        <x-input wire:model="form.title" type="text" class="mt-1 block w-full" />
                         <x-input-error for="form.title" class="mt-2" />
                     </div>
                     <div class="col-span-6">
                         <x-label value="{{ __('Prompt Description') }}" />
-                        <x-editor-small wire:model="form.description" class="mt-1" />
+                        <x-editor-small wire:model="form.description" class="mt-1 bg-white rounded-md" />
                         <x-input-error for="form.description" class="mt-2" />
                     </div>
             </x-slot>
@@ -54,12 +54,12 @@
                             <div class="flex gap-4 flex-col flex-grow">
                                 <div>
                                     <x-label value="{{ __('Name') }}" />
-                                    <x-input-secondary wire:model="form.input_name.{{ $index }}" type="text" class="mt-1 block w-full max-w-xs" autocomplete="input_name" />
+                                    <x-input-secondary wire:model="form.input_name.{{ $index }}" type="text" class="mt-1 block w-full max-w-xs" />
                                     <x-input-error for="form.input_name.{{ $index }}" class="mt-2" />
                                 </div>
                                 <div>
                                     <x-label value="{{ __('Label') }}" />
-                                    <x-input-secondary wire:model="form.input_label.{{ $index }}" type="text" class="mt-1 block w-full" autocomplete="input_label" />
+                                    <x-input-secondary wire:model="form.input_label.{{ $index }}" type="text" class="mt-1 block w-full" />
                                     <x-input-error for="form.input_label.{{ $index }}" class="mt-2" />
                                 </div>
                             </div>

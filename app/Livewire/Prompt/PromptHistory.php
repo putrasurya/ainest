@@ -4,6 +4,7 @@ namespace App\Livewire\Prompt;
 
 use App\Models\Prompt;
 use Livewire\Component;
+use App\Models;
 
 class PromptHistory extends Component
 {

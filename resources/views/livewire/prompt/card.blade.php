@@ -1,4 +1,4 @@
-<div class="flex flex-row flex-wrap rounded-2xl relative {{ $detail ? '-mt-1' : 'hover:bg-slate-200 bg-white' }} {{ $class }}">
+<div class="flex flex-row flex-wrap rounded-2xl relative {{ $detail ? 'bg-white p-3' : 'hover:ring-cyan-500 hover:ring-2 bg-white' }} {{ $class }}">
 
     <section class="self-start flex flex-col flex-grow w-full">
         <div class="flex justify-between items-center px-3 pt-3 self-start w-full">
@@ -11,7 +11,7 @@
                         <a href="/u/{{ $user->username }}" class="flex gap-2 items-center group">
                             <span class="block group-hover:text-blue-400 font-semibold">{{ $user->username }}</span>
                         </a>
-                        <button class="self-start text-sm py-0.5 px-3 bg-slate-200 rounded-md">Follow</button>
+                        <button class="self-start text-sm py-0.5 px-3 bg-slate-200 text-slate-800 rounded-md">Follow</button>
                     </div>
                 </div>
             @endif

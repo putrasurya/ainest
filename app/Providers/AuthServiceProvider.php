@@ -4,6 +4,8 @@ namespace App\Providers;
 
 // use Illuminate\Support\Facades\Gate;
 use App\Models\Prompt;
+use App\Models\PromptResult;
+use App\Policies\PromptHistoryPolicy;
 use App\Policies\PromptPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 
@@ -17,6 +19,7 @@ class AuthServiceProvider extends ServiceProvider
     protected $policies = [
         //
         Prompt::class => PromptPolicy::class,
+        PromptResult::class => PromptHistoryPolicy::class,
     ];
 
     /**

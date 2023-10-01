@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 
 class CustomValidationServiceProvider extends ServiceProvider
 {
@@ -11,18 +13,7 @@ class CustomValidationServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        Validator::extend('array_size_match', function ($attribute, $value, $parameters, $validator) {
-            // $attribute is the name of the attribute being validated
-            // $value is the value of the attribute
-            // $parameters contains the validation rule parameters (none in this case)
-            // $validator is the validator instance
-
-            // Get the other field to compare
-            $otherField = $parameters[0];
-
-            // Check if the sizes of the two arrays match
-            return count($value) === count($validator->getData()[$otherField]);
-        });
+        //
     }
 
     /**
@@ -30,6 +21,23 @@ class CustomValidationServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        /// to validate if array A has equivalent size with array B, example of usage:
+        /// 'field_A' => 'array_size_match:field_B'
+        ///
+        Validator::extend('array_size_match', function ($attribute, $field_A, $parameters, $validator) {
+            $field_B = data_get($validator->getData(), $parameters[0]);
+            return count($field_A) === count($field_B);
+        });
+
+        /// to validate if array values is all unique, example of usage:
+        /// 'field' => 'array_unique'
+        ///
+        Validator::extend('array_unique', function ($attribute, $value) {
+            return count($value) === count(array_unique($value));
+        });
+
+        Validator::replacer('array_unique', function ($message, $attribute) {
+            return str_replace(':attribute', $attribute, 'Each :attribute must be unique.');
+        });
     }
 }

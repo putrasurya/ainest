@@ -15,6 +15,7 @@ class PromptPage extends Component
 
     // route param
     public string $id;
+    public string $result_id;
 
     // assign inside
     public bool $is_page_index = false;

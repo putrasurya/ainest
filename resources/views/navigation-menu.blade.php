@@ -21,6 +21,9 @@
                     <x-nav-link href="{{ route('app.collections') }}" :active="request()->routeIs('app.collections')">
                         {{ __('Collections') }}
                     </x-nav-link>
+                    <x-nav-link href="{{ route('workbook') }}" :active="request()->routeIs('workbook')">
+                        {{ __('Workbook') }}
+                    </x-nav-link>
                 </div>
             </div>
 

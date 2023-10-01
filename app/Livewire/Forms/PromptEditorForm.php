@@ -12,13 +12,18 @@ class PromptEditorForm extends Form
 
     #[Rule('required|max:100')]
     public string $title = '';
+
     #[Rule('required|max:3000')]
     public string $description = '';
+
     #[Rule('required|max:5000')]
     public string $prompt = '';
 
-    #[Rule(['form.input_name.*' => 'required|alpha_dash|max:15'])]
+    #[Rule(['form.input_name' => 'array_unique'])]
+    #[Rule(['form.input_name.*' => 'required|alpha_dash|max:25'])]
     public array $input_name = [''];
+
+    #[Rule(['form.input_label' => 'array_size_match:form.input_name'])]
     #[Rule(['form.input_label.*' => 'required|max:80'])]
     public array $input_label = [''];
 

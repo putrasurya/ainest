@@ -1,29 +1,41 @@
 <div>
     <header class="flex justify-between items-center">
-        <a href="/prompt/{{ $prompt->id }}/history" class="text-md flex items-center gap-1">
+        <a wire:navigate href="/prompt/{{ $prompt->id }}/history" class="text-md flex items-center gap-1 hover:text-cyan-600">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 24 24" width="27" fill="currentColor"><path d="M3.414 7.657l3.95 3.95A1 1 0 0 1 5.95 13.02L.293 7.364a.997.997 0 0 1 0-1.414L5.95.293a1 1 0 1 1 1.414 1.414l-3.95 3.95H13a1 1 0 0 1 0 2H3.414z"></path></svg>
             <span>History</span>
         </a>
 
         <div class="flex gap-7 items-end">
-            <button class="text-md flex items-center gap-1">
+            <button class="text-md flex items-center gap-1 hover:text-cyan-600">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -2 24 24" width="20" fill="currentColor"><path d="M3 0h10a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3zm0 2a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1H3zm2 1h6a1 1 0 0 1 0 2H5a1 1 0 1 1 0-2zm0 12h2a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2zm0-4h6a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2zm0-4h6a1 1 0 0 1 0 2H5a1 1 0 1 1 0-2z"></path></svg>
                 <span>Save to Workbook</span>
             </button>
 
-            <button class="text-md flex items-center gap-1">
+            <button class="text-md flex items-center gap-1 hover:text-cyan-600">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -2 24 24" width="20" fill="currentColor"><path d="M6 15H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3h3l3 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-3zm0-2V7a2 2 0 0 1 2-2h2V2H2v11h4zm8.172-6H8v11h8V8.828L14.172 7z"></path></svg>
                 <span>Copy</span>
             </button>
         </div>
     </header>
 
-    <x-editor-large wire:model="result" class="mt-5">
+    <x-editor-large wire:model="result_content" class="mt-5">
         <x-slot name="buttons">
             <span class="text-slate-400 flex items-center gap-1">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M11 9h4a1 1 0 0 1 0 2h-5a1 1 0 0 1-1-1V4a1 1 0 1 1 2 0v5zm-1 11C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path></svg>
-                <span>2023/09/23 23:20</span>
+                <span>{{ $result->created_at }}</span>
             </span>
         </x-slot>
     </x-editor-large>
+
+    <div class="bg-white rounded-lg p-3 mt-7">
+        <h3 class="text-lg mb-3">User Input Log:</h3>
+        <ul class="flex flex-col gap-3">
+            @foreach($result->user_input_log as $subject => $input)
+                <li>
+                    <strong>{{ $subject }}</strong>
+                    <span class="block">» {{ $input }}</span>
+                </li>
+            @endforeach
+        </ul>
+    </div>
 </div>

@@ -2,6 +2,7 @@ import { Editor } from '@tiptap/core'
 import StarterKit from '@tiptap/starter-kit'
 import Underline from '@tiptap/extension-underline'
 import Placeholder from '@tiptap/extension-placeholder'
+import HardBreak from '@tiptap/extension-hard-break'
 
 window.setupEditor = function (content, placeholder) {
     return {
@@ -14,7 +15,8 @@ window.setupEditor = function (content, placeholder) {
 
             const extensions = [
                 StarterKit,
-                Underline
+                Underline,
+                HardBreak
             ]
 
             if (this.placeholder) {

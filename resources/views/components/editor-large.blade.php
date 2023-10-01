@@ -39,7 +39,7 @@
         </section>
     </template>
 
-    <div x-ref="editor" class="tiptap-wysiwyg-editor bg-white p-3 border-white border-2 focus-within:ring-2 focus-within:ring-slate-300 rounded-b-xl rounded-r-xl"></div>
+    <div x-ref="editor" class="tiptap-wysiwyg-editor bg-white p-3 border-white border-2 focus-within:ring-2 focus-within:ring-cyan-500 rounded-b-xl rounded-r-xl"></div>
 </div>
 
 <style>
