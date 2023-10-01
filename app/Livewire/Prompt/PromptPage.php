@@ -28,19 +28,20 @@ class PromptPage extends Component
         $this->determine_current_page();
         // find and set prompt and author
         $this->prompt = Prompt::findOrFail($this->id);
-        $this->prompt->loadCount((new PromptFavorite)->getTable());
     }
 
     public function determine_current_page(): void
     {
-        $this->is_page_index = 'prompt.page' === Route::currentRouteName();
-        $this->is_page_history = 'prompt.page.history' === Route::currentRouteName();
-        $this->is_page_result = 'prompt.page.result' === Route::currentRouteName();
-        $this->is_page_discussion = 'prompt.page.discussion' === Route::currentRouteName();
+        $current = Route::currentRouteName();
+
+        $this->is_page_index = 'prompt.page' === $current;
+        $this->is_page_history = 'prompt.page.history' === $current;
+        $this->is_page_result = 'prompt.page.result' === $current;
+        $this->is_page_discussion = 'prompt.page.discussion' === $current;
     }
 
     #[Layout('layouts.app')]
-    public function render(): \Illuminate\Contracts\View\View|\Illuminate\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\Foundation\Application
+    public function render()
     {
         return view('livewire.prompt.prompt-page');
     }

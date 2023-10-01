@@ -6,7 +6,7 @@
         </a>
 
         <div class="flex gap-7 items-end">
-            <button class="text-md flex items-center gap-1 hover:text-cyan-600">
+            <button wire:click="show_workbook_form_dialog" class="text-md flex items-center gap-1 hover:text-cyan-600">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -2 24 24" width="20" fill="currentColor"><path d="M3 0h10a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3zm0 2a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1H3zm2 1h6a1 1 0 0 1 0 2H5a1 1 0 1 1 0-2zm0 12h2a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2zm0-4h6a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2zm0-4h6a1 1 0 0 1 0 2H5a1 1 0 1 1 0-2z"></path></svg>
                 <span>Save to Workbook</span>
             </button>
@@ -38,4 +38,14 @@
             @endforeach
         </ul>
     </div>
+
+    <x-dialog-modal wire:model="workbook_form_dialog">
+        <x-slot name="title">Workbook Title</x-slot>
+        <x-slot name="content">
+            <x-input-secondary wire:model="workbook_title" class="w-full" placeholder="Write your workbook title here..." />
+        </x-slot>
+        <x-slot name="footer">
+            <button wire:click="save_to_workbook" class="w-[200px] disabled:opacity-50 bg-cyan-500 hover:bg-cyan-600 rounded-lg py-2 px-4 text-white">Save to Workbook</button>
+        </x-slot>
+    </x-dialog-modal>
 </div>

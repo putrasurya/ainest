@@ -38,4 +38,8 @@ Route::middleware([
     Route::get('/u/{username}', \App\Livewire\User\Profile::class)->name('user.profile');
     Route::get('/u/{username}/following', \App\Livewire\User\Profile::class)->name('user.profile.following');
     Route::get('/u/{username}/follower', \App\Livewire\User\Profile::class)->name('user.profile.follower');
+
+    Route::get('/workbook', \App\Livewire\Workbook\Workbook::class)->name('workbook');
+    Route::get('/workbook/{page}', \App\Livewire\Workbook\Workbook::class)->name('workbook.pagination');
+    Route::get('/workbook/editor/{workbook_id}', \App\Livewire\Workbook\Workbook::class)->name('workbook.editor');
 });

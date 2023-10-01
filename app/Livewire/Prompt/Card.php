@@ -22,7 +22,7 @@ class Card extends Component
         $this->user = $this->prompt->user()->firstOrFail();
     }
 
-    public function render(): \Illuminate\Contracts\View\View|\Illuminate\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\Foundation\Application
+    public function render()
     {
         return view('livewire.prompt.card');
     }

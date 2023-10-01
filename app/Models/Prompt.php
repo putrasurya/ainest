@@ -66,4 +66,9 @@ class Prompt extends Model
     {
         return Attribute::get(fn () => array_fill_keys($this->input_label, ''));
     }
+
+    public function promptFavoriteCount(): Attribute
+    {
+        return Attribute::get(fn () => $this->prompt_favorite->count());
+    }
 }

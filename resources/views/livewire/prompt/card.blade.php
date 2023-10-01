@@ -55,7 +55,7 @@
         </div>
     @endif
 
-    <section class="self-end">
+    <section class="self-end w-full">
         <div class="px-3 pb-3 text-slate-400 {{ $detail ? 'text-base flex flex-col mt-2' : 'text-sm' }}">
             <a href="">#facebook</a>
             <a href="">#animals</a>

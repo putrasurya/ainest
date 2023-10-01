@@ -5,8 +5,10 @@ namespace App\Providers;
 // use Illuminate\Support\Facades\Gate;
 use App\Models\Prompt;
 use App\Models\PromptResult;
+use App\Models\Workbook;
 use App\Policies\PromptHistoryPolicy;
 use App\Policies\PromptPolicy;
+use App\Policies\WorkbookPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 
 class AuthServiceProvider extends ServiceProvider
@@ -20,6 +22,7 @@ class AuthServiceProvider extends ServiceProvider
         //
         Prompt::class => PromptPolicy::class,
         PromptResult::class => PromptHistoryPolicy::class,
+        Workbook::class => WorkbookPolicy::class,
     ];
 
     /**

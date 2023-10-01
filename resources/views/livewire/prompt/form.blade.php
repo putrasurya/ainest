@@ -109,7 +109,7 @@
 
             <x-slot name="plain">
                 <div class="col-span-6">
-                    <button type="submit" class="block w-full sm:max-w-[250px] bg-slate-200 hover:bg-slate-300 p-3 rounded">Save & Publish</button>
+                    <button type="submit" class="w-[200px] disabled:opacity-50 bg-cyan-500 hover:bg-cyan-600 rounded-lg py-2 px-4 text-white">Save & Publish</button>
                 </div>
             </x-slot>
         </x-section>
