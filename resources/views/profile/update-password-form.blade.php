@@ -32,7 +32,7 @@
             {{ __('Saved.') }}
         </x-action-message>
 
-        <x-button class="px-4">
+        <x-button type="submit" class="px-4">
             {{ __('Save') }}
         </x-button>
     </x-slot>

@@ -73,4 +73,22 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Prompt::class, (new PromptFavorite)->getTable());
     }
+
+    public function followings()
+    {
+        return $this->belongsToMany(User::class, 'user_follows', 'follower_id', 'user_id');
+    }
+
+    public function followers()
+    {
+        return $this->belongsToMany(User::class, 'user_follows', 'user_id', 'follower_id');
+    }
+
+    public function is_following(User $user)
+    {
+        return $this->followings()->where([
+                'user_id' => $user->id,
+                'follower_id' => $this->id])
+            ->exists();
+    }
 }

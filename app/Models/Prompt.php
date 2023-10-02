@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Models\Traits\HasDateFormat;
-use App\Models\Traits\HasOpenAI;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -19,7 +18,6 @@ class Prompt extends Model
     use SoftDeletes;
     use HasFactory;
     use HasDateFormat;
-//    use HasOpenAI;
 
     protected $fillable = [
         'title',

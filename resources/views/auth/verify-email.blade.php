@@ -19,7 +19,7 @@
                 @csrf
 
                 <div>
-                    <x-button type="submit">
+                    <x-button type="submit" type="submit">
                         {{ __('Resend Verification Email') }}
                     </x-button>
                 </div>

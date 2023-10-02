@@ -95,7 +95,7 @@
             {{ __('Saved.') }}
         </x-action-message>
 
-        <x-button wire:loading.attr="disabled" wire:target="photo" class="px-4">
+        <x-button type="submit" wire:loading.attr="disabled" wire:target="photo" class="px-4">
             {{ __('Save') }}
         </x-button>
     </x-slot>
