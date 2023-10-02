@@ -45,7 +45,10 @@
             <x-input-secondary wire:model="workbook_title" class="w-full" placeholder="Write your workbook title here..." />
         </x-slot>
         <x-slot name="footer">
-            <x-button-primary wire:click="save_to_workbook" class="max-w-[200px] w-full">Save to Workbook</x-button-primary>
+            <div class="flex justify-between w-full items-center">
+                <span class="text-slate-400 hidden sm:block">Press <code>ESC</code> to cancel</span>
+                <x-button-primary wire:click="save_to_workbook" class="max-w-[200px] w-full">Save to Workbook</x-button-primary>
+            </div>
         </x-slot>
     </x-dialog-modal>
 </div>

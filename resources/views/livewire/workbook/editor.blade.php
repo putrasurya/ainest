@@ -58,9 +58,9 @@
             <span class="text-red-500">Your action cannot be undone, continue deletion?</span>
         </x-slot:content>
         <x-slot:footer>
-            <div class="flex gap-7 items-center">
-                <button wire:click="delete_workbook" class="text-red-500 hover:text-red-700">Delete Workbook</button>
-                <x-button-secondary wire:click="toggle_delete_modal" autofocus>Cancel</x-button-secondary>
+            <div class="flex justify-between w-full items-center">
+                <span class="text-slate-400 hidden sm:block">Press <code>ESC</code> to cancel</span>
+                <x-button-danger wire:click="delete_workbook" class="text-red-500 hover:text-red-700">Delete Workbook</x-button-danger>
             </div>
         </x-slot:footer>
     </x-dialog-modal>
