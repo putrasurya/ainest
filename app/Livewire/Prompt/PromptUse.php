@@ -21,7 +21,7 @@ class PromptUse extends Component
         $this->user_input_log = $this->prompt->empty_user_input_log;
     }
 
-    public function mock_result(): void
+    public function generate_result(): void
     {
         $validator = validator()->make($this->user_input,
             ['*' => 'required'],

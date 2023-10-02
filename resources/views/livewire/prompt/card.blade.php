@@ -11,7 +11,7 @@
                         <a href="/u/{{ $user->username }}" class="flex gap-2 items-center group">
                             <span class="block group-hover:text-blue-400 font-semibold">{{ $user->username }}</span>
                         </a>
-                        <button class="self-start text-sm py-0.5 px-3 bg-slate-200 text-slate-800 rounded-md">Follow</button>
+                        <x-button-secondary size="xs" class="self-start px-3">Follow</x-button-secondary>
                     </div>
                 </div>
             @endif
@@ -48,9 +48,9 @@
             <h4 class="leading-7 text-slate-600 font-semibold text-lg mb-3 mt-3 block">{{ $prompt->title }}</h4>
             <div class="mb-3 text-slate-600" id="prompt-description">{!! $prompt->description !!}</div>
             <time class="text-sm text-slate-400">
-                <span>23 Sep</span>
+                <span>{{ $prompt->created_at }}</span>
                 <span class="mx-1">•</span>
-                <span>789 times used</span>
+                <span>{{ $prompt->total_used_times }} times used</span>
             </time>
         </div>
     @endif
@@ -70,7 +70,7 @@
                 <livewire:prompt.button-favorite :prompt="$prompt" :count="$prompt->prompt_favorite_count" size="24" />
 
                 <time class="text-sm text-slate-400">
-                    <span>789 used</span>
+                    <span>{{ $prompt->total_used_times }} used</span>
                 </time>
             </footer>
         @endif

@@ -45,7 +45,7 @@
             <x-input-secondary wire:model="workbook_title" class="w-full" placeholder="Write your workbook title here..." />
         </x-slot>
         <x-slot name="footer">
-            <button wire:click="save_to_workbook" class="w-[200px] disabled:opacity-50 bg-cyan-500 hover:bg-cyan-600 rounded-lg py-2 px-4 text-white">Save to Workbook</button>
+            <x-button-primary wire:click="save_to_workbook" class="max-w-[200px] w-full">Save to Workbook</x-button-primary>
         </x-slot>
     </x-dialog-modal>
 </div>

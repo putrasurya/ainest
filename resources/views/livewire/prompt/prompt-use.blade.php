@@ -8,7 +8,7 @@
     @endforeach
 
     <div class="flex items-center gap-4 pt-3">
-        <button wire:click="mock_result" class="w-[200px] disabled:opacity-50 bg-cyan-500 hover:bg-cyan-600 rounded-lg py-2 px-4 text-white">Generate</button>
+        <x-button-primary wire:click="generate_result" class="max-w-[200px] w-full">Generate</x-button-primary>
         <span wire:loading class="text-slate-400 grow">Generating your content...</span>
     </div>
 </div>

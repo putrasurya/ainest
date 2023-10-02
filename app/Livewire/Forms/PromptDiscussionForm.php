@@ -15,11 +15,6 @@ class PromptDiscussionForm extends Form
     #[Rule('required|max:1000')]
     public ?string $comment;
 
-    private function get_user_id()
-    {
-        return auth()->user()->id;
-    }
-
     private function get_prompt_id()
     {
         if (isset($this->prompt)) return $this->prompt->id;
@@ -40,7 +35,7 @@ class PromptDiscussionForm extends Form
 
         $comment = new PromptDiscussion([
             'comment' => $this->comment,
-            'user_id' => $this->get_user_id(),
+            'user_id' => auth()->id(),
             'prompt_id' => $this->get_prompt_id(),
             'parent_id' => $this->get_parent_id()
         ]);

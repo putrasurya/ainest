@@ -71,4 +71,9 @@ class Prompt extends Model
     {
         return Attribute::get(fn () => $this->prompt_favorite->count());
     }
+
+    public function totalUsedTimes(): Attribute
+    {
+        return Attribute::get(fn () => $this->hasMany(PromptResult::class)->count());
+    }
 }

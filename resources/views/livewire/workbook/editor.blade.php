@@ -2,7 +2,7 @@
 
     <form wire:submit="update_workbook">
         <header class="flex justify-between items-center">
-            <a wire:navigate href="{{ url()->previous() }}" class="text-md flex items-center gap-1 hover:text-cyan-600">
+            <a wire:navigate href="/workbook" class="text-md flex items-center gap-1 hover:text-cyan-600">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 24 24" width="27" fill="currentColor"><path d="M3.414 7.657l3.95 3.95A1 1 0 0 1 5.95 13.02L.293 7.364a.997.997 0 0 1 0-1.414L5.95.293a1 1 0 1 1 1.414 1.414l-3.95 3.95H13a1 1 0 0 1 0 2H3.414z"></path></svg>
                 <span>Back</span>
             </a>
@@ -29,9 +29,9 @@
             <x-editor-large wire:model="form.content" class="mt-5">
                 <x-slot name="buttons">
                 <span class="text-slate-400 flex items-center gap-1">
-                    <span>Last update:</span>
+                    <span>Last update at</span>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M11 9h4a1 1 0 0 1 0 2h-5a1 1 0 0 1-1-1V4a1 1 0 1 1 2 0v5zm-1 11C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path></svg>
-                    <span>23 sep 2024</span>
+                    <span>{{ $workbook->created_at }}</span>
                 </span>
                 </x-slot>
             </x-editor-large>

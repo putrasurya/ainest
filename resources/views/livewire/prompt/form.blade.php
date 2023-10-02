@@ -73,7 +73,7 @@
             </x-slot>
 
             <x-slot name="actions">
-                <button wire:click="add_input" class="bg-slate-200 hover:bg-slate-300 py-2 px-3 rounded-md">+ Add more input</button>
+                <x-button-secondary wire:click="add_input" class="px-3">+ Add more input</x-button-secondary>
             </x-slot>
         </x-section>
 
@@ -109,7 +109,7 @@
 
             <x-slot name="plain">
                 <div class="col-span-6">
-                    <button type="submit" class="w-[200px] disabled:opacity-50 bg-cyan-500 hover:bg-cyan-600 rounded-lg py-2 px-4 text-white">Save & Publish</button>
+                    <x-button-primary type="submit" size="lg" class="max-w-[200px] w-full">Save & Publish</x-button-primary>
                 </div>
             </x-slot>
         </x-section>
