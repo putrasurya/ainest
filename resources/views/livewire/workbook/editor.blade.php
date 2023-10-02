@@ -36,6 +36,14 @@
                 </x-slot>
             </x-editor-large>
         </div>
+
+        <div class="mt-5 text-right w-full flex justify-end pr-5">
+            <button wire:click="toggle_delete_modal" class="text-md flex items-center gap-1 text-red-500 hover:text-red-600">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -2 24 24" width="20" fill="currentColor"><path d="M6 2V1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1h4a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2h-.133l-.68 10.2a3 3 0 0 1-2.993 2.8H5.826a3 3 0 0 1-2.993-2.796L2.137 7H2a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h4zm10 2H2v1h14V4zM4.141 7l.687 10.068a1 1 0 0 0 .998.932h6.368a1 1 0 0 0 .998-.934L13.862 7h-9.72zM7 8a1 1 0 0 1 1 1v7a1 1 0 0 1-2 0V9a1 1 0 0 1 1-1zm4 0a1 1 0 0 1 1 1v7a1 1 0 0 1-2 0V9a1 1 0 0 1 1-1z"></path></svg>
+                <span>Delete Workbook</span>
+            </button>
+
+        </div>
     </form>
 
     <footer class="justify-center mt-7">
@@ -43,4 +51,17 @@
         <livewire:prompt.card :prompt="$workbook->prompt" class="max-w-sm" />
     </footer>
 
+    <x-dialog-modal wire:model="delete_modal">
+        <x-slot:title>Delete Confirmation</x-slot:title>
+        <x-slot:content>
+            <p><strong>Workbook:</strong> {{ $workbook->title }}</p>
+            <span class="text-red-500">Your action cannot be undone, continue deletion?</span>
+        </x-slot:content>
+        <x-slot:footer>
+            <div class="flex gap-7 items-center">
+                <button wire:click="delete_workbook" class="text-red-500 hover:text-red-700">Delete Workbook</button>
+                <x-button-secondary wire:click="toggle_delete_modal" autofocus>Cancel</x-button-secondary>
+            </div>
+        </x-slot:footer>
+    </x-dialog-modal>
 </div>

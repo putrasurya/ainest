@@ -1,19 +1,25 @@
 <div class="p-7">
 
     <div class="rounded-lg">
-        <header class="grid grid-cols-8 px-2 py-2 text-sm bg-slate-200 rounded-t-lg text-slate-500">
-            <span class="px-2 col-span-1">Last Update</span>
-            <span class="px-2 col-span-4">Title</span>
-            <span class="px-2 col-span-2">Prompt Used</span>
-        </header>
+            <header class="grid grid-cols-8 px-2 py-2 text-sm bg-slate-200 rounded-t-lg text-slate-500 mr-11">
+                <span class="px-2 col-span-1">Last Update</span>
+                <span class="px-2 col-span-4">Title</span>
+                <span class="px-2 col-span-3">Prompt Used</span>
+            </header>
 
         <section>
             @foreach($workbooks as $workbook)
-                <a wire:navigate href="/workbook/editor/{{ $workbook->id }}" class="grid grid-cols-8 px-2 py-3 items-end bg-white even:bg-slate-50 border-b border-slate-200 last:border-0 last:rounded-b-lg first:rounded-t-lg hover:bg-slate-100 hover:text-cyan-600">
-                    <div class="px-2 col-span-1 whitespace-nowrap overflow-hidden text-sm text-slate-500">{{ $workbook->updated_at }}</div>
-                    <div class="px-2 col-span-4 truncate">{{ $workbook->title }}</div>
-                    <div class="px-2 col-span-2 truncate text-slate-500 text-sm">{{ $workbook->prompt->title }}</div>
-                </a>
+                <div class="relative flex items-center group">
+                    <a wire:navigate href="/workbook/editor/{{ $workbook->id }}" class="grid grid-cols-8 px-2 py-3 items-end bg-white even:bg-slate-50 border-b border-slate-200 last:border-0 group-last:rounded-b-lg group-first:rounded-t-lg hover:bg-slate-100 hover:text-cyan-600">
+                        <div class="px-2 col-span-1 whitespace-nowrap overflow-hidden text-sm text-slate-500">{{ $workbook->updated_at }}</div>
+                        <div class="px-2 col-span-4 truncate">{{ $workbook->title }}</div>
+                        <div class="px-2 col-span-3 truncate text-slate-500 text-sm">{{ $workbook->prompt->title }}</div>
+                    </a>
+
+                    <button wire:click="toggle_delete_modal('{{ $workbook->id }}')" class="text-md px-3 flex items-center gap-1 py-2 text-slate-500 hover:text-red-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -2 24 24" width="20" fill="currentColor"><path d="M6 2V1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1h4a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2h-.133l-.68 10.2a3 3 0 0 1-2.993 2.8H5.826a3 3 0 0 1-2.993-2.796L2.137 7H2a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h4zm10 2H2v1h14V4zM4.141 7l.687 10.068a1 1 0 0 0 .998.932h6.368a1 1 0 0 0 .998-.934L13.862 7h-9.72zM7 8a1 1 0 0 1 1 1v7a1 1 0 0 1-2 0V9a1 1 0 0 1 1-1zm4 0a1 1 0 0 1 1 1v7a1 1 0 0 1-2 0V9a1 1 0 0 1 1-1z"></path></svg>
+                    </button>
+                </div>
             @endforeach
         </section>
     </div>
@@ -22,4 +28,19 @@
         {{ $workbooks->links() }}
     </footer>
 
+    <x-dialog-modal wire:model="delete_modal">
+        <x-slot:title>Delete Confirmation</x-slot:title>
+        <x-slot:content>
+            @if (isset($workbook_to_delete))
+            <p><strong>Workbook:</strong> {{ $workbook_to_delete->title }}</p>
+            @endif
+            <span class="text-red-500">Your action cannot be undone, continue deletion?</span>
+        </x-slot:content>
+        <x-slot:footer>
+            <div class="flex gap-7 items-center">
+                <button wire:click="delete_workbook()" class="text-red-500 hover:text-red-700">Delete Workbook</button>
+                <x-button-secondary wire:click="toggle_delete_modal" autofocus>Cancel</x-button-secondary>
+            </div>
+        </x-slot:footer>
+    </x-dialog-modal>
 </div>

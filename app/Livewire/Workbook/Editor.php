@@ -14,7 +14,15 @@ class Editor extends Component
     // component params
     public string $workbook_id;
 
-    public function mount()
+    // delete modal
+    public bool $delete_modal = false;
+
+    public function toggle_delete_modal(): void
+    {
+        $this->delete_modal = !$this->delete_modal;
+    }
+
+    public function mount(): void
     {
         $this->fetch_workbook();
     }
@@ -27,12 +35,18 @@ class Editor extends Component
         $this->form->fill($this->workbook);
     }
 
-    public function update_workbook()
+    public function update_workbook(): void
     {
         $validated = $this->form->validate();
 
         $this->workbook->fill($validated);
         $this->workbook->save();
+    }
+
+    public function delete_workbook(): void
+    {
+        $this->workbook->delete();
+        redirect(route('workbook'));
     }
 
     public function render()

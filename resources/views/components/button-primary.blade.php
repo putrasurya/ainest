@@ -9,6 +9,6 @@
     ][ $size ?? 'md' ]
 @endphp
 
-<button {{ $attributes->merge(['class' => 'disabled:opacity-50 bg-cyan-500 hover:bg-cyan-600 rounded-lg text-white '.$size]) }}>
+<button {{ $attributes->merge(['class' => 'disabled:opacity-70 bg-cyan-500 hover:bg-cyan-600 rounded-lg text-white focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 focus:outline-none transition ease-in-out '.$size]) }}>
     {{ $slot }}
 </button>
