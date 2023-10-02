@@ -4,6 +4,13 @@ import Underline from '@tiptap/extension-underline'
 import Placeholder from '@tiptap/extension-placeholder'
 import HardBreak from '@tiptap/extension-hard-break'
 
+/**
+ * Sets up a TipTap editor instance with specified content and optional placeholder.
+ *
+ * @param content
+ * @param placeholder
+ * @returns {{editor: object, init(*): void, placeholder, content}}
+ */
 window.setupEditor = function (content, placeholder) {
     return {
         content: content,
@@ -55,3 +62,26 @@ window.setupEditor = function (content, placeholder) {
     }
 }
 
+/**
+ * Copies the content of an HTML element specified by the given selector to the clipboard.
+ *
+ * @param selector
+ */
+window.copyEditor = function (selector) {
+    const target = document.querySelector(selector)
+    let range, select;
+    if (document.createRange) {
+        range = document.createRange();
+        range.selectNode(target)
+        select = window.getSelection();
+        select.removeAllRanges();
+        select.addRange(range);
+        document.execCommand('copy');
+        select.removeAllRanges();
+    } else {
+        range = document.body.createTextRange();
+        range.moveToElementText(target);
+        range.select();
+        document.execCommand('copy');
+    }
+}

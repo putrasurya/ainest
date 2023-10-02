@@ -18,7 +18,7 @@
                     @endif
 
                 </div>
-                <time class="text-xs self-start text-slate-500">{{ $comment->created_at }}</time>
+                <time class="text-xs self-start text-slate-500">{{ $comment->created_at_long }}</time>
             </header>
 
             <div>{!! $comment->comment !!}</div>

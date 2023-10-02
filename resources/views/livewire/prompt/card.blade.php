@@ -56,7 +56,7 @@
             <h4 class="leading-7 text-slate-600 font-semibold text-lg mb-3 mt-3 block">{{ $prompt->title }}</h4>
             <div class="mb-3 text-slate-600" id="prompt-description">{!! $prompt->description !!}</div>
             <time class="text-sm text-slate-400">
-                <span>{{ $prompt->created_at }}</span>
+                <span>{{ $prompt->created_at_short }}</span>
                 <span class="mx-1">•</span>
                 <span>{{ $prompt->total_used_times }} times used</span>
             </time>

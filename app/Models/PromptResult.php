@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Traits\HasDateFormat;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -11,7 +12,7 @@ use OpenAI\Responses\Completions;
 
 class PromptResult extends Model
 {
-    use SoftDeletes, HasUlids;
+    use SoftDeletes, HasUlids, HasDateFormat;
 
     protected $fillable = [
         'gpt_model',

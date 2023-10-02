@@ -13,8 +13,9 @@
                     <span>Save Workbook</span>
                 </button>
 
-                <button class="text-md flex items-center gap-1 hover:text-cyan-600">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -2 24 24" width="20" fill="currentColor"><path d="M6 15H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3h3l3 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-3zm0-2V7a2 2 0 0 1 2-2h2V2H2v11h4zm8.172-6H8v11h8V8.828L14.172 7z"></path></svg>
+                <button x-data="{ copied: false }" @click="copyEditor('#workbook-editor .tiptap'); copied = true" class="text-md flex items-center gap-1 hover:text-cyan-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" x-show="copied" class="text-green-500" viewBox="-5 -7 24 24" width="20" fill="currentColor"><path d="M5.486 9.73a.997.997 0 0 1-.707-.292L.537 5.195A1 1 0 1 1 1.95 3.78l3.535 3.535L11.85.952a1 1 0 0 1 1.415 1.414L6.193 9.438a.997.997 0 0 1-.707.292z"></path></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" x-show="!copied" viewBox="-3 -2 24 24" width="20" fill="currentColor"><path d="M6 15H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3h3l3 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-3zm0-2V7a2 2 0 0 1 2-2h2V2H2v11h4zm8.172-6H8v11h8V8.828L14.172 7z"></path></svg>
                     <span>Copy</span>
                 </button>
             </div>
@@ -26,12 +27,12 @@
                 <x-input-error for="form.title" class="mt-2" />
             </div>
 
-            <x-editor-large wire:model="form.content" class="mt-5">
+            <x-editor-large wire:model="form.content" class="mt-5" id="workbook-editor">
                 <x-slot name="buttons">
                 <span class="text-slate-400 flex items-center gap-1">
                     <span>Last update at</span>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M11 9h4a1 1 0 0 1 0 2h-5a1 1 0 0 1-1-1V4a1 1 0 1 1 2 0v5zm-1 11C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path></svg>
-                    <span>{{ $workbook->created_at }}</span>
+                    <span>{{ $workbook->created_at_long }}</span>
                 </span>
                 </x-slot>
             </x-editor-large>
