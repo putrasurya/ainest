@@ -8,6 +8,7 @@ use Livewire\Component;
 class FollowButton extends Component
 {
     public User $user;
+    public ?string $class = '';
 
     public function follow()
     {

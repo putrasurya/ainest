@@ -11,7 +11,7 @@
         <div class="flex-grow rounded-lg px-1 text-sm">
             <header class="flex justify-between">
                 <div class="flex gap-2 flex-grow">
-                    <a href="/u/{{ $comment->user->username }}" class="font-semibold">{{ $comment->user->username }}</a>
+                    <a href="{{ route('user.profile', ['username' => $comment->user->username]) }}" class="font-semibold">{{ $comment->user->username }}</a>
 
                     @if($comment->user->is($author))
                         <span class="bg-slate-300 rounded-md px-1.5">author</span>

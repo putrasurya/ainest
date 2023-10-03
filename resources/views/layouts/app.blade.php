@@ -41,5 +41,7 @@
         @stack('modals')
 
         @livewireScripts
+
+    @php dd(Route::currentRouteName()); @endphp
     </body>
 </html>

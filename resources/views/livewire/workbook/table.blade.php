@@ -10,7 +10,7 @@
         <section class="w-full">
             @foreach($workbooks as $workbook)
                 <div class="relative flex items-center group w-full">
-                    <a wire:navigate href="/workbook/editor/{{ $workbook->id }}" class="grid grow grid-cols-8 px-2 py-3 items-end bg-white even:bg-slate-50 border-b border-slate-200 last:border-0 group-last:rounded-b-lg group-first:rounded-t-lg hover:bg-slate-100 hover:text-cyan-600">
+                    <a wire:navigate href="{{ route('workbook.editor', ['workbook_id' => $workbook->id]) }}" class="grid grow grid-cols-8 px-2 py-3 items-end bg-white even:bg-slate-50 border-b border-slate-200 last:border-0 group-last:rounded-b-lg group-first:rounded-t-lg hover:bg-slate-100 hover:text-cyan-600">
                         <div class="px-2 col-span-1 whitespace-nowrap overflow-hidden text-sm text-slate-500">{{ $workbook->updated_at_long }}</div>
                         <div class="px-2 col-span-4 truncate">{{ $workbook->title }}</div>
                         <div class="px-2 col-span-3 truncate text-slate-500 text-sm">{{ $workbook->prompt->title }}</div>
@@ -24,7 +24,7 @@
         </section>
     </div>
 
-    <footer class="sm:pl-3 mt-5">
+    <footer class="sm:pl-3 sm:pr-11 mt-5">
         {{ $workbooks->links() }}
     </footer>
 
