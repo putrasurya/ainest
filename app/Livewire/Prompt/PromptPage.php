@@ -10,7 +10,6 @@ use Livewire\Component;
 
 class PromptPage extends Component
 {
-    // component param
     public Prompt $prompt;
 
     // route param

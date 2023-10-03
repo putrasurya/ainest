@@ -11,16 +11,10 @@ class Card extends Component
 {
     // component param
     public Prompt $prompt;
-    public bool $detail = false;
-    public string $class;
 
     // assign inside
-    public User $user;
-
-    public function mount(): void
-    {
-        $this->user = $this->prompt->user()->firstOrFail();
-    }
+    public bool $detail = false;
+    public string $class;
 
     public function render()
     {

@@ -9,9 +9,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Str;
-use OpenAI\Laravel\Facades\OpenAI;
-use OpenAI\Responses\Completions;
 
 class Prompt extends Model
 {
@@ -32,9 +29,13 @@ class Prompt extends Model
         'input_label' => 'array',
     ];
 
-    public function user() : BelongsTo
+    protected $with = [
+        'author'
+    ];
+
+    public function author() : BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public function prompt_favorite(): HasMany

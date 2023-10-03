@@ -35,13 +35,7 @@
 
         <section class="pb-10 col-span-6">
             @if ($is_page_index)
-                <div class="grid grid-cols-5 gap-5 items-stretch">
-                    <h2 class="text-lg col-span-5">Prompts</h2>
-
-                    @foreach(auth()->user()->prompts as $prompt)
-                        <livewire:prompt.card :prompt="$prompt" class="col-span-1" />
-                    @endforeach
-                </div>
+                <x-mixed.prompts-list :prompts="auth()->user()->prompts" class="mt-5" />
             @endif
 
             @if ($is_page_follower)

@@ -4,13 +4,16 @@ namespace App\Models;
 
 use App\Models\Traits\HasDateFormat;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Workbook extends Model
 {
-    use SoftDeletes, HasUlids, HasDateFormat;
+    use SoftDeletes;
+    use HasUlids;
+    use HasDateFormat;
 
     protected $fillable = [
         'title',

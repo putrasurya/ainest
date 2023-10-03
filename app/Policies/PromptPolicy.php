@@ -27,7 +27,7 @@ class PromptPolicy
 
     public function update(User $user, Prompt $prompt): bool
     {
-        return $prompt->user()->is($user);
+        return $prompt->author()->is($user);
     }
 
     public function delete(User $user, Prompt $prompt): bool

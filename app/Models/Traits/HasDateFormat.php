@@ -15,37 +15,37 @@ trait HasDateFormat {
     public function updatedAtLong(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->longDate($this->updated_at)
+            get: fn () => $this->convertToLongDate($this->updated_at)
         );
     }
 
     public function updatedAtShort(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->shortDate($this->updated_at)
+            get: fn () => $this->convertToShortDate($this->updated_at)
         );
     }
 
     public function createdAtLong(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->longDate($this->created_at)
+            get: fn () => $this->convertToLongDate($this->created_at)
         );
     }
 
     public function createdAtShort(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->shortDate($this->created_at)
+            get: fn () => $this->convertToShortDate($this->created_at)
         );
     }
 
-    private function longDate(string $date): string
+    public function convertToLongDate(string $date): string
     {
         return date_format(date_create($date), "j M Y H:i");
     }
 
-    private function shortDate(string $date): string
+    public function convertToShortDate(string $date): string
     {
         return date_format(date_create($date), "j M Y");
     }

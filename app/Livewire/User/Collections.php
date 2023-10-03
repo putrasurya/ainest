@@ -2,6 +2,7 @@
 
 namespace App\Livewire\User;
 
+use App\Models\Prompt;
 use App\Models\PromptFavorite;
 use Illuminate\Database\Eloquent\Collection;
 use Livewire\Attributes\Layout;
@@ -14,23 +15,26 @@ class Collections extends Component
 
     public function mount(): void
     {
-        $this->prompts = auth()
-            ->user()
-            ->prompts()
-            ->withCount((new PromptFavorite)->getTable())
-            ->latest()
-            ->get();
+//        $this->prompts = auth()
+//            ->user()
+//            ->prompts()
+//            ->withCount((new PromptFavorite)->getTable())
+//            ->latest()
+//            ->get();
 
-        $this->prompt_favorites = auth()
-            ->user()
-            ->prompt_favorites()
-            ->withCount((new PromptFavorite)->getTable())
-            ->latest()
-            ->get();
+
+//        dd($this->prompts);
+
+//        $this->prompt_favorites = auth()
+//            ->user()
+//            ->prompt_favorites()
+//            ->withCount((new PromptFavorite)->getTable())
+//            ->latest()
+//            ->get();
     }
 
     #[Layout('layouts.app')]
-    public function render(): \Illuminate\Contracts\View\View|\Illuminate\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\Foundation\Application
+    public function render()
     {
         return view('livewire.user.collections');
     }

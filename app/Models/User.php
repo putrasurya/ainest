@@ -7,6 +7,7 @@ use App\Models\Traits\HasDateFormat;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
@@ -66,12 +67,12 @@ class User extends Authenticatable
 
     public function prompts(): HasMany
     {
-        return $this->hasMany(Prompt::class);
+        return $this->hasMany(Prompt::class)->with('author');
     }
 
-    public function prompt_favorites(): BelongsToMany
+    public function prompt_favorites()
     {
-        return $this->belongsToMany(Prompt::class, (new PromptFavorite)->getTable());
+        return $this->belongsToMany(Prompt::class, 'prompt_favorite', 'user_id', 'prompt_id');
     }
 
     public function followings()
