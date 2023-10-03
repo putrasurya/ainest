@@ -31,12 +31,10 @@ class PromptPage extends Component
 
     public function determine_current_page(): void
     {
-        $current = Route::currentRouteName();
-
-        $this->is_page_index = 'prompt.page' === $current;
-        $this->is_page_history = 'prompt.page.history' === $current;
-        $this->is_page_result = 'prompt.page.result' === $current;
-        $this->is_page_discussion = 'prompt.page.discussion' === $current;
+        $this->is_page_index = Route::is('prompt.page');
+        $this->is_page_history = Route::is('prompt.page.history');
+        $this->is_page_result = Route::is('prompt.page.result');
+        $this->is_page_discussion = Route::is('prompt.page.discussion');
     }
 
     #[Layout('layouts.app')]

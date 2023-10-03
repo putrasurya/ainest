@@ -3,6 +3,9 @@
 namespace App\Livewire\Forms;
 
 use App\Models\Prompt;
+use App\Models\PromptTags;
+use App\Models\Tags;
+use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Rule;
 use Livewire\Form;
 
@@ -27,6 +30,8 @@ class PromptEditorForm extends Form
     #[Rule(['form.input_label.*' => 'required|max:80'])]
     public array $input_label = [''];
 
+    public string $prompt_tags = '';
+
     public function add_input(): void
     {
         $this->input_name[] = '';
@@ -43,10 +48,26 @@ class PromptEditorForm extends Form
 
     public function store(): Prompt
     {
-        return auth()
-            ->user()
-            ->prompts()
-            ->create($this->validate());
+        $prompt = null;
+        $prompt_values = $this->validate();
+
+        $exception = DB::transaction(function () use (&$prompt, $prompt_values) {
+            $prompt = auth()
+                ->user()
+                ->prompts()
+                ->create($prompt_values);
+
+            foreach ($this->refine_tags() as $tagName) {
+                $tag = Tags::createOrFirst(['tag' => $tagName]);
+                PromptTags::insert(['tag_id' => $tag->id, 'prompt_id' => $prompt->id]);
+            }
+        });
+
+        if (!is_null($exception)) {
+            throw $exception;
+        }
+
+        return $prompt;
     }
 
     public function update(): void
@@ -62,5 +83,14 @@ class PromptEditorForm extends Form
         $this->prompt = $prompt->prompt;
         $this->input_name = $prompt->input_name;
         $this->input_label = $prompt->input_label;
+        $this->prompt_tags = $prompt->tags_string_comma;
+    }
+
+    protected function refine_tags(): array
+    {
+        $tags = array_map(fn ($tag) => trim($tag), explode(",", $this->prompt_tags));
+        $tags = array_filter($tags, fn ($tag) => !is_null($tag) && $tag !== '');
+
+        return array_unique($tags);
     }
 }

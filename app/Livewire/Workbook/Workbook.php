@@ -16,8 +16,8 @@ class Workbook extends Component
     public string $workbook_id;
 
     // to determine current page
-    public bool $is_table = false;
-    public bool $is_editor = false;
+    public bool $is_page_table = false;
+    public bool $is_page_editor = false;
 
     public function mount(): void
     {
@@ -26,10 +26,8 @@ class Workbook extends Component
 
     public function determine_current_page(): void
     {
-        $current = Route::currentRouteName();
-
-        $this->is_table = 'workbook' === $current || 'workbook.pagination' === $current;
-        $this->is_editor = 'workbook.editor' === $current;
+        $this->is_page_table = Route::is('workbook') || Route::is('workbook.pagination');
+        $this->is_page_editor = Route::is('workbook.editor');
     }
 
     #[Layout('layouts.app')]

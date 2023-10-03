@@ -5,21 +5,21 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
+                    <a href="{{ route('lists.explore') }}">
                         <x-application-mark class="block h-9 w-auto" />
                     </a>
                 </div>
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
-                    <x-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
+                    <x-nav-link href="{{ route('lists.explore') }}" :active="request()->routeIs('lists.explore')">
+                        {{ __('Explore') }}
                     </x-nav-link>
                     <x-nav-link href="{{ route('prompt.create') }}" :active="request()->routeIs('prompt.create')">
                         {{ __('Create Prompt') }}
                     </x-nav-link>
-                    <x-nav-link href="{{ route('app.collections') }}" :active="request()->routeIs('app.collections')">
-                        {{ __('Collections') }}
+                    <x-nav-link href="{{ route('lists.my') }}" :active="request()->routeIs('app.my')">
+                        {{ __('My Prompts') }}
                     </x-nav-link>
                     <x-nav-link href="{{ route('workbook') }}" :active="request()->routeIs('workbook')">
                         {{ __('Workbook') }}
@@ -159,14 +159,14 @@
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
-                {{ __('Dashboard') }}
+            <x-responsive-nav-link href="{{ route('lists.explore') }}" :active="request()->routeIs('lists.explore')">
+                {{ __('Explore') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link href="{{ route('prompt.create') }}" :active="request()->routeIs('prompt.create')">
                 {{ __('Create Prompt') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link href="{{ route('app.collections') }}" :active="request()->routeIs('app.collections')">
-                {{ __('Collections') }}
+            <x-responsive-nav-link href="{{ route('lists.my') }}" :active="request()->routeIs('app.my')">
+                {{ __('My Prompts') }}
             </x-responsive-nav-link>
         </div>
 

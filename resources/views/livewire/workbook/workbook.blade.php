@@ -5,11 +5,11 @@
         </x-mixed.page-title>
     </x-slot>
 
-    @if ($is_table)
+    @if ($is_page_table)
         <livewire:workbook.table />
     @endif
 
-    @if ($is_editor)
+    @if ($is_page_editor)
         <livewire:workbook.editor :workbook_id="$workbook_id" />
     @endif
 </div>

@@ -14,7 +14,7 @@ class ButtonFavorite extends Component
 
     public function toggle_favorite(): void
     {
-        $is_favorite = auth()->user()->prompt_favorites->contains($this->prompt);
+        $is_favorite = auth()->user()->favorites->contains($this->prompt);
 
         if ($is_favorite) {
             $this->remove_favorite();
@@ -28,7 +28,7 @@ class ButtonFavorite extends Component
     {
         auth()
             ->user()
-            ->prompt_favorites()
+            ->favorites()
             ->syncWithoutDetaching([$this->prompt->id]);
 
         $this->count++;
@@ -38,7 +38,7 @@ class ButtonFavorite extends Component
     {
         auth()
             ->user()
-            ->prompt_favorites()
+            ->favorites()
             ->detach($this->prompt->id);
 
         $this->count--;

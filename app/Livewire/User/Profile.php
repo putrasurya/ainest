@@ -19,7 +19,7 @@ class Profile extends Component
     public bool $is_page_follower = false;
     public bool $is_page_following = false;
 
-    public function mount()
+    public function mount(): void
     {
         $this->determine_current_page();
         // set user
@@ -27,11 +27,11 @@ class Profile extends Component
         $this->user = $user;
     }
 
-    protected function determine_current_page()
+    protected function determine_current_page(): void
     {
-        $this->is_page_index = 'user.profile' === Route::currentRouteName();
-        $this->is_page_follower = 'user.profile.follower' === Route::currentRouteName();
-        $this->is_page_following = 'user.profile.following' === Route::currentRouteName();
+        $this->is_page_index = Route::is('user.profile');
+        $this->is_page_follower = Route::is('user.profile.follower');
+        $this->is_page_following = Route::is('user.profile.following');
     }
 
     #[Layout('layouts.app')]

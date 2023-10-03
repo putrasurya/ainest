@@ -70,7 +70,7 @@ class User extends Authenticatable
         return $this->hasMany(Prompt::class)->with('author');
     }
 
-    public function prompt_favorites()
+    public function favorites()
     {
         return $this->belongsToMany(Prompt::class, 'prompt_favorite', 'user_id', 'prompt_id');
     }

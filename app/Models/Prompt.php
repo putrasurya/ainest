@@ -2,18 +2,19 @@
 
 namespace App\Models;
 
+use App\Models\Scopes\OrderByLatestScope;
 use App\Models\Traits\HasDateFormat;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Prompt extends Model
 {
     use SoftDeletes;
-    use HasFactory;
     use HasDateFormat;
 
     protected $fillable = [
@@ -30,8 +31,14 @@ class Prompt extends Model
     ];
 
     protected $with = [
-        'author'
+        'author',
+        'tags'
     ];
+
+    protected static function booted(): void
+    {
+        static::addGlobalScope(new OrderByLatestScope());
+    }
 
     public function author() : BelongsTo
     {
@@ -48,9 +55,21 @@ class Prompt extends Model
         return $this->hasMany(PromptDiscussion::class)->whereNull('parent_id');
     }
 
-    public function histories()
+    public function histories(): HasMany
     {
         return $this->hasMany(PromptResult::class)->latest();
+    }
+
+    public function tags(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Tags::class,
+            PromptTags::class,
+            'prompt_id',
+            'tag_id',
+            'id',
+            'id'
+        );
     }
 
     public function hasHistory($user_id)
@@ -76,5 +95,29 @@ class Prompt extends Model
     public function totalUsedTimes(): Attribute
     {
         return Attribute::get(fn () => $this->hasMany(PromptResult::class)->count());
+    }
+
+    public function tagsString(): Attribute
+    {
+        return Attribute::get(function () {
+            $tags = array_map(fn ($tag) => $tag['tag'], $this->tags->toArray());
+            return implode(' ', $tags);
+        });
+    }
+
+    public function tagsStringComma(): Attribute
+    {
+        return Attribute::get(function () {
+            $tags = array_map(fn ($tag) => $tag['tag'], $this->tags->toArray());
+            return implode(', ', $tags);
+        });
+    }
+
+    public function tagsStringHash(): Attribute
+    {
+        return Attribute::get(function () {
+            $tags = array_map(fn ($tag) => '#'.$tag['tag'], $this->tags->toArray());
+            return implode(' ', $tags);
+        });
     }
 }

@@ -32,7 +32,7 @@
             @endif
 
             @if ($is_page_discussion)
-                <livewire:prompt.prompt-discussion :prompt="$prompt" :author="$prompt->user" />
+                <livewire:prompt.prompt-discussion :prompt="$prompt" :author="$prompt->author" />
             @endif
         </div>
     </div>

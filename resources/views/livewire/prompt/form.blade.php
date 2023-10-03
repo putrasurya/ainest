@@ -54,9 +54,25 @@
                             <div class="flex gap-4 flex-col flex-grow">
                                 <div>
                                     <x-label value="{{ __('Name') }}" />
-                                    <x-input-secondary wire:model="form.input_name.{{ $index }}" type="text" class="mt-1 block w-full max-w-xs" />
+                                    <div x-data="{ text: '{{ $form->input_name[$index] }}', copied: false }" class="flex gap-5 items-center text-slate-500 font-semibold">
+                                        <x-input-secondary x-model="text" wire:model="form.input_name.{{ $index }}" type="text" class="mt-1 block w-full max-w-xs" />
+                                        <button type="button"
+                                                x-show="text.trim() !== ''"
+                                                x-on:click="copyText('&lcub;&lcub; '+text+' &rcub;&rcub;'); copied=true;"
+                                                x-on:blur="copied=false"
+                                                class="flex items-center gap-2 cursor-pointer">
+                                            <span>
+                                                &lcub;&lcub;
+                                                <span x-text="text"></span>
+                                                &rcub;&rcub;
+                                            </span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" x-show="copied" class="text-green-500" viewBox="-5 -7 24 24" width="18" fill="currentColor"><path d="M5.486 9.73a.997.997 0 0 1-.707-.292L.537 5.195A1 1 0 1 1 1.95 3.78l3.535 3.535L11.85.952a1 1 0 0 1 1.415 1.414L6.193 9.438a.997.997 0 0 1-.707.292z"></path></svg>
+                                            <svg xmlns="http://www.w3.org/2000/svg" x-show="!copied" viewBox="-3 -2 24 24" width="15" fill="currentColor"><path d="M6 15H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3h3l3 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-3zm0-2V7a2 2 0 0 1 2-2h2V2H2v11h4zm8.172-6H8v11h8V8.828L14.172 7z"></path></svg>
+                                        </button>
+                                    </div>
                                     <x-input-error for="form.input_name.{{ $index }}" class="mt-2" />
                                 </div>
+
                                 <div>
                                     <x-label value="{{ __('Label') }}" />
                                     <x-input-secondary wire:model="form.input_label.{{ $index }}" type="text" class="mt-1 block w-full" />
@@ -85,13 +101,33 @@
             </x-slot>
 
             <x-slot name="description">
-                {!! __('This is where you construct your prompt, you can use the user input by mark it wrap it inside double curly bracket, example: &lcub;&lcub; subject &rcub;&rcub;') !!}
+                This is where you construct your prompt, you can use the user input by wrapping it inside double curly bracket, <span class="whitespace-nowrap">example: &lcub;&lcub; subject &rcub;&rcub;</span>
             </x-slot>
 
             <x-slot name="form">
                 <div class="col-span-6">
-                    <x-textarea wire:model="form.prompt" class="block w-full" rows="7" />
+                    <x-textarea wire:model="form.prompt" rows="7" resize placeholder="Prompt example:&#10;&#10;I run a blog aimed at &lcub;&lcub; audience &rcub;&rcub; about &lcub;&lcub; topic &rcub;&rcub;. Come up with 10 ideas that I could write about on my blog. For each idea, suggest 3 different titles." class="block w-full" />
                     <x-input-error for="form.prompt" class="mt-2" />
+                </div>
+            </x-slot>
+        </x-section>
+
+        <x-section-border />
+
+        <x-section>
+            <x-slot name="title">
+                {{ __('Prompt Tags') }}
+            </x-slot>
+
+            <x-slot name="description">
+                {{ __('Tags will enhance the discoverability of your prompt for other users') }}
+            </x-slot>
+
+            <x-slot name="form">
+                <div class="col-span-6">
+                    <x-label value="{{ __('Prompt Tags') }}" />
+                    <x-textarea wire:model="form.prompt_tags" placeholder="Place your tags here, seperate by comma. Example: blogging, coding, fun" rows="2" class="mt-1 block w-full" />
+                    <x-input-error for="form.prompt_tags" class="mt-2" />
                 </div>
             </x-slot>
         </x-section>

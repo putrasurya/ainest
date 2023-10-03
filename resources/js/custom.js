@@ -85,3 +85,20 @@ window.copyEditor = function (selector) {
         document.execCommand('copy');
     }
 }
+
+/**
+ * Copies the given plain text to the clipboard.
+ *
+ * @param text
+ */
+window.copyText = function (text) {
+    const input = document.createElement("input");
+    input.value = text;
+    input.select();
+    input.setSelectionRange(0, 99999);
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+    } else {
+        document.execCommand("copy");
+    }
+}
