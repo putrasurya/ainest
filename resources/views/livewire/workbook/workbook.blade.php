@@ -1,8 +1,8 @@
 <div>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-slate-800 dark:text-slate-200 leading-tight">
+        <x-mixed.page-title>
             {{ __('My Workbook') }}
-        </h2>
+        </x-mixed.page-title>
     </x-slot>
 
     @if ($is_table)

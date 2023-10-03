@@ -1,9 +1,9 @@
 @props(['user'])
 
 <div class="flex items-end justify-between">
-    <h2 class="font-semibold text-xl text-slate-800 dark:text-slate-200 leading-tight">
+    <x-mixed.page-title>
         {{ __($user->name) }}
-    </h2>
+    </x-mixed.page-title>
 
     <nav class="flex gap-8">
         <a wire:navigate href="{{ route('user.profile', ['username' => $user->username]) }}" class="{{ Route::is('user.profile') ? 'border-b-4 border-cyan-500' : 'text-slate-500' }}">Home</a>

@@ -1,9 +1,9 @@
 <div>
     <x-slot name="header">
         <div class="flex items-end justify-between">
-            <h2 class="font-semibold text-xl text-slate-800 dark:text-slate-200 leading-tight">
+            <x-mixed.page-title>
                 {{ __('Using Prompt') }}
-            </h2>
+            </x-mixed.page-title>
 
             <nav class="flex gap-8">
                 <a wire:navigate href="{{ route('prompt.page', ['id' => $prompt->id]) }}" class="{{ $is_page_index ? 'border-b-4 border-cyan-500' : 'text-slate-500' }}">Use Prompt</a>

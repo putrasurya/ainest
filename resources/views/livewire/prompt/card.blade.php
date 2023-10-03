@@ -1,6 +1,6 @@
-<div class="flex flex-row flex-wrap rounded-2xl relative {{ $detail ? 'bg-white p-3' : 'hover:ring-cyan-500 hover:ring-2 bg-white' }} {{ $class }}">
+<div class="flex flex-col flex-wrap rounded-2xl relative {{ $detail ? 'bg-white p-3' : 'hover:ring-cyan-500 hover:ring-2 bg-white' }} {{ $class }}">
 
-    <section class="self-start flex flex-col flex-grow w-full">
+    <section class="self-start flex flex-col w-full">
         <div class="flex justify-between items-center px-3 pt-3 self-start w-full">
             @if ($detail)
                 <div href="{{ route('user.profile', ['username' => $user->username]) }}" class="flex gap-3.5 items-center flex-grow">
@@ -43,15 +43,21 @@
                 </div>
             @endif
         </div>
-
-        @if (!$detail)
-            <a href="{{ route('prompt.page', ['id' => $prompt->id]) }}" class="group px-3 py-2 w-full grow">
-                <h4 class="mt-0 leading-5 text-slate-600 font-semibold group-hover:text-blue-400">
-                    <p class="line-clamp-3">{{ $prompt->title }}</p>
-                </h4>
-            </a>
-        @endif
     </section>
+
+    @if (!$detail)
+        <a href="{{ route('prompt.page', ['id' => $prompt->id]) }}" class="px-3 py-2 w-full group grow flex flex-col justify-between sm:h-[8rem]">
+            <h4 class="mt-0 leading-5 text-slate-600 font-semibold group-hover:text-blue-400">
+                <p class="line-clamp-3">{{ $prompt->title }}</p>
+            </h4>
+
+            <div class="pt-1.5 self-end text-slate-400 text-sm">
+                <p class="line-clamp-2">
+                    #facebook #animals #totoro #fun #onepiece #nakama #onepiece #nami #luffy #zoro
+                </p>
+            </div>
+        </a>
+    @endif
 
     @if($detail)
         <div class="px-3 py-2 w-full">
@@ -74,12 +80,6 @@
                 <a href="">#fun</a>
                 <a href="">#onepiece</a>
                 <a href="">#nakama</a>
-            </div>
-        @else
-            <div class="px-3 pb-3 text-slate-400 text-sm">
-                <p class="line-clamp-2">
-                    #facebook #animals #totoro #fun #onepiece #nakama #onepiece #nami #luffy #zoro
-                </p>
             </div>
         @endif
 
