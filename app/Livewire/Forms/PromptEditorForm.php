@@ -75,7 +75,24 @@ class PromptEditorForm extends Form
 
     public function update(): void
     {
-        $this->model->update($this->validate());
+        $validated = $this->validate();
+        $model = $this->model;
+
+        $exception = DB::transaction(function () use ($model, $validated) {
+            $model->update($validated);
+            $tag_ids = [];
+
+            foreach ($this->refine_tags() as $tagName) {
+                $tag = Tags::createOrFirst(['tag' => $tagName]);
+                $tag_ids[] = $tag->id;
+            }
+
+            $model->tags()->sync($tag_ids);
+        });
+
+        if (!is_null($exception)) {
+            throw $exception;
+        }
     }
 
     public function setPrompt(Prompt $prompt): void
@@ -91,7 +108,7 @@ class PromptEditorForm extends Form
 
     protected function refine_tags(): array
     {
-        $tags = array_map(fn ($tag) => trim($tag), explode(",", $this->prompt_tags));
+        $tags = array_map(fn ($tag) => str_replace(' ', '', $tag), explode(",", $this->prompt_tags));
         $tags = array_filter($tags, fn ($tag) => !is_null($tag) and $tag !== '');
 
         return array_unique($tags);

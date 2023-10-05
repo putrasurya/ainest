@@ -80,7 +80,8 @@
             <strong x-show="!minimize" class="block text-sm text-slate-400 tracking-wider uppercase">Saved Tags</strong>
             <svg x-show="minimize" class="text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -9 24 24" width="24" fill="currentColor"><path d="M3 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 2a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm14 0a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-2a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-7 2a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-2a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"></path></svg>
 
-            <nav class="flex flex-col gap-4 text-slate-500">
+            <nav class="flex flex-col items-start gap-4 text-slate-500"
+                :class="!minimize && 'overflow-hidden'">
                 @foreach ($saved_tags as $tags)
                     <a
                         wire:key="{{ $tags->id }}"
@@ -88,8 +89,8 @@
                         href="{{ route('lists.explore.tags', ['tag' => $tags->tag]) }}"
                         class="{{ Route::isWith('lists.explore.tags', $tags->tag) ? 'text-cyan-500 font-medium' : '' }} flex gap-3 items-center"
                         :class="minimize && 'group relative'">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 24 24" width="24" fill="currentColor"><path d="M6 6v2h2V6H6zm0-2h2V1a1 1 0 1 1 2 0v3h3a1 1 0 0 1 0 2h-3v2h3a1 1 0 0 1 0 2h-3v3a1 1 0 0 1-2 0v-3H6v3a1 1 0 0 1-2 0v-3H1a1 1 0 1 1 0-2h3V6H1a1 1 0 1 1 0-2h3V1a1 1 0 1 1 2 0v3z"></path></svg>
-                        <span :class="!minimize ? '' : 'whitespace-nowrap absolute left-full bg-slate-100 pl-2 py-2 pr-3 rounded-r-xl hidden group-hover:block'">{{ $tags->tag }}</span>
+                        <svg class="flex-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 24 24" width="24" fill="currentColor"><path d="M6 6v2h2V6H6zm0-2h2V1a1 1 0 1 1 2 0v3h3a1 1 0 0 1 0 2h-3v2h3a1 1 0 0 1 0 2h-3v3a1 1 0 0 1-2 0v-3H6v3a1 1 0 0 1-2 0v-3H1a1 1 0 1 1 0-2h3V6H1a1 1 0 1 1 0-2h3V1a1 1 0 1 1 2 0v3z"></path></svg>
+                        <span :class="!minimize ? '' : 'absolute left-full bg-slate-100 pl-2 py-2 pr-3 rounded-r-xl hidden group-hover:block'">{{ $tags->tag }}</span>
                     </a>
                 @endforeach
             </nav>
