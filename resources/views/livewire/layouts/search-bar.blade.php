@@ -1,0 +1,47 @@
+<div class="relative">
+    <label class="flex px-3 bg-slate-200 rounded-full w-[400px] focus-within:ring-2 focus-within:ring-cyan-500">
+        <svg class="text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="-2.5 -2.5 24 24" width="24" fill="currentColor"><path d="M8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12zm6.32-1.094l3.58 3.58a1 1 0 1 1-1.415 1.413l-3.58-3.58a8 8 0 1 1 1.414-1.414z"></path></svg>
+        <input x-model="search" wire:model.live.debounce.250ms="search" wire:blur="cleanup" type="search" placeholder="Search tags or prompts..." class="bg-transparent outline-none grow border-0 placeholder-slate-400 focus:ring-0" />
+    </label>
+
+    @if (isset($search_tags) and isset($search_prompts))
+        <section class="absolute top-full z-50 pt-3">
+            <div class="bg-white rounded-lg w-[400px] shadow shadow-lg p-3">
+                <div role="navigation">
+                    <strong class="block text-sm text-slate-400 tracking-wider uppercase pb-2">Tags</strong>
+
+                    <nav class="flex flex-col gap-2 text-slate-500">
+                        @foreach ($search_tags as $tag)
+                            <a wire:navigate href="{{ route('lists.explore.tags', ['tag' => $tag->tag]) }}" class="flex gap-1 items-center hover:text-cyan-500 hover:font-medium">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 24 24" width="24" fill="currentColor"><path d="M6 6v2h2V6H6zm0-2h2V1a1 1 0 1 1 2 0v3h3a1 1 0 0 1 0 2h-3v2h3a1 1 0 0 1 0 2h-3v3a1 1 0 0 1-2 0v-3H6v3a1 1 0 0 1-2 0v-3H1a1 1 0 1 1 0-2h3V6H1a1 1 0 1 1 0-2h3V1a1 1 0 1 1 2 0v3z"></path></svg>
+                                {{ $tag->tag }}
+                            </a>
+                        @endforeach
+
+                        @if (0 === $search_tags->count())
+                            <em>No result</em>
+                        @endif
+                    </nav>
+                </div>
+
+                <div class="block my-3 h-0.5 bg-slate-100 -ml-3 -mr-3"></div>
+
+                <div role="navigation">
+                    <strong class="block text-sm text-slate-400 tracking-wider uppercase pb-2">Prompts</strong>
+
+                    <nav class="flex flex-col gap-2 text-slate-500">
+                        @foreach ($search_prompts as $prompt)
+                            <a wire:navigate href="{{ route('prompt.page', ['id' => $prompt->id]) }}" class="flex gap-1 items-center hover:text-cyan-500 hover:font-medium">
+                                {{ $prompt->title }}
+                            </a>
+                        @endforeach
+
+                        @if (0 === $search_prompts->count())
+                            <em>No result</em>
+                        @endif
+                    </nav>
+                </div>
+            </div>
+        </section>
+    @endif
+</div>

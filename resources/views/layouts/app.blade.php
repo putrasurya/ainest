@@ -20,22 +20,27 @@
     <body class="font-sans antialiased text-slate-700">
         <x-banner />
 
-        <div class="min-h-screen bg-slate-200 dark:bg-gray-900">
-            @livewire('navigation-menu')
+        <div class="min-h-screen bg-slate-200 dark:bg-slate-900 flex">
+            <livewire:layouts.side-navigation />
 
-            <!-- Page Heading -->
-            @if (isset($header))
-                <header class="bg-white dark:bg-gray-800 shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endif
+            <div class="grow">
+                <livewire:navigation-menu />
 
-            <!-- Page Content -->
-            <main class="max-w-7xl mx-auto">
-                {{ $slot }}
-            </main>
+                <!-- Page Heading -->
+                @if (isset($header))
+                    <header>
+                        <div class="max-w-7xl mx-auto pt-6 pb-0 px-4 sm:px-6 lg:px-8">
+                            {{ $header }}
+                        </div>
+                    </header>
+                @endif
+
+                <!-- Page Content -->
+                <main class="max-w-7xl mx-auto">
+                    {{ $slot }}
+                </main>
+            </div>
+
         </div>
 
         @stack('modals')

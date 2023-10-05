@@ -32,7 +32,8 @@ class Prompt extends Model
 
     protected $with = [
         'author',
-        'tags'
+        'tags',
+        'metrics'
     ];
 
     protected static function booted(): void
@@ -58,6 +59,11 @@ class Prompt extends Model
     public function histories(): HasMany
     {
         return $this->hasMany(PromptResult::class)->latest();
+    }
+
+    public function metrics()
+    {
+        return $this->hasOne(PromptMetrics::class);
     }
 
     public function tags(): BelongsToMany
@@ -119,5 +125,24 @@ class Prompt extends Model
             $tags = array_map(fn ($tag) => '#'.$tag['tag'], $this->tags->toArray());
             return implode(' ', $tags);
         });
+    }
+
+    public function scopeFilter(Builder $query, string $filter)
+    {
+        return [
+
+            'newest' => fn () => $query->latest(),
+
+            'latest_used' => fn () => $query
+                ->withoutGlobalScope(OrderByLatestScope::class)
+                ->join('prompt_metrics', 'prompt_id', '=', 'id')
+                ->orderBy('prompt_metrics.latest_used_timestamp', 'desc'),
+
+            'most_favorite' => fn () => $query
+                ->withoutGlobalScope(OrderByLatestScope::class)
+                ->join('prompt_metrics', 'prompt_id', '=', 'id')
+                ->orderBy('prompt_metrics.total_favorite', 'desc'),
+
+        ][ $filter ]();
     }
 }

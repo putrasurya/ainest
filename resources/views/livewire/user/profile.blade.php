@@ -11,16 +11,18 @@
                         <img src="{{ $user->profile_photo_url }}" alt="{{ $user->name }}" class="w-full" />
                     </figure>
                     <div class="flex-grow">
-                        <p class="font-semibold whitespace-nowrap">{{ $user->name }}</p>
+                        <p class="font-medium whitespace-nowrap">{{ $user->name }}</p>
                         <span class="text-slate-600">{{ '@'.$user->username }}</span>
                     </div>
                 </a>
             </div>
 
             <div class="">
-                <div class="rounded-md ring-2 ring-offset-2 ring-slate-300 w-full">
-                    <livewire:user.follow-button :user="$user" class="w-full" />
-                </div>
+                @if (!Auth::user()->is($user))
+                    <div class="rounded-md ring-2 ring-offset-2 ring-slate-300 w-full">
+                        <livewire:user.follow-button :user="$user" class="w-full" />
+                    </div>
+                @endif
 
                 <span class="text-slate-600 flex gap-2 mt-3 justify-center">
                     <a wire:navigate href="{{ route('user.profile.follower', ['username' => $user->username]) }}" class="flex gap-1" wire:navigate>

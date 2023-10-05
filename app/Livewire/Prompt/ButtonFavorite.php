@@ -3,6 +3,8 @@
 namespace App\Livewire\Prompt;
 
 use App\Models\Prompt;
+use App\Models\PromptFavorite;
+use App\Models\PromptMetrics;
 use Livewire\Component;
 
 class ButtonFavorite extends Component
@@ -24,7 +26,7 @@ class ButtonFavorite extends Component
         $this->add_favorite();
     }
 
-    public function add_favorite(): void
+    protected function add_favorite(): void
     {
         auth()
             ->user()
@@ -32,9 +34,10 @@ class ButtonFavorite extends Component
             ->syncWithoutDetaching([$this->prompt->id]);
 
         $this->count++;
+        $this->update_prompt_metrics();
     }
 
-    public function remove_favorite(): void
+    protected function remove_favorite(): void
     {
         auth()
             ->user()
@@ -42,6 +45,15 @@ class ButtonFavorite extends Component
             ->detach($this->prompt->id);
 
         $this->count--;
+        $this->update_prompt_metrics();
+    }
+
+    protected function update_prompt_metrics()
+    {
+        PromptMetrics::where('prompt_id', $this->prompt->id)
+            ->update([
+                'total_favorite' => PromptFavorite::where('prompt_id', $this->prompt->id)->count()
+            ]);
     }
 
     public function render()

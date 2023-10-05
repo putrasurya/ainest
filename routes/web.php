@@ -29,7 +29,7 @@ Route::middleware([
     'verified',
 ])->group(function () {
     Route::get('/dashboard', function () {
-        redirect('lists.explore');
+        return redirect()->route('lists.explore');
     });
 
     Route::get('/my', Lists::class)->name('lists.my');

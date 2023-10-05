@@ -9,7 +9,7 @@
                     </a>
                     <div class="flex flex-col gap-2 flex-grow">
                         <a wire:navigate href="{{ route('user.profile', ['username' => $prompt->author->username]) }}" class="flex gap-2 items-center group">
-                            <span class="block group-hover:text-blue-400 font-semibold">{{ $prompt->author->username }}</span>
+                            <span class="block group-hover:text-blue-400 font-medium">{{ $prompt->author->username }}</span>
                         </a>
                         <livewire:user.follow-button :user="$prompt->author" size="xs" class="px-3" />
                     </div>
@@ -20,7 +20,7 @@
                 <div class="flex justify-between w-full items-start">
                     <a wire:navigate href="{{ route('user.profile', ['username' => $prompt->author->username]) }}" class="flex gap-2 items-center group flex-grow">
                         <figure class="rounded-full overflow-hidden inline-block h-7 w-7"><img alt="profile photo" class="w-full" src="{{ $prompt->author->profile_photo_url }}" /></figure>
-                        <span class="text-sm text-slate-400 group-hover:text-blue-400 group-hover:font-semibold">{{ $prompt->author->username }}</span>
+                        <span class="text-sm text-slate-400 group-hover:text-blue-400 group-hover:font-medium">{{ $prompt->author->username }}</span>
                     </a>
 
                     @if (Auth::user()->is($prompt->author))
@@ -47,7 +47,7 @@
 
     @if (!$detail)
         <a wire:navigate href="{{ route('prompt.page', ['id' => $prompt->id]) }}" class="px-3 py-2 w-full group grow flex flex-col justify-between sm:h-[8rem]">
-            <h4 class="mt-0 leading-5 text-slate-600 font-semibold group-hover:text-blue-400">
+            <h4 class="mt-0 leading-5 text-slate-600 font-medium group-hover:text-blue-400">
                 <p class="line-clamp-3">{{ $prompt->title }}</p>
             </h4>
 
@@ -61,7 +61,7 @@
 
     @if($detail)
         <div class="px-3 py-2 w-full">
-            <h4 class="leading-7 text-slate-600 font-semibold text-lg mb-3 mt-3 block">{{ $prompt->title }}</h4>
+            <h4 class="leading-7 text-slate-600 font-medium text-lg mb-3 mt-3 block">{{ $prompt->title }}</h4>
             <div class="mb-3 text-slate-600" id="prompt-description">{!! $prompt->description !!}</div>
             <time class="text-sm text-slate-400">
                 <span>{{ $prompt->created_at_short }}</span>

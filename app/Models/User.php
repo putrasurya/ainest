@@ -70,26 +70,39 @@ class User extends Authenticatable
         return $this->hasMany(Prompt::class)->with('author');
     }
 
-    public function favorites()
+    public function favorites(): BelongsToMany
     {
         return $this->belongsToMany(Prompt::class, 'prompt_favorite', 'user_id', 'prompt_id');
     }
 
-    public function followings()
+    public function tags(): BelongsToMany
+    {
+        return $this->belongsToMany(Tags::class, 'tags_saved', 'user_id', 'tag_id');
+    }
+
+    public function followings(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'user_follows', 'follower_id', 'user_id');
     }
 
-    public function followers()
+    public function followers(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'user_follows', 'user_id', 'follower_id');
     }
 
-    public function is_following(User $user)
+    public function is_following(User $user): bool
     {
         return $this->followings()->where([
                 'user_id' => $user->id,
                 'follower_id' => $this->id])
             ->exists();
+    }
+
+    public function is_tags_saved(Tags $tag): bool
+    {
+        return $this->tags()->where([
+            'user_id' => $this->id,
+            'tag_id' => $tag->id
+        ])->exists();
     }
 }

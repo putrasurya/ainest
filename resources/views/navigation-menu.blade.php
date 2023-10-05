@@ -1,29 +1,23 @@
-<nav x-data="{ open: false }" class="bg-white dark:bg-slate-800 border-b border-slate-100 dark:border-slate-700">
+<nav x-data="{ open: false }" class="bg-slate-100 border-b border-slate-300">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between h-16">
+        <div class="flex justify-between items-center h-16">
             <div class="flex">
-                <!-- Logo -->
-                <div class="shrink-0 flex items-center">
-                    <a href="{{ route('lists.explore') }}">
-                        <x-application-mark class="block h-9 w-auto" />
-                    </a>
-                </div>
-
+                <livewire:layouts.search-bar />
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
-                    <x-nav-link href="{{ route('lists.explore') }}" :active="request()->routeIs('lists.explore')">
-                        {{ __('Explore') }}
-                    </x-nav-link>
-                    <x-nav-link href="{{ route('prompt.create') }}" :active="request()->routeIs('prompt.create')">
-                        {{ __('Create Prompt') }}
-                    </x-nav-link>
-                    <x-nav-link href="{{ route('lists.my') }}" :active="request()->routeIs('app.my')">
-                        {{ __('My Prompts') }}
-                    </x-nav-link>
-                    <x-nav-link href="{{ route('workbook') }}" :active="request()->routeIs('workbook')">
-                        {{ __('Workbook') }}
-                    </x-nav-link>
+{{--                    <x-nav-link href="{{ route('lists.explore') }}" :active="request()->routeIs('lists.explore')">--}}
+{{--                        {{ __('Explore') }}--}}
+{{--                    </x-nav-link>--}}
+{{--                    <x-nav-link href="{{ route('prompt.create') }}" :active="request()->routeIs('prompt.create')">--}}
+{{--                        {{ __('Create Prompt') }}--}}
+{{--                    </x-nav-link>--}}
+{{--                    <x-nav-link href="{{ route('lists.my') }}" :active="request()->routeIs('app.my')">--}}
+{{--                        {{ __('My Prompts') }}--}}
+{{--                    </x-nav-link>--}}
+{{--                    <x-nav-link href="{{ route('workbook') }}" :active="request()->routeIs('workbook')">--}}
+{{--                        {{ __('Workbook') }}--}}
+{{--                    </x-nav-link>--}}
                 </div>
             </div>
 
@@ -85,7 +79,7 @@
                     <x-dropdown align="right" width="48">
                         <x-slot name="trigger">
                             @if (Laravel\Jetstream\Jetstream::managesProfilePhotos())
-                                <button class="flex text-sm border-2 border-transparent rounded-full focus:outline-none focus:border-slate-300 transition">
+                                <button class="flex text-sm border-2 border-slate-200 rounded-full focus:outline-none focus:border-slate-300 transition">
                                     <img class="h-8 w-8 rounded-full object-cover" src="{{ Auth::user()->profile_photo_url }}" alt="{{ Auth::user()->name }}" />
                                 </button>
                             @else

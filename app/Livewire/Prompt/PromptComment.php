@@ -27,7 +27,7 @@ class PromptComment extends Component
     {
         $this->show_replies = !$this->show_replies;
 
-        if (!$this->show_replies && $this->open_comment_box) {
+        if (!$this->show_replies and $this->open_comment_box) {
             $this->toggle_comment_box();
         }
     }

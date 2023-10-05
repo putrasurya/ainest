@@ -3,7 +3,6 @@
 namespace App\Livewire\Prompt;
 
 use App\Models\Prompt;
-use App\Models\PromptFavorite;
 use Illuminate\Support\Facades\Route;
 use Livewire\Attributes\Layout;
 use Livewire\Component;

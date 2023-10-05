@@ -3,6 +3,7 @@
 namespace App\Livewire\Forms;
 
 use App\Models\Prompt;
+use App\Models\PromptMetrics;
 use App\Models\PromptTags;
 use App\Models\Tags;
 use Illuminate\Support\Facades\DB;
@@ -57,6 +58,8 @@ class PromptEditorForm extends Form
                 ->prompts()
                 ->create($prompt_values);
 
+            PromptMetrics::create(['prompt_id' => $prompt->id]);
+
             foreach ($this->refine_tags() as $tagName) {
                 $tag = Tags::createOrFirst(['tag' => $tagName]);
                 PromptTags::insert(['tag_id' => $tag->id, 'prompt_id' => $prompt->id]);
@@ -89,7 +92,7 @@ class PromptEditorForm extends Form
     protected function refine_tags(): array
     {
         $tags = array_map(fn ($tag) => trim($tag), explode(",", $this->prompt_tags));
-        $tags = array_filter($tags, fn ($tag) => !is_null($tag) && $tag !== '');
+        $tags = array_filter($tags, fn ($tag) => !is_null($tag) and $tag !== '');
 
         return array_unique($tags);
     }

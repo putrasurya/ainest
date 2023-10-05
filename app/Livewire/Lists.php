@@ -12,27 +12,36 @@ use Livewire\Component;
 class Lists extends Component
 {
     public Collection $prompts;
+    public Tags $tags;
+
     public string $title;
+    public string $filter = 'newest';
 
     // route param
     public ?string $tag = '';
 
     public function mount(): void
     {
+        $this->define_tag_if_possible();
+        $this->define_lists_and_title();
+    }
+
+    public function define_lists_and_title(): void
+    {
         $routeName = $this->define_route_name();
 
         $this->prompts =  [
-            'lists.my' => fn () => auth()->user()->prompts,
-            'lists.favorite' => fn () => auth()->user()->favorites,
-            'lists.explore' => fn () => Prompt::newest()->get(),
-            'lists.explore.tags' => fn () => Tags::which($this->tag)->firstOrFail()->prompts
+            'lists.my' => fn () => auth()->user()->prompts()->filter($this->filter)->get(),
+            'lists.favorite' => fn () => auth()->user()->favorites()->filter($this->filter)->get(),
+            'lists.explore' => fn () => Prompt::filter($this->filter)->get(),
+            'lists.explore.tags' => fn () => Tags::which($this->tag)->firstOrFail()->prompts()->filter($this->filter)->get(),
         ][ $routeName ]();
 
         $this->title = [
             'lists.my' => 'My Prompts',
             'lists.favorite' => 'Favorite Prompts',
             'lists.explore' => 'Newest Prompts',
-            'lists.explore.tags' => '#'.$this->tag
+            'lists.explore.tags' => $this->tag
         ][ $routeName ];
     }
 
@@ -52,6 +61,12 @@ class Lists extends Component
         }
 
         return 'lists.my';
+    }
+
+    protected function define_tag_if_possible(): void
+    {
+        if ('' === $this->tag) return;
+        $this->tags = Tags::firstOrCreate(['tag' => $this->tag]);
     }
 
     #[Layout('layouts.app')]

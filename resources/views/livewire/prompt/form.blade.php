@@ -54,7 +54,7 @@
                             <div class="flex gap-4 flex-col flex-grow">
                                 <div>
                                     <x-label value="{{ __('Name') }}" />
-                                    <div x-data="{ text: '{{ $form->input_name[$index] }}', copied: false }" class="flex gap-5 items-center text-slate-500 font-semibold">
+                                    <div x-data="{ text: '{{ $form->input_name[$index] }}', copied: false }" class="flex gap-5 items-center text-slate-500 font-medium">
                                         <x-input-secondary x-model="text" wire:model="form.input_name.{{ $index }}" type="text" class="mt-1 block w-full max-w-xs" />
                                         <button type="button"
                                                 x-show="text.trim() !== ''"

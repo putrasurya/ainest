@@ -1,9 +1,34 @@
-<div class="p-7 py-10">
-    <x-slot name="header">
+<div>
+    <section class="max-w-7xl mx-auto pt-6 pb-0 px-4 sm:px-6 lg:px-8">
         <x-mixed.page-title>
-            {{ __($title) }}
-        </x-mixed.page-title>
-    </x-slot>
+            <div class="flex gap-7 justify-between items-end">
+                @if (Route::is('lists.explore.tags'))
+                    <header class="flex gap-5 items-center">
+                        <div class="flex items-center text-cyan-700">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 24 24" width="27" fill="currentColor"><path d="M6 6v2h2V6H6zm0-2h2V1a1 1 0 1 1 2 0v3h3a1 1 0 0 1 0 2h-3v2h3a1 1 0 0 1 0 2h-3v3a1 1 0 0 1-2 0v-3H6v3a1 1 0 0 1-2 0v-3H1a1 1 0 1 1 0-2h3V6H1a1 1 0 1 1 0-2h3V1a1 1 0 1 1 2 0v3z"></path></svg>
+                            <span>{{ __($title) }}</span>
+                        </div>
+                        <livewire:user.save-tags-button :tags="$tags" />
+                    </header>
+                @else
+                    {{ __($title) }}
+                @endif
 
-    <x-mixed.prompts-list :prompts="$prompts" />
+                <div>
+                    <label class="flex gap-3 items-center">
+                        <svg class="text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -4 24 24" width="20" fill="currentColor"><path d="M9 12V1a1 1 0 1 1 2 0v11h1a1 1 0 0 1 0 2h-1v1a1 1 0 0 1-2 0v-1H8a1 1 0 0 1 0-2h1zm7-10V1a1 1 0 0 1 2 0v1h1a1 1 0 0 1 0 2h-1v11a1 1 0 0 1-2 0V4h-1a1 1 0 0 1 0-2h1zM4 5h1a1 1 0 1 1 0 2H4v8a1 1 0 0 1-2 0V7H1a1 1 0 1 1 0-2h1V1a1 1 0 1 1 2 0v4z"></path></svg>
+                        <select wire:model="filter" wire:change="define_lists_and_title" class="bg-slate-50 rounded-xl border-0 text-sm focus:ring-cyan-500">
+                            <option value="newest">Newest</option>
+                            <option value="latest_used">Latest used</option>
+                            <option value="most_favorite">Most Favorite</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+        </x-mixed.page-title>
+    </section>
+
+    <div class="px-8 py-10">
+        <x-mixed.prompts-list :prompts="$prompts" />
+    </div>
 </div>
