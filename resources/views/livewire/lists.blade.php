@@ -29,6 +29,13 @@
     </section>
 
     <div class="px-8 py-10">
+        @if ($prompts->isNotEmpty())
         <x-mixed.prompts-list :prompts="$prompts" />
+        @else
+            <div class="flex flex-col text-slate-400 items-center justify-center">
+                <x-placeholder-data class="text-slate-300 w-96" />
+                <h3 class="text-xl mt-5 mb-8">No Data</h3>
+            </div>
+        @endif
     </div>
 </div>

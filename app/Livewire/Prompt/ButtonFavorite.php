@@ -48,6 +48,7 @@ class ButtonFavorite extends Component
         $this->update_prompt_metrics();
     }
 
+    // TODO: refactor to use increment and decrement
     protected function update_prompt_metrics()
     {
         PromptMetrics::where('prompt_id', $this->prompt->id)

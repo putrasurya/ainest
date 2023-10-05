@@ -1,16 +1,24 @@
 <div>
-    <ul>
-        @foreach ($prompt->histories as $history)
-            <li>
-                <a wire:navigate href="{{ route('prompt.page.result', ['id' => $prompt->id, 'result_id' => $history->id]) }}" class="flex items-center justify-between hover:bg-white py-2 px-2 rounded-lg">
-                    <span class="flex items-center gap-1">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M11 9h4a1 1 0 0 1 0 2h-5a1 1 0 0 1-1-1V4a1 1 0 1 1 2 0v5zm-1 11C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path></svg>
-                        <span>{{ $history->created_at_long }}</span>
-                    </span>
-                    <span class="flex-grow h-0.5 border border-gray-300 border-dashed mx-3"></span>
-                    <span>{{ $history->total_words }} words used</span>
-                </a>
-            </li>
-        @endforeach
-    </ul>
+    @if ($prompt->histories->isNotEmpty())
+        <ul>
+            @foreach ($prompt->histories as $history)
+                <li>
+                    <a wire:navigate href="{{ route('prompt.page.result', ['id' => $prompt->id, 'result_id' => $history->id]) }}" class="flex items-center justify-between hover:bg-white py-2 px-2 rounded-lg">
+                        <span class="flex items-center gap-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M11 9h4a1 1 0 0 1 0 2h-5a1 1 0 0 1-1-1V4a1 1 0 1 1 2 0v5zm-1 11C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path></svg>
+                            <span>{{ $history->created_at_long }}</span>
+                        </span>
+                        <span class="flex-grow h-0.5 border border-gray-300 border-dashed mx-3"></span>
+                        <span>{{ $history->total_words }} words used</span>
+                    </a>
+                </li>
+            @endforeach
+        </ul>
+    @else
+        <div class="flex flex-col text-slate-400 items-center justify-center">
+            <x-placeholder-history class="text-slate-300 w-96" />
+            <h3 class="text-xl mt-5">There is no record of the prompt you used</h3>
+            <p class="mt-2">Please try using a prompt first</p>
+        </div>
+    @endif
 </div>
