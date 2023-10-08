@@ -52,6 +52,7 @@
         <livewire:prompt.card :prompt="$workbook->prompt" class="max-w-sm" />
     </footer>
 
+    {{--TODO: use cancel button instead of esc--}}
     <x-dialog-modal wire:model="delete_modal">
         <x-slot:title>Delete Confirmation</x-slot:title>
         <x-slot:content>

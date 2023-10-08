@@ -46,7 +46,7 @@ class Editor extends Component
     public function delete_workbook(): void
     {
         $this->workbook->delete();
-        redirect(route('workbook'));
+        $this->redirect(route('workbook'), navigate: true);
     }
 
     public function render()

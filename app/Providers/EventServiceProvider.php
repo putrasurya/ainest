@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Events\PromptUsedEvent;
+use App\Listeners\MembershipUsageUpdateListener;
 use App\Listeners\PromptMetricsUsageUpdateListener;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
@@ -22,6 +23,7 @@ class EventServiceProvider extends ServiceProvider
         ],
         PromptUsedEvent::class => [
             PromptMetricsUsageUpdateListener::class,
+            MembershipUsageUpdateListener::class,
         ],
     ];
 

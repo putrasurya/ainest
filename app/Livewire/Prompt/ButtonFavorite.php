@@ -34,7 +34,7 @@ class ButtonFavorite extends Component
             ->syncWithoutDetaching([$this->prompt->id]);
 
         $this->count++;
-        $this->update_prompt_metrics();
+        $this->increment_prompt_metrics();
     }
 
     protected function remove_favorite(): void
@@ -45,16 +45,19 @@ class ButtonFavorite extends Component
             ->detach($this->prompt->id);
 
         $this->count--;
-        $this->update_prompt_metrics();
+        $this->decrement_prompt_metrics();
     }
 
-    // TODO: refactor to use increment and decrement
-    protected function update_prompt_metrics()
+    protected function increment_prompt_metrics(): void
     {
         PromptMetrics::where('prompt_id', $this->prompt->id)
-            ->update([
-                'total_favorite' => PromptFavorite::where('prompt_id', $this->prompt->id)->count()
-            ]);
+            ->increment('total_favorite', 1);
+    }
+
+    protected function decrement_prompt_metrics(): void
+    {
+        PromptMetrics::where('prompt_id', $this->prompt->id)
+            ->decrement('total_favorite', 1);
     }
 
     public function render()

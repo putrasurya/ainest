@@ -43,6 +43,10 @@
 
         </div>
 
+        @persist('membership-paywall')
+            <livewire:membership.paywall />
+        @endpersist
+
         @stack('modals')
 
         @livewireScripts

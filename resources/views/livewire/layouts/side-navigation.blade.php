@@ -95,5 +95,7 @@
                 @endforeach
             </nav>
         </div>
+
+        {{ time() }}
     </nav>
 </aside>

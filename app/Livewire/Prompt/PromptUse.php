@@ -4,6 +4,8 @@ namespace App\Livewire\Prompt;
 
 use App\Actions\GenerateOpenAICompletion;
 use App\Models;
+use App\Policies\MembershipUsageLimitPolicy;
+use Illuminate\Support\Facades\Gate;
 use Livewire\Component;
 use OpenAI\Laravel\Facades\OpenAI;
 
@@ -23,6 +25,11 @@ class PromptUse extends Component
 
     public function generate_result(): void
     {
+        if (!Gate::allows('use-prompt')) {
+            $this->dispatch('show-paywall');
+            return;
+        }
+
         $validator = validator()->make($this->user_input,
             ['*' => 'required'],
             ['*' => 'This field is required']
@@ -54,7 +61,7 @@ class PromptUse extends Component
 
         $result->save();
 
-        redirect()->route('prompt.page.result', ['id' => $this->prompt->id, 'result_id' => $result->id]);
+        $this->redirect(route('prompt.page.result', ['id' => $this->prompt->id, 'result_id' => $result->id]), navigate: true);
     }
 
     public function render()

@@ -3,11 +3,15 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Actions\MembershipUsageHasReachLimit;
+use App\Models\Scopes\ActiveMembershipPlanScope;
 use App\Models\Traits\HasDateFormat;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
@@ -90,6 +94,11 @@ class User extends Authenticatable
         return $this->belongsToMany(User::class, 'user_follows', 'user_id', 'follower_id');
     }
 
+    public function membership(): HasOne
+    {
+        return $this->hasOne(MembershipUserPlan::class);
+    }
+
     public function is_following(User $user): bool
     {
         return $this->followings()->where([
@@ -104,5 +113,10 @@ class User extends Authenticatable
             'user_id' => $this->id,
             'tag_id' => $tag->id
         ])->exists();
+    }
+
+    public function is_membership(): bool
+    {
+        return $this->membership()->exists();
     }
 }
