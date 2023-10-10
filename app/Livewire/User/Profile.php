@@ -18,6 +18,7 @@ class Profile extends Component
     public bool $is_page_index = false;
     public bool $is_page_follower = false;
     public bool $is_page_following = false;
+    public bool $is_page_purchases = false;
 
     public function mount(): void
     {
@@ -32,6 +33,7 @@ class Profile extends Component
         $this->is_page_index = Route::is('user.profile');
         $this->is_page_follower = Route::is('user.profile.follower');
         $this->is_page_following = Route::is('user.profile.following');
+        $this->is_page_purchases = Route::is('user.profile.purchase');
     }
 
     #[Layout('layouts.app')]

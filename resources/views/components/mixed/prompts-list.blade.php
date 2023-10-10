@@ -4,4 +4,11 @@
     @foreach($prompts as $prompt)
         <livewire:prompt.card wire:key="{{ $prompt->id }}" :prompt="$prompt" class="col-span-1" />
     @endforeach
+
+    @if (count($prompts) === 0)
+        <div class="col-span-4 flex flex-col text-slate-400 items-center justify-center">
+            <x-placeholder-data class="text-slate-300 w-96" />
+            <h3 class="text-xl mt-5 mb-8">This user does not have any prompts</h3>
+        </div>
+    @endif
 </section>

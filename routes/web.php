@@ -1,5 +1,7 @@
 <?php
 
+use App\Livewire\Checkout\CancelPage;
+use App\Livewire\Checkout\SuccessPage;
 use App\Livewire\Lists;
 use App\Livewire\Prompt\FormCreate;
 use App\Livewire\Prompt\FormUpdate;
@@ -47,7 +49,11 @@ Route::middleware([
     Route::get('/u/{username}', Profile::class)->name('user.profile');
     Route::get('/u/{username}/following', Profile::class)->name('user.profile.following');
     Route::get('/u/{username}/follower', Profile::class)->name('user.profile.follower');
+    Route::get('/u/{username}/purchase', Profile::class)->name('user.profile.purchase');
 
     Route::get('/workbook', Workbook::class)->name('workbook');
     Route::get('/workbook/editor/{workbook_id}', Workbook::class)->name('workbook.editor');
+
+    Route::get('/checkout/success/{invoice_id}', SuccessPage::class)->name('checkout.success');
+    Route::get('/checkout/cancel/{invoice_id}', CancelPage::class)->name('checkout.cancel');
 });

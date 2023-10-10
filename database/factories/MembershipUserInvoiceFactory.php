@@ -16,7 +16,8 @@ class MembershipUserInvoiceFactory extends Factory
             'payment_date' => Carbon::now(),
             'payment_status' => $this->faker->word(),
             'total_amount' => $this->faker->randomFloat(),
-            'currency' => $this->faker->currencyCode(),
+            'currency' => 'USD',
+            'currency_symbol' => '$',
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];

@@ -40,6 +40,10 @@
                 <x-mixed.prompts-list :prompts="auth()->user()->prompts" class="mt-5" />
             @endif
 
+            @if ($is_page_purchases)
+                <livewire:user.purchase-history :user="$user" />
+            @endif
+
             @if ($is_page_follower)
                 <livewire:user.follower :user="$user" />
             @endif

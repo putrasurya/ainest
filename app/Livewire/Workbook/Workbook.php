@@ -26,7 +26,7 @@ class Workbook extends Component
 
     public function determine_current_page(): void
     {
-        $this->is_page_table = Route::is('workbook') or Route::is('workbook.pagination');
+        $this->is_page_table = Route::is('workbook') || Route::is('workbook.pagination');
         $this->is_page_editor = Route::is('workbook.editor');
     }
 

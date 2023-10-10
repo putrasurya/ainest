@@ -13,7 +13,7 @@
         :class="minimize ? 'items-center justify-center' : 'px-10'">
 
         <div class="shrink-0 flex items-center">
-            <a href="{{ route('lists.explore') }}">
+            <a wire:navigate href="{{ route('lists.explore') }}">
                 <figure :class="minimize && 'hidden'">
                     <x-application-mark />
                 </figure>
@@ -96,6 +96,5 @@
             </nav>
         </div>
 
-        {{ time() }}
     </nav>
 </aside>

@@ -17,7 +17,7 @@ class MembershipUsageHasReachLimit
         $words_reach_limit = $membership->words_used >= $plan->words_quota;
         $tokens_reach_limit = $membership->tokens_used >= $plan->tokens_quota;
 
-        if ($words_reach_limit or $tokens_reach_limit) {
+        if ($words_reach_limit || $tokens_reach_limit) {
             return true;
         }
 

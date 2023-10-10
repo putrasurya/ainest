@@ -18,6 +18,11 @@ return new class extends Migration {
             $table->foreignId('membership_plan_id')
                 ->constrained();
 
+            $table->foreignId('membership_user_invoice_id')
+                ->constrained()
+                ->cascadeOnDelete()
+                ->cascadeOnUpdate();
+
             $table->foreignId('user_id')
                 ->constrained()
                 ->cascadeOnDelete()

@@ -2,11 +2,12 @@
 
 namespace App\Actions;
 
-use App\Enums\PaymentStatus;
+use App\Enums\PaymentStatusEnum;
 use App\Helpers\Helper;
 use App\Models\MembershipPlan;
 use App\Models\MembershipUserInvoice;
 use App\Models\MembershipUserPlan;
+use App\Models\Scopes\ActiveMembershipPlanScope;
 use App\Models\User;
 use Carbon\Carbon;
 use Carbon\CarbonInterval;
@@ -14,34 +15,29 @@ use Illuminate\Support\Facades\DB;
 
 class ActivateMembership
 {
-    public function __invoke(User $user, MembershipPlan $plan, bool $manual_activate)
+    public function __invoke(User $user, MembershipPlan $plan, MembershipUserInvoice $invoice): void
     {
-        $exception = DB::transaction(function () use ($user, $plan, $manual_activate) {
-            $user_plan = MembershipUserPlan::create([
-                'user_id' => $user->id,
-                'membership_plan_id' => $plan->id,
-                'expiration_at' => Helper::GetDurationDate($plan->subscription_duration, $plan->duration_metric)
-            ]);
+        $activation_has_been_made = $this->checkIfActivationAlreadyMade($user, $plan, $invoice);
 
-            if ($manual_activate) {
-                MembershipUserInvoice::create([
-                    'user_id' => $user->id,
-                    'membership_user_plan_id' => $user_plan->id,
-                    'status' => 'paid',
-                    'total_amount' => 0,
-                    'currency' => $plan->currency,
-                    'payment_status' => PaymentStatus::Paid
-                ]);
-                return;
-            }
-
-            // TODO: activate membership after payment notification
-        });
-
-        if (is_null($exception)) {
-            return true;
+        if ($activation_has_been_made) {
+            return;
         }
 
-        throw $exception;
+        MembershipUserPlan::create([
+            'user_id' => $user->id,
+            'membership_plan_id' => $plan->id,
+            'membership_user_invoice_id' => $invoice->id,
+            'expiration_at' => Helper::GetDurationDate($plan->duration_count, $plan->duration_metric)
+        ]);
+    }
+
+    private function checkIfActivationAlreadyMade(User $user, MembershipPlan $plan, MembershipUserInvoice $invoice): bool
+    {
+        return MembershipUserPlan::withoutGlobalScope(ActiveMembershipPlanScope::class)
+            ->where([
+                'user_id' => $user->id,
+                'membership_plan_id' => $plan->id,
+                'membership_user_invoice_id' => $invoice->id
+            ])->exists();
     }
 }

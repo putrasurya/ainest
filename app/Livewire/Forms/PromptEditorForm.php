@@ -109,7 +109,7 @@ class PromptEditorForm extends Form
     protected function refine_tags(): array
     {
         $tags = array_map(fn ($tag) => str_replace(' ', '', $tag), explode(",", $this->prompt_tags));
-        $tags = array_filter($tags, fn ($tag) => !is_null($tag) and $tag !== '');
+        $tags = array_filter($tags, fn ($tag) => !is_null($tag) && $tag !== '');
 
         return array_unique($tags);
     }

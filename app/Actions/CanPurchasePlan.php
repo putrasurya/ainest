@@ -9,7 +9,7 @@ class CanPurchasePlan
 {
     public function __invoke(User $user, MembershipPlan $plan)
     {
-        if ($user->is_membership()) {
+        if ($user->is_membership() && $user->membership->plan->is($plan)) {
             return $plan->can_repeat_order;
         }
 

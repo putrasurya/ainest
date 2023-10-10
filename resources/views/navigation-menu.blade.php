@@ -7,19 +7,7 @@
             </div>
 
             <div class="hidden sm:flex sm:items-center sm:ml-6">
-                @if (Auth::user()->is_membership())
-                    <div class="flex gap-3">
-                        <span class="border-b-2 border-slate-200 flex items-center justify-center px-3 gap-2 rounded-xl text-sm {{ Auth::user()->membership->words_used >= Auth::user()->membership->plan->words_quota ? 'text-red-500' : 'text-slate-500' }}">
-                            <span>{{ Auth::user()->membership->words_used }} / {{ Auth::user()->membership->plan->words_quota }}</span>
-                            <span>Words</span>
-                        </span>
-                        <span class="border-b-2 border-slate-200 flex items-center justify-center px-3 gap-2 rounded-xl text-sm {{ Auth::user()->membership->tokens_used >= Auth::user()->membership->plan->tokens_quota ? 'text-red-500' : 'text-slate-500' }}">
-                            <span>{{ Auth::user()->membership->tokens_used }} / {{ Auth::user()->membership->plan->tokens_quota }}</span>
-                            <span>Tokens</span>
-                        </span>
-                        <x-button-secondary size="sm" class="rounded-xl px-3">{{ Auth::user()->membership->plan->name }}</x-button-secondary>
-                    </div>
-                @endif
+                <livewire:layouts.membership-bar />
 
                 <!-- Settings Dropdown -->
                 <div class="ml-3 relative">
@@ -59,17 +47,12 @@
                                 </div>
                             </a>
 
-                            <x-dropdown-link href="{{ route('profile.show') }}">
+                            <x-dropdown-link wire:navigate href="{{ route('profile.show') }}">
                                 {{ __('Settings') }}
                             </x-dropdown-link>
 
-                            {{--TODO: need to refactor for mobile design and route--}}
-                            <x-dropdown-link href="{{ route('profile.show') }}">
-                                {{ __('Billing Portal') }}
-                            </x-dropdown-link>
-
                             @if (Laravel\Jetstream\Jetstream::hasApiFeatures())
-                                <x-dropdown-link href="{{ route('api-tokens.index') }}">
+                                <x-dropdown-link wire:navigate href="{{ route('api-tokens.index') }}">
                                     {{ __('API Tokens') }}
                                 </x-dropdown-link>
                             @endif
@@ -105,13 +88,13 @@
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link href="{{ route('lists.explore') }}" :active="request()->routeIs('lists.explore')">
+            <x-responsive-nav-link wire:navigate href="{{ route('lists.explore') }}" :active="request()->routeIs('lists.explore')">
                 {{ __('Explore') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link href="{{ route('prompt.create') }}" :active="request()->routeIs('prompt.create')">
+            <x-responsive-nav-link wire:navigate href="{{ route('prompt.create') }}" :active="request()->routeIs('prompt.create')">
                 {{ __('Create Prompt') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link href="{{ route('lists.my') }}" :active="request()->routeIs('app.my')">
+            <x-responsive-nav-link wire:navigate href="{{ route('lists.my') }}" :active="request()->routeIs('app.my')">
                 {{ __('My Prompts') }}
             </x-responsive-nav-link>
         </div>
@@ -133,12 +116,12 @@
 
             <div class="mt-3 space-y-1">
                 <!-- Account Management -->
-                <x-responsive-nav-link href="{{ route('profile.show') }}" :active="request()->routeIs('profile.show')">
+                <x-responsive-nav-link wire:navigate href="{{ route('profile.show') }}" :active="request()->routeIs('profile.show')">
                     {{ __('Settings') }}
                 </x-responsive-nav-link>
 
                 @if (Laravel\Jetstream\Jetstream::hasApiFeatures())
-                    <x-responsive-nav-link href="{{ route('api-tokens.index') }}" :active="request()->routeIs('api-tokens.index')">
+                    <x-responsive-nav-link wire:navigate href="{{ route('api-tokens.index') }}" :active="request()->routeIs('api-tokens.index')">
                         {{ __('API Tokens') }}
                     </x-responsive-nav-link>
                 @endif
@@ -162,12 +145,12 @@
                     </div>
 
                     <!-- Team Settings -->
-                    <x-responsive-nav-link href="{{ route('teams.show', Auth::user()->currentTeam->id) }}" :active="request()->routeIs('teams.show')">
+                    <x-responsive-nav-link wire:navigate href="{{ route('teams.show', Auth::user()->currentTeam->id) }}" :active="request()->routeIs('teams.show')">
                         {{ __('Team Settings') }}
                     </x-responsive-nav-link>
 
                     @can('create', Laravel\Jetstream\Jetstream::newTeamModel())
-                        <x-responsive-nav-link href="{{ route('teams.create') }}" :active="request()->routeIs('teams.create')">
+                        <x-responsive-nav-link wire:navigate href="{{ route('teams.create') }}" :active="request()->routeIs('teams.create')">
                             {{ __('Create New Team') }}
                         </x-responsive-nav-link>
                     @endcan

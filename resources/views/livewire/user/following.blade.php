@@ -9,7 +9,7 @@
         @else
             <div class="flex flex-col text-slate-400 items-center justify-center">
                 <x-placeholder-follower class="text-slate-300 w-96" />
-                <h3 class="text-xl mt-5 mb-8">This user does not have any followers</h3>
+                <h3 class="text-xl mt-5 mb-8">This user does not have any followings</h3>
             </div>
         @endif
     </div>

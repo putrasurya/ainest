@@ -99,6 +99,11 @@ class User extends Authenticatable
         return $this->hasOne(MembershipUserPlan::class);
     }
 
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(MembershipUserInvoice::class)->orderBy('payment_date', 'desc');
+    }
+
     public function is_following(User $user): bool
     {
         return $this->followings()->where([
@@ -118,5 +123,10 @@ class User extends Authenticatable
     public function is_membership(): bool
     {
         return $this->membership()->exists();
+    }
+
+    public function is_fresh_user()
+    {
+        return !$this->is_membership() && !$this->invoices()->exists();
     }
 }

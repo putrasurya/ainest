@@ -13,10 +13,13 @@ return new class extends Migration {
             $table->string('payment_status');
             $table->decimal('total_amount');
             $table->string('currency');
+            $table->string('currency_symbol');
+            $table->string('payment_gateway')->nullable();
+            $table->string('payment_gateway_identifier')->nullable();
             $table->softDeletes();
             $table->timestamps();
 
-            $table->foreignId('membership_user_plan_id')
+            $table->foreignId('membership_plan_id')
                 ->constrained();
 
             $table->foreignId('user_id')

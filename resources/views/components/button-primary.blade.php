@@ -1,4 +1,4 @@
-@props(['size', 'disabled'])
+@props(['size', 'buttonType', 'disabled'])
 
 @php
 $size = [
@@ -8,12 +8,17 @@ $size = [
     'lg' => 'p-3 px-5 gap-2'
 ][ $size ?? 'md' ];
 
+$tag = [
+    'anchor' => 'a',
+    'button' => 'button'
+][ $buttonType ?? 'button' ];
+
 $disabled = [
     true => ' disabled ',
     false => ''
 ][ $disabled ?? false ];
 @endphp
 
-<button {{ $disabled }} {{ $attributes->merge(['class' => 'inline-flex items-center justify-center disabled:opacity-70 bg-cyan-500 hover:bg-cyan-600 rounded-lg text-white focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 focus:outline-none transition ease-in-out '.$size])->whereDoesntStartWith('disabled') }}>
+<{{ $tag }} {{ $tag === 'a' ? 'wire:navigate' : '' }} {{ $disabled }} {{ $attributes->merge(['class' => 'inline-flex items-center justify-center disabled:opacity-70 bg-cyan-500 hover:bg-cyan-600 rounded-lg text-white focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 focus:outline-none transition ease-in-out '.$size])->whereDoesntStartWith(['wire:navigate', 'disabled']) }}>
     {{ $slot }}
-</button>
+</{{ $tag }}>

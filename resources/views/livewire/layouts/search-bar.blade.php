@@ -4,7 +4,7 @@
         <input x-model="search" wire:model.live.debounce.250ms="search" wire:blur="cleanup" type="search" placeholder="Search tags or prompts..." class="bg-transparent outline-none grow border-0 placeholder-slate-400 focus:ring-0" />
     </label>
 
-    @if (isset($search_tags) and isset($search_prompts))
+    @if (isset($search_tags) && isset($search_prompts))
         <section class="absolute top-full z-50 pt-3">
             <div class="bg-white rounded-lg w-[400px] shadow shadow-lg p-3">
                 <div role="navigation">

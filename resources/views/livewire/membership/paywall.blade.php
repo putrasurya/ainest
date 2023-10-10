@@ -7,7 +7,7 @@
                 </button>
 
                 {{--TODO: hardcoded text should in configuration--}}
-                <h1 class="text-lg">Subscription Plan</h1>
+                <h1 class="text-lg">Choose Your Plan</h1>
                 <p>Embark on your journey to become part of our vibrant community</p>
 
                 <div class="flex gap-5 items-center justify-center text-left mt-5 text-slate-50">
@@ -20,22 +20,19 @@
                             <div class="py-3">
                                 @if (!is_null($plan->discount_price))
                                     <div class="inline-flex gap-1 items-center relative text-slate-400">
-                                        {{--TODO: change to model attribute getter--}}
-                                        <span class="text-md">$</span>
+                                        <span class="text-md">{{ $plan->currency_symbol }}</span>
                                         <strong class="text-xl">{{ $plan->price }}</strong>
                                         <span class="italic text-sm">/ month</span>
                                         <div class="bg-slate-400 h-0.5 block w-full absolute top-50 mt-0.5"></div>
                                     </div>
                                     <div class="inline-flex gap-1 items-center">
-                                        {{--TODO: change to model attribute getter--}}
-                                        <span class="text-xl">$</span>
+                                        <span class="text-xl">{{ $plan->currency_symbol }}</span>
                                         <strong class="text-3xl">{{ $plan->discount_price }}</strong>
                                         <span class="italic">/ month</span>
                                     </div>
                                 @else
                                     <div class="inline-flex gap-1 items-center">
-                                        {{--TODO: change to model attribute getter--}}
-                                        <span class="text-xl">$</span>
+                                        <span class="text-xl">{{ $plan->currency_symbol }}</span>
                                         <strong class="text-3xl">{{ $plan->price }}</strong>
                                         <span class="italic">/ month</span>
                                     </div>
@@ -43,9 +40,8 @@
                             </div>
 
                             <ul>
-                                {{--TODO: number formatter should in config--}}
-                                <li>{{ number_format($plan->words_quota) }} words</li>
-                                <li>{{ number_format($plan->tokens_quota) }} tokens</li>
+                                <li>{{ App\Helpers\Helper::NumberFormat($plan->words_quota) }} words</li>
+                                <li>{{ App\Helpers\Helper::NumberFormat($plan->tokens_quota) }} tokens</li>
                             </ul>
 
                             @if ($plan->is_recommended)

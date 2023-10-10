@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Helpers\Helper;
 use App\Models\Scopes\ActiveMembershipPlanScope;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,6 +18,7 @@ class MembershipUserPlan extends Model
     protected $fillable = [
         'user_id',
         'membership_plan_id',
+        'membership_user_invoice_id',
         'words_used',
         'tokens_used',
         'expiration_at',
@@ -35,8 +37,18 @@ class MembershipUserPlan extends Model
         static::addGlobalScope(new ActiveMembershipPlanScope);
     }
 
+    public function wordsUsedFormatted(): Attribute
+    {
+        return Attribute::get(fn () => Helper::NumberFormat($this->words_used));
+    }
+
+    public function tokensUsedFormatted(): Attribute
+    {
+        return Attribute::get(fn () => Helper::NumberFormat($this->tokens_used));
+    }
+
     public function plan()
     {
-        return $this->hasOne(MembershipPlan::class, 'id', 'membership_plan_id');
+        return $this->hasOne(MembershipPlan::class, 'id', 'membership_plan_id')->withTrashed();
     }
 }

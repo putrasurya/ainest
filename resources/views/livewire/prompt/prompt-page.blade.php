@@ -7,7 +7,7 @@
 
             <nav class="flex gap-8">
                 <a wire:navigate href="{{ route('prompt.page', ['id' => $prompt->id]) }}" class="{{ $is_page_index ? 'border-b-4 border-cyan-500' : 'text-slate-500' }}">Use Prompt</a>
-                <a wire:navigate href="{{ route('prompt.page.history', ['id' => $prompt->id]) }}" class="{{ $is_page_history or $is_page_result ? 'border-b-4 border-cyan-500' : 'text-slate-500' }}">History</a>
+                <a wire:navigate href="{{ route('prompt.page.history', ['id' => $prompt->id]) }}" class="{{ $is_page_history || $is_page_result ? 'border-b-4 border-cyan-500' : 'text-slate-500' }}">History</a>
                 <a wire:navigate href="{{ route('prompt.page.discussion', ['id' => $prompt->id]) }}" class="{{ $is_page_discussion ? 'border-b-4 border-cyan-500' : 'text-slate-500' }}">Discussion</a>
             </nav>
         </div>
