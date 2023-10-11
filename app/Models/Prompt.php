@@ -6,6 +6,7 @@ use App\Models\Scopes\OrderByLatestScope;
 use App\Models\Traits\HasDateFormat;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -16,6 +17,7 @@ class Prompt extends Model
 {
     use SoftDeletes;
     use HasDateFormat;
+    use HasFactory;
 
     protected $fillable = [
         'title',

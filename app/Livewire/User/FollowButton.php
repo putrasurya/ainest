@@ -3,6 +3,7 @@
 namespace App\Livewire\User;
 
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class FollowButton extends Component
@@ -13,7 +14,7 @@ class FollowButton extends Component
 
     public function follow()
     {
-        $this->user->followers()->syncWithoutDetaching([auth()->id()]);
+        $this->user->followers()->syncWithoutDetaching([Auth::id()]);
     }
 
     public function unfollow()

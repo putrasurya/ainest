@@ -1,6 +1,6 @@
 <div>
-    @if (!auth()->user()->is($user))
-        @if (auth()->user()->is_following($user))
+    @if (!Auth::user()->is($user))
+        @if (Auth::user()->is_following($user))
             <x-button-primary size="{{ $size }}" wire:click="unfollow" class="{{ $class }}">Following</x-button-primary>
         @else
             <x-button-secondary size="{{ $size }}" wire:click="follow" class="{{ $class }}">Follow</x-button-secondary>

@@ -37,7 +37,7 @@
 
         <section class="pb-10 col-span-6">
             @if ($is_page_index)
-                <x-mixed.prompts-list :prompts="auth()->user()->prompts" class="mt-5" />
+                <x-mixed.prompts-list :prompts="$user->prompts" class="mt-5" />
             @endif
 
             @if ($is_page_purchases)
