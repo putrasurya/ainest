@@ -1,0 +1,165 @@
+#promptforge-side-navigation {
+    @apply min-h-screen;
+
+    .wrapper {
+        @apply min-h-screen relative z-50 w-[60px];
+        @apply bg-slate-100 border-r border-slate-300;
+        @apply transition transition-all ease-in-out;
+
+        & > section {
+            @apply pt-3 pb-10 px-1 gap-10;
+            @apply flex flex-col items-center justify-center;
+        }
+    }
+
+    .control-button {
+        @apply absolute w-6 h-6 -right-3 top-14 -mt-1;
+        @apply flex items-center justify-center;
+        @apply bg-slate-50 hover:bg-slate-200 rounded-full border border-slate-300 text-slate-400;
+        @apply transition transition-all ease-in-out;
+
+        & svg {
+            @apply -mr-0.5;
+        }
+    }
+
+    #brand {
+        @apply shrink-0 flex items-center;
+
+        .logo-mobile {
+            @apply inline-block;
+        }
+
+        .logo-desktop {
+            @apply hidden;
+        }
+    }
+
+    #create-ai {
+        @apply m-auto p-1;
+
+        & span {
+            @apply hidden;
+        }
+    }
+
+    .nav-group {
+        @apply gap-4;
+        @apply flex flex-col justify-center items-center;
+
+        .nav-group-label {
+            @apply relative;
+
+            strong {
+                @apply ml-3 px-3 py-1 left-full -top-0.5;
+                @apply absolute hidden bg-slate-50 rounded-md shadow-xl shadow-slate-300/50 transition ease-in-out;
+                @apply text-sm text-slate-400 tracking-wider uppercase truncate;
+            }
+            svg {
+                @apply text-slate-400;
+            }
+            &:hover, &:focus {
+                 strong {
+                     @apply block;
+                 }
+             }
+        }
+
+        & > nav {
+            @apply gap-4 items-center justify-center;
+            @apply flex flex-col text-slate-500;
+
+            a {
+                @apply flex gap-3 items-center;
+
+                svg {
+                    @apply z-10;
+                }
+
+                & span {
+                    @apply z-0 left-2 pl-11 py-2 pr-3;
+                    @apply bg-slate-50 shadow-xl shadow-cyan-100/50 rounded-xl;
+                    @apply ring-1 ring-cyan-500/50;
+                    @apply whitespace-nowrap absolute hidden;
+                    @apply opacity-0;
+                    @apply transition ease-in-out delay-100;
+                }
+
+                &.is_active {
+                    @apply text-cyan-500 font-medium;
+                }
+
+                &:hover:not(.is_active) {
+                    @apply text-cyan-700;
+                }
+
+                &:hover, &:focus {
+                     span {
+                         @apply block;
+                         @apply opacity-100;
+                     }
+                 }
+            }
+        }
+    }
+
+    &.maximized {
+        .wrapper {
+            @apply w-[280px];
+
+            & > section {
+                @apply pt-5 pb-10 px-10 gap-11;
+            }
+        }
+
+        .control-button {
+            @apply rotate-180;
+        }
+
+        #brand {
+            .logo-mobile {
+                @apply hidden;
+            }
+            .logo-desktop {
+                @apply block;
+            }
+        }
+
+        #create-ai {
+            @apply w-full py-2 -mt-3;
+
+            svg {
+                @apply -ml-2;
+            }
+            span {
+                @apply block;
+            }
+        }
+
+        .nav-group {
+            @apply justify-start items-start w-full;
+
+            .nav-group-label {
+                svg {
+                    @apply hidden;
+                }
+                strong {
+                    @apply block relative left-auto;
+                    @apply bg-slate-100 px-0 py-0 ml-0 shadow-none;
+                }
+            }
+
+            & > nav {
+                @apply items-start justify-start;
+
+                span {
+                    @apply z-0 left-0 pl-0 py-0 pr-0;
+                    @apply bg-slate-100 shadow-none;
+                    @apply ring-0;
+                    @apply relative block;
+                    @apply opacity-100;
+                }
+            }
+        }
+    }
+}

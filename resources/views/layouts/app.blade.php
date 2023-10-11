@@ -12,7 +12,7 @@
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
         <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @vite(['resources/css/app.scss', 'resources/js/app.js'])
 
         <!-- Styles -->
         @livewireStyles
@@ -20,13 +20,13 @@
     <body class="font-sans antialiased text-slate-700">
         <x-banner />
 
-        <section class="w-full h-6 flex text-center text-white items-stretch child-first:text-black">
-            <div class="bg-cyan-500 visible:bg-purple-500 grow sm:hidden">DEFAULT</div>
-            <div class="bg-cyan-500 visible:bg-purple-500 grow md:hidden">SM</div>
-            <div class="bg-cyan-500 visible:bg-purple-500 grow lg:hidden">MD</div>
-            <div class="bg-cyan-500 visible:bg-purple-500 grow xl:hidden">LG</div>
-            <div class="bg-cyan-500 visible:bg-purple-500 grow 2xl:hidden">XL</div>
-            <div class="bg-cyan-500 visible:bg-purple-500 grow 3xl:hidden">2XL</div>
+        <section class="w-full h-6 flex text-center text-black font-medium items-stretch">
+            <div class="bg-slate-300 grow sm:hidden">DEFAULT</div>
+            <div class="bg-slate-300 grow md:hidden">SM</div>
+            <div class="bg-slate-300 grow lg:hidden">MD</div>
+            <div class="bg-slate-300 grow xl:hidden">LG</div>
+            <div class="bg-slate-300 grow 2xl:hidden">XL</div>
+            <div class="bg-slate-300 grow 3xl:hidden">2XL</div>
         </section>
 
         <div class="min-h-screen bg-slate-200 dark:bg-slate-900 flex">
