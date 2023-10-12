@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Models\Prompt;
 use App\Models\Tags;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
@@ -31,8 +32,8 @@ class Lists extends Component
         $routeName = $this->define_route_name();
 
         $this->prompts =  [
-            'lists.my' => fn () => auth()->user()->prompts()->filter($this->filter)->get(),
-            'lists.favorite' => fn () => auth()->user()->favorites()->filter($this->filter)->get(),
+            'lists.my' => fn () => Auth::user()->prompts()->filter($this->filter)->get(),
+            'lists.favorite' => fn () => Auth::user()->favorites()->filter($this->filter)->get(),
             'lists.explore' => fn () => Prompt::filter($this->filter)->get(),
             'lists.explore.tags' => fn () => Tags::which($this->tag)->firstOrFail()->prompts()->filter($this->filter)->get(),
         ][ $routeName ]();

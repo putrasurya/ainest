@@ -1,5 +1,5 @@
 
-<div class="flex gap-3">
+<div class="flex gap-3 flex-col sm:flex-row">
     @if ($user->is_membership())
         <span class="border-b-2 border-slate-200 flex items-center justify-center px-3 gap-2 rounded-xl text-sm {{ $membership->words_used >= $plan->words_quota ? 'text-red-500' : 'text-slate-500' }}">
             <span>{{ $membership->words_used_formatted }} / {{ $plan->words_quota_formatted }}</span>

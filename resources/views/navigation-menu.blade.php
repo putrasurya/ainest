@@ -2,11 +2,11 @@
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-16">
-            <div class="flex">
+            <div class="flex grow md:shrink">
                 <livewire:layouts.search-bar />
             </div>
 
-            <div class="hidden sm:flex sm:items-center sm:ml-6">
+            <div class="hidden md:flex md:items-center sm:ml-6">
                 <livewire:layouts.membership-bar />
 
                 <!-- Settings Dropdown -->
@@ -74,9 +74,12 @@
             </div>
 
             <!-- Hamburger -->
-            <div class="-mr-2 flex items-center sm:hidden">
-                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-slate-400 dark:text-slate-500 hover:text-slate-500 dark:hover:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 focus:outline-none focus:bg-slate-100 dark:focus:bg-slate-900 focus:text-slate-500 dark:focus:text-slate-400 transition duration-150 ease-in-out">
-                    <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+            <div class="flex items-center md:hidden" x-cloak>
+                <button @click="open = ! open" class="inline-flex items-center justify-center rounded-md text-slate-400 dark:text-slate-500 hover:text-slate-500 dark:hover:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 focus:outline-none focus:bg-slate-100 dark:focus:bg-slate-900 focus:text-slate-500 dark:focus:text-slate-400 transition duration-150 ease-in-out">
+                    <div x-show="!open" class="border border-slate-300 rounded-full">
+                        <img class="h-8 w-8 rounded-full object-cover" src="{{ Auth::user()->profile_photo_url }}" alt="{{ Auth::user()->name }}" />
+                    </div>
+                    <svg x-show="open" class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                         <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                         <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                     </svg>
@@ -86,17 +89,9 @@
     </div>
 
     <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
-        <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link wire:navigate href="{{ route('lists.explore') }}" :active="request()->routeIs('lists.explore')">
-                {{ __('Explore') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link wire:navigate href="{{ route('prompt.create') }}" :active="request()->routeIs('prompt.create')">
-                {{ __('Create Prompt') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link wire:navigate href="{{ route('lists.my') }}" :active="request()->routeIs('app.my')">
-                {{ __('My Prompts') }}
-            </x-responsive-nav-link>
+    <div :class="{'block': open, 'hidden': ! open}" class="hidden md:hidden">
+        <div class="pt-2 pb-3 space-y-1 px-5">
+            <livewire:layouts.membership-bar />
         </div>
 
         <!-- Responsive Settings Options -->

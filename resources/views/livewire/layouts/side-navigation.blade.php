@@ -1,7 +1,7 @@
-<aside id="promptforge-side-navigation">
+<aside id="promptforge-side-navigation" x-init="window.sideNavigationInit()">
     <div class="wrapper">
 
-        <button class="control-button">
+        <button class="control-button" @click="window.toggleSideNavigation()">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -5 24 24" width="18" fill="currentColor"><path d="M5.314 7.071l-4.95-4.95A1 1 0 0 1 1.778.707l5.657 5.657a1 1 0 0 1 0 1.414l-5.657 5.657a1 1 0 0 1-1.414-1.414l4.95-4.95z"></path></svg>
         </button>
 
@@ -83,46 +83,4 @@
 
         </section>
     </div>
-
-    <script>
-        document.addEventListener("livewire:init", function () {
-            function getWindowWidth() {
-                return window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth || 0;
-            }
-
-            function saveNavigationState(value) {
-                if (1024 > getWindowWidth()) {
-                    // we do not store navigation state
-                    // in mobile screen
-                    return;
-                }
-                localStorage.setItem("navigation.maximized", value);
-            }
-
-            const navigation = document.getElementById("promptforge-side-navigation");
-            const maximizeButton = document.querySelector("#promptforge-side-navigation .control-button");
-            const navigationMaximizedState = localStorage.getItem("navigation.maximized") === "true";
-
-            if (1024 < getWindowWidth() && null === navigationMaximizedState) {
-                navigation.classList.add('maximized');
-            }
-
-            if (navigationMaximizedState) {
-                navigation.classList.add("maximized");
-            }
-
-            // Add click event listener to the button
-            maximizeButton.addEventListener("click", function () {
-                if (navigation.classList.contains("maximized")) {
-                    // If already maximized, remove the class
-                    navigation.classList.remove("maximized");
-                    saveNavigationState("false");
-                } else {
-                    // If not maximized, add the class
-                    navigation.classList.add("maximized");
-                    saveNavigationState("true");
-                }
-            });
-        });
-    </script>
 </aside>

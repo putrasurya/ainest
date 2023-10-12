@@ -102,3 +102,51 @@ window.copyText = function (text) {
         document.execCommand("copy");
     }
 }
+
+/**
+ * When DOM is loaded we add function logic for sidebar navigation
+ */
+window.getWindowWidth = function () {
+    return window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth || 0;
+}
+
+window.saveNavigationState = function (value) {
+    if (768 > getWindowWidth()) {
+        // we do not store navigation state
+        // in mobile screen
+        return;
+    }
+    localStorage.setItem("navigation.maximized", value);
+}
+
+window.sideNavigationInit = function () {
+    const navigation = document.getElementById("promptforge-side-navigation");
+    const navigationMaximizedState = localStorage.getItem("navigation.maximized");
+
+    if (1024 < getWindowWidth() && null === navigationMaximizedState) {
+        navigation.classList.add('maximized');
+    }
+
+    if (navigationMaximizedState === "true") {
+        navigation.classList.add("maximized");
+    }
+}
+
+window.toggleSideNavigation = function () {
+    const navigation = document.getElementById("promptforge-side-navigation");
+    const maximizeButton = document.querySelector("#promptforge-side-navigation .control-button");
+
+    // Add click event listener to the button
+    maximizeButton.addEventListener("click", function () {
+        console.log('clicked');
+        if (navigation.classList.contains("maximized")) {
+            // If already maximized, remove the class
+            navigation.classList.remove("maximized");
+            saveNavigationState("false");
+        } else {
+            // If not maximized, add the class
+            navigation.classList.add("maximized");
+            saveNavigationState("true");
+        }
+    });
+}

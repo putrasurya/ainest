@@ -2,7 +2,7 @@
 
 <section {!! $attributes->merge(['class' => 'grid grid-cols-4 gap-5']) !!}>
     @foreach($prompts as $prompt)
-        <livewire:prompt.card wire:key="{{ $prompt->id }}" :prompt="$prompt" class="col-span-1" />
+        <livewire:prompt.card wire:key="prompt-lists-card-{{ $prompt->id }}" :prompt="$prompt" class="col-span-1" />
     @endforeach
 
     @if (count($prompts) === 0)
