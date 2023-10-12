@@ -10,4 +10,9 @@ class PromptTags extends Model
 {
     use SoftDeletes;
     use HasTimestamps;
+
+    protected $fillable = [
+        'prompt_id',
+        'tag_id'
+    ];
 }

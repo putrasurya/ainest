@@ -14,9 +14,9 @@ class PromptFactory extends Factory
     public function definition(): array
     {
         return [
-            'title' => $this->faker->title(),
-            'description' => $this->faker->word(),
-            'prompt' => $this->faker->word(),
+            'title' => $this->faker->text(),
+            'description' => $this->faker->paragraph(),
+            'prompt' => $this->faker->paragraph(),
             'input_name' => ['subject'],
             'input_label' => ['Write Subject'],
             'created_at' => Carbon::now(),

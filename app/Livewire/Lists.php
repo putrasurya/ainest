@@ -20,33 +20,33 @@ class Lists extends Component
 
     // route param
     public ?string $tag = '';
+    public ?string $route_name = '';
 
     public function mount(): void
     {
         $this->define_tag_if_possible();
+        $this->define_route_name();
         $this->define_lists_and_title();
     }
 
     public function define_lists_and_title(): void
     {
-        $routeName = $this->define_route_name();
-
         $this->prompts =  [
             'lists.my' => fn () => Auth::user()->prompts()->filter($this->filter)->get(),
             'lists.favorite' => fn () => Auth::user()->favorites()->filter($this->filter)->get(),
             'lists.explore' => fn () => Prompt::filter($this->filter)->get(),
             'lists.explore.tags' => fn () => Tags::which($this->tag)->firstOrFail()->prompts()->filter($this->filter)->get(),
-        ][ $routeName ]();
+        ][ $this->route_name ]();
 
         $this->title = [
             'lists.my' => 'My Prompts',
             'lists.favorite' => 'Favorite Prompts',
             'lists.explore' => 'Newest Prompts',
             'lists.explore.tags' => $this->tag
-        ][ $routeName ];
+        ][ $this->route_name ];
     }
 
-    protected function define_route_name(): ?string
+    protected function define_route_name(): void
     {
         $routeName = Route::currentRouteName();
 
@@ -58,10 +58,11 @@ class Lists extends Component
         ]);
 
         if ($is_one_of_lists_page) {
-            return $routeName;
+            $this->route_name = $routeName;
+            return;
         }
 
-        return 'lists.my';
+        $this->route_name = 'lists.my';
     }
 
     protected function define_tag_if_possible(): void
