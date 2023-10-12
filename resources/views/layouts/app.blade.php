@@ -38,14 +38,14 @@
                 <!-- Page Heading -->
                 @if (isset($header))
                     <header>
-                        <div class="max-w-7xl mx-auto pt-6 pb-0 px-4 sm:px-6 lg:px-8">
+                        <div class="max-w-7xl mx-auto pt-6 pb-0 px-5 sm:px-6 lg:px-8">
                             {{ $header }}
                         </div>
                     </header>
                 @endif
 
                 <!-- Page Content -->
-                <main class="max-w-7xl mx-auto">
+                <main class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
                     {{ $slot }}
                 </main>
             </div>

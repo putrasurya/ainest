@@ -1,5 +1,5 @@
 <div>
-    <section class="max-w-7xl mx-auto pt-6 pb-0 px-4 sm:px-6 lg:px-8">
+    <section class="max-w-7xl mx-auto pt-6 pb-0">
         <x-mixed.page-title>
             <div class="flex gap-5 flex-col-reverse sm:gap-7 justify-between flex-col sm:flex-row sm:items-center">
                 @if (Route::is('lists.explore.tags'))
@@ -28,12 +28,12 @@
         </x-mixed.page-title>
     </section>
 
-    <div class="px-4 py-5 sm:px-6 md:py-7 lg:px-8 lg:py-10">
+    <div class="py-5 lg:py-10">
         @if ($prompts->isNotEmpty())
             <x-mixed.prompts-list :prompts="$prompts" />
         @else
             <div class="flex flex-col py-10 sm:py-5 text-slate-400 items-center justify-center">
-                <x-placeholder-data class="text-slate-300 w-56 sm:w-96" />
+                <x-placeholder-data class="text-slate-300 w-full sm:w-96" />
                 <h3 class="text-lg sm:text-xl mt-5 mb-8">No Data</h3>
             </div>
         @endif

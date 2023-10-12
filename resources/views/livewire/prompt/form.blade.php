@@ -54,13 +54,13 @@
                             <div class="flex gap-4 flex-col flex-grow">
                                 <div>
                                     <x-label value="{{ __('Name') }}" />
-                                    <div x-data="{ text: '{{ $form->input_name[$index] }}', copied: false }" class="flex gap-5 items-center text-slate-500 font-medium">
+                                    <div x-data="{ text: '{{ $form->input_name[$index] }}', copied: false }" x-cloak class="flex gap-2 md:gap-5 flex-col md:flex-row md:items-center text-slate-500 font-medium">
                                         <x-input-secondary x-model="text" wire:model="form.input_name.{{ $index }}" type="text" class="mt-1 block w-full max-w-xs" />
                                         <button type="button"
                                                 x-show="text.trim() !== ''"
                                                 x-on:click="copyText('&lcub;&lcub; '+text+' &rcub;&rcub;'); copied=true;"
                                                 x-on:blur="copied=false"
-                                                class="flex items-center gap-2 cursor-pointer">
+                                                class="flex items-center gap-2 cursor-pointer whitespace-nowrap">
                                             <span>
                                                 &lcub;&lcub;
                                                 <span x-text="text"></span>
@@ -114,7 +114,7 @@
 
         <x-section-border />
 
-        <x-section>
+        <x-section class="mt-7 sm:mt-0">
             <x-slot name="title">
                 {{ __('Prompt Tags') }}
             </x-slot>

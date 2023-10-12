@@ -1,6 +1,6 @@
 <div>
     @if ($this->show_paywall)
-        <div class="fixed inset-0 z-50 flex min-h-screen justify-center items-center">
+        <div class="fixed inset-0 z-50 flex min-h-screen justify-center items-center px-10">
             <section class="relative text-center z-50 text-slate-300 bg-slate-500 rounded-2xl shadow-2xl py-7 px-10">
                 <button wire:click="closing_paywall" class="absolute top-3 right-3 hover:text-slate-100">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 24 24" width="35" fill="currentColor"><path d="M7.314 5.9l3.535-3.536A1 1 0 1 0 9.435.95L5.899 4.485 2.364.95A1 1 0 1 0 .95 2.364l3.535 3.535L.95 9.435a1 1 0 1 0 1.414 1.414l3.535-3.535 3.536 3.535a1 1 0 1 0 1.414-1.414L7.314 5.899z"></path></svg>
@@ -10,7 +10,7 @@
                 <h1 class="text-lg">Choose Your Plan</h1>
                 <p>Embark on your journey to become part of our vibrant community</p>
 
-                <div class="flex gap-5 items-center justify-center text-left mt-5 text-slate-50">
+                <div class="flex gap-5 flex-col md:flex-row items-center justify-center text-left mt-5 text-slate-50">
                     @foreach ($plans as $plan)
                         <div wire:key="membership-plan-{{ $plan->id }}"
                              class="py-3 pb-5 px-6 bg-slate-50 text-slate-600 rounded-xl w-[210px]">

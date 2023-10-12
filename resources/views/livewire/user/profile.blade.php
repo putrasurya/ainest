@@ -3,11 +3,11 @@
         <x-mixed.navigation-profile-menu :user="$user" />
     </x-slot>
 
-    <div class="grid grid-cols-6 px-7 gap-7 py-10">
-        <section class="col-span-4 flex items-center gap-20">
+    <div class="py-5 md:py-8 lg:py-10 flex flex-col">
+        <section class="flex md:items-center gap-3 md:gap-20 flex-col md:flex-row">
             <div class="">
                 <a wire:navigate href="{{ route('user.profile', ['username' => $user->username]) }}" class="flex gap-4 items-center" wire:navigate>
-                    <figure class="inline-block w-20 h-20 rounded-full overflow-hidden shadow-sm">
+                    <figure class="inline-block w-17 h-17 rounded-full overflow-hidden shadow-sm">
                         <img src="{{ $user->profile_photo_url }}" alt="{{ $user->name }}" class="w-full" />
                     </figure>
                     <div class="flex-grow">
@@ -35,13 +35,15 @@
             </div>
         </section>
 
-        <section class="pb-10 col-span-6">
+        <section class="pt-3 pb-10">
             @if ($is_page_index)
                 <x-mixed.prompts-list :prompts="$user->prompts" class="mt-5" />
             @endif
 
             @if ($is_page_purchases)
-                <livewire:user.purchase-history :user="$user" />
+                <div class="overflow-x-auto py-6 -mr-5 sm:-mr-6 md:-mr-0 -ml-5 sm:-ml-6 md:-ml-0">
+                    <livewire:user.purchase-history :user="$user" />
+                </div>
             @endif
 
             @if ($is_page_follower)

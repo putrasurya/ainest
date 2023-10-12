@@ -1,5 +1,5 @@
 <div x-data="setupEditor($wire.$entangle('{{ $attributes->wire('model')->value() }}'))"
-    x-init="() => init($refs.editor)"
+    x-init="() => init($refs.editor)" x-cloak
     wire:ignore
     {{ $attributes->whereDoesntStartWith('wire:model') }}
 >

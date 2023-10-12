@@ -1,5 +1,5 @@
 <div x-data="setupEditor($wire.$entangle('{{ $attributes->wire('model')->value() }}'), '{{ $attributes->get('placeholder') }}')"
-     x-init="() => init($refs.editor)"
+     x-init="() => init($refs.editor)" x-cloak
      wire:ignore
     {{ $attributes->whereDoesntStartWith(['wire:model', 'placeholder']) }}
 >
@@ -7,7 +7,7 @@
         <div x-ref="editor" class="tiptap-wysiwyg-editor-small pb-3.5 pt-2 px-2 rounded-b-lg rounded-r-lg" placeholder="write your comment here"></div>
 
         <template x-if="editor">
-            <footer class="flex justify-between">
+            <footer class="flex justify-between gap-2">
                 <div class="menu flex gap-2">
                     <nav class="flex">
                         <x-button-secondary @click="Alpine.raw(editor).chain().focus().toggleBold().run()" size="sm" class="rounded-r-none">

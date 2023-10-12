@@ -1,4 +1,4 @@
-<div class="flex items-start gap-2 relative {{ !$is_reply ? 'border-b-4 border-slate-200 py-3 px-3 last:border-0' : 'py-2 first:pt-0' }}">
+<div class="overflow-x-auto overflow-y-hidden flex items-start gap-2 relative {{ !$is_reply ? 'border-b-4 border-slate-200 py-3 px-3 last:border-0' : 'py-2 first:pt-0' }}">
     @if ($is_reply)
         <div class="w-0.5 absolute -bottom-3 top-3 left-5 -ml-0.25 bg-slate-200 z-0"></div>
     @endif
@@ -9,7 +9,7 @@
 
     <div class="flex flex-col gap-2 flex-grow">
         <div class="flex-grow rounded-lg px-1 text-sm">
-            <header class="flex justify-between">
+            <header class="flex justify-between gap-5">
                 <div class="flex gap-2 flex-grow">
                     <a wire:navigate href="{{ route('user.profile', ['username' => $comment->user->username]) }}" class="font-medium">{{ $comment->user->username }}</a>
 
@@ -18,7 +18,7 @@
                     @endif
 
                 </div>
-                <time class="text-xs self-start text-slate-500">{{ $comment->created_at_long }}</time>
+                <time class="whitespace-nowrap text-xs self-start text-slate-500">{{ $comment->created_at_long }}</time>
             </header>
 
             <div>{!! $comment->comment !!}</div>
@@ -37,7 +37,7 @@
                             <figure class="self-start">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -4.5 24 24" width="17" fill="currentColor"><path d="M8 11.243l3.95-3.95a1 1 0 1 1 1.414 1.414l-5.657 5.657a.997.997 0 0 1-1.414 0L.636 8.707A1 1 0 1 1 2.05 7.293L6 11.243V1.657a1 1 0 1 1 2 0v9.586z"></path></svg>
                             </figure>
-                            <span>Show {{ $comment->total_replies }} Replies</span>
+                            <span class="whitespace-nowrap">Show {{ $comment->total_replies }} Replies</span>
                         @endif
                     </button>
                 @endif
@@ -57,7 +57,9 @@
                 <div class="border border-slate-300 rounded-lg grow">
                     <x-editor-small wire:model="form.comment" class="bg-slate-50 text-sm" placeholder="Reply to comment">
                         <x-slot name="buttons">
-                            <button wire:click="post_comment" class="bg-slate-200 py-1 px-6 rounded-md hover:bg-slate-300">Post</button>
+                            <x-button-primary wire:click="post_comment" size="sm" class="xl:px-6">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -2 24 24" width="24" fill="currentColor"><path d="M5.978 14.969a.38.38 0 0 1 .002-.033l-.002.033zm.001-.167a1.36 1.36 0 0 0 .001.003v-.003zm.04 1.9c2.678-2.462 3.007-2.656 3.793-2.734C13.364 13.615 16 11.01 16 8.004c0-3.26-3.085-6.003-7-6.003S2 4.745 2 8.004c0 1.893 1.175 3.767 3.054 4.957.783.495.958 1.117.941 1.778a2.548 2.548 0 0 1-.009.15c.022.33.032.92.033 1.814zm3.99-.743c-.185.018-1.625 1.276-4.32 3.774a1 1 0 0 1-1.68-.742c.02-2.362.011-3.709-.024-4.04-.018-.173.032-.28 0-.3C1.708 13.212 0 10.775 0 8.005 0 3.584 4.03 0 9 0s9 3.584 9 8.004c0 4.117-3.495 7.509-7.99 7.955z"></path></svg>
+                            </x-button-primary>
                         </x-slot>
                     </x-editor-small>
                     <div class="text-right">
