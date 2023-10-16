@@ -1,9 +1,9 @@
-<div class="max-w-0 md:max-w-full">
+<div class="{{ $workbooks->isEmpty() ? '' : 'max-w-0' }} md:max-w-full">
 
     @if ($workbooks->isEmpty())
-        <div class="flex flex-col text-slate-400 items-center justify-center">
-            <x-placeholder-data class="text-slate-300 w-96" />
-            <h3 class="text-xl mt-5 mb-8">No Data</h3>
+        <div class="flex flex-col py-10 sm:py-5 text-slate-400 items-center justify-center">
+            <x-placeholder-data class="text-slate-300 w-full sm:w-96" />
+            <h3 class="text-lg sm:text-xl mt-5 mb-8">No Data</h3>
         </div>
     @else
         <section class="w-[700px] md:w-full pr-5 sm:pr-6 md:pr-0 pl-5 sm:pl-6 md:pl-0">

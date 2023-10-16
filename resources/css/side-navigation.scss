@@ -103,7 +103,7 @@
         }
     }
 
-    &.maximized {
+    body.navigation-maximized & {
         .wrapper {
             @apply w-[280px];
 

@@ -104,6 +104,11 @@ class User extends Authenticatable
         return $this->hasMany(MembershipUserInvoice::class)->orderBy('payment_date', 'desc');
     }
 
+    public function state(): HasOne
+    {
+        return $this->hasOne(UserState::class)->withDefault(['navigation_maximize' => true]);
+    }
+
     public function is_following(User $user): bool
     {
         return $this->followings()->where([

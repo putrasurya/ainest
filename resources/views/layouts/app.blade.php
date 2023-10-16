@@ -17,7 +17,7 @@
         <!-- Styles -->
         @livewireStyles
     </head>
-    <body class="font-sans antialiased text-slate-700">
+    <body class="font-sans antialiased bg-slate-200 dark:bg-slate-900 text-slate-700 {{ Auth::user()->state->navigation_maximize ? 'navigation-maximized' : '' }}">
         <x-banner />
 
         <section class="w-full h-6 flex text-center text-black font-medium items-stretch">
@@ -29,7 +29,7 @@
             <div class="bg-slate-300 grow 3xl:hidden">2XL</div>
         </section>
 
-        <div class="min-h-screen bg-slate-200 dark:bg-slate-900 flex">
+        <div class="min-h-screen flex">
             <livewire:layouts.side-navigation />
 
             <div class="grow">
@@ -45,7 +45,7 @@
                 @endif
 
                 <!-- Page Content -->
-                <main class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+                <main class="max-w-7xl min-w-[320px] mx-auto px-5 sm:px-6 lg:px-8">
                     {{ $slot }}
                 </main>
             </div>

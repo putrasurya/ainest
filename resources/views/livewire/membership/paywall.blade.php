@@ -1,6 +1,6 @@
-<div>
+<div class="static">
     @if ($this->show_paywall)
-        <div class="fixed inset-0 z-50 flex min-h-screen justify-center items-center px-10">
+        <div class="fixed w-screen h-screen inset-0 z-50 flex min-h-screen justify-center items-center px-10">
             <section class="relative text-center z-50 text-slate-300 bg-slate-500 rounded-2xl shadow-2xl py-7 px-10">
                 <button wire:click="closing_paywall" class="absolute top-3 right-3 hover:text-slate-100">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 24 24" width="35" fill="currentColor"><path d="M7.314 5.9l3.535-3.536A1 1 0 1 0 9.435.95L5.899 4.485 2.364.95A1 1 0 1 0 .95 2.364l3.535 3.535L.95 9.435a1 1 0 1 0 1.414 1.414l3.535-3.535 3.536 3.535a1 1 0 1 0 1.414-1.414L7.314 5.899z"></path></svg>
