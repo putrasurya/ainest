@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="bg-slate-100 border-b border-slate-300">
+<nav x-data="{ open: false }" class="bg-slate-100 dark:bg-slate-900 border-b border-slate-300 dark:border-slate-700">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-16">
@@ -8,18 +8,19 @@
 
             <div class="hidden md:flex md:items-center sm:ml-6">
                 <livewire:layouts.membership-bar />
+                <livewire:layouts.light-dark-bar />
 
                 <!-- Settings Dropdown -->
                 <div class="ml-3 relative">
                     <x-dropdown align="right" width="48">
                         <x-slot name="trigger">
                             @if (Laravel\Jetstream\Jetstream::managesProfilePhotos())
-                                <button class="flex text-sm border-2 border-slate-200 rounded-full focus:outline-none focus:border-slate-300 transition">
+                                <button class="flex text-sm border-2 border-slate-200 dark:border-slate-800 rounded-full focus:outline-none focus:border-slate-300 dark:focus:border-slate-700 transition">
                                     <img class="h-8 w-8 rounded-full object-cover" src="{{ Auth::user()->profile_photo_url }}" alt="{{ Auth::user()->name }}" />
                                 </button>
                             @else
                                 <span class="inline-flex rounded-md">
-                                    <button type="button" class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-300 focus:outline-none focus:bg-slate-50 dark:focus:bg-slate-700 active:bg-slate-50 dark:active:bg-slate-700 transition ease-in-out duration-150">
+                                    <button type="button" class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-slate-500 bg-slate-50 dark:bg-slate-950 hover:text-slate-700 dark:hover:text-slate-300 focus:outline-none transition ease-in-out duration-150">
                                         {{ Auth::user()->name }}
 
                                         <svg class="ml-2 -mr-0.5 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -32,7 +33,7 @@
 
                         <x-slot name="content">
                             <!-- Account Management -->
-                            <a wire:navigate href="{{ route('user.profile', ['username' => auth()->user()->username]) }}" class="block px-4 py-2 hover:bg-slate-100">
+                            <a wire:navigate href="{{ route('user.profile', ['username' => auth()->user()->username]) }}" class="block px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-900">
                                 <div class="flex items-center">
                                     @if (Laravel\Jetstream\Jetstream::managesProfilePhotos())
                                         <div class="shrink-0 mr-3">
@@ -57,7 +58,7 @@
                                 </x-dropdown-link>
                             @endif
 
-                            <div class="border-t border-slate-200 dark:border-slate-600"></div>
+                            <div class="border-t border-slate-200 dark:border-slate-800"></div>
 
                             <!-- Authentication -->
                             <form method="POST" action="{{ route('logout') }}" x-data>
@@ -96,7 +97,7 @@
 
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-slate-200 dark:border-slate-600">
-            <a wire:navigate href="{{ route('user.profile', ['username' => auth()->user()->username]) }}" class="flex items-center px-4 hover:bg-slate-50">
+            <a wire:navigate href="{{ route('user.profile', ['username' => auth()->user()->username]) }}" class="flex items-center px-4 hover:bg-slate-50 dark:hover:bg-slate-950">
                 @if (Laravel\Jetstream\Jetstream::managesProfilePhotos())
                     <div class="shrink-0 mr-3">
                         <img class="h-10 w-10 rounded-full object-cover" src="{{ Auth::user()->profile_photo_url }}" alt="{{ Auth::user()->name }}" />
@@ -154,7 +155,7 @@
                     @if (Auth::user()->allTeams()->count() > 1)
                         <div class="border-t border-slate-200 dark:border-slate-600"></div>
 
-                        <div class="block px-4 py-2 text-xs text-slate-400">
+                        <div class="block px-4 py-2 text-xs text-slate-400 dark:text-slate-600">
                             {{ __('Switch Teams') }}
                         </div>
 

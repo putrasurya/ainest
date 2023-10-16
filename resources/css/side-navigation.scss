@@ -1,9 +1,13 @@
 #promptforge-side-navigation {
     @apply min-h-screen;
+    @apply bg-slate-100 border-r border-slate-300;
+
+    .dark & {
+        @apply bg-slate-900 border-r border-slate-700;
+    }
 
     .wrapper {
         @apply min-h-screen relative z-50 w-[60px];
-        @apply bg-slate-100 border-r border-slate-300;
         @apply transition transition-all ease-in-out;
 
         & > section {
@@ -17,6 +21,10 @@
         @apply flex items-center justify-center;
         @apply bg-slate-50 hover:bg-slate-200 rounded-full border border-slate-300 text-slate-400;
         @apply transition transition-all ease-in-out;
+
+        .dark & {
+            @apply bg-slate-950 hover:bg-slate-800 rounded-full border border-slate-700 text-slate-600;
+        }
 
         & svg {
             @apply -mr-0.5;
@@ -59,10 +67,20 @@
                 @apply text-slate-400;
             }
             &:hover, &:focus {
-                 strong {
-                     @apply block;
-                 }
-             }
+                strong {
+                    @apply block;
+                }
+            }
+
+            .dark & {
+                svg {
+                    @apply text-slate-600;
+                }
+                strong {
+                    @apply bg-slate-950 shadow-slate-700/50;
+                    @apply text-slate-600;
+                }
+            }
         }
 
         & > nav {
@@ -83,6 +101,10 @@
                     @apply whitespace-nowrap absolute hidden;
                     @apply opacity-0;
                     @apply transition ease-in-out delay-100;
+
+                    .dark & {
+                        @apply bg-slate-950 shadow-xl shadow-cyan-900/50 rounded-xl;
+                    }
                 }
 
                 &.is_active {
@@ -91,6 +113,10 @@
 
                 &:hover:not(.is_active) {
                     @apply text-cyan-700;
+
+                    .dark & {
+                        @apply text-cyan-300;
+                    }
                 }
 
                 &:hover, &:focus {
@@ -145,7 +171,13 @@
                 }
                 strong {
                     @apply block relative left-auto;
-                    @apply bg-slate-100 px-0 py-0 ml-0 shadow-none;
+                    @apply bg-transparent px-0 py-0 ml-0 shadow-none;
+                }
+
+                .dark & {
+                    strong {
+                        @apply bg-transparent;
+                    }
                 }
             }
 
@@ -154,10 +186,16 @@
 
                 span {
                     @apply z-0 left-0 pl-0 py-0 pr-0;
-                    @apply bg-slate-100 shadow-none;
+                    @apply bg-transparent shadow-none;
                     @apply ring-0;
                     @apply relative block;
                     @apply opacity-100;
+                }
+
+                .dark & {
+                    span {
+                        @apply bg-transparent;
+                    }
                 }
             }
         }

@@ -9,6 +9,7 @@ return new class extends Migration {
     {
         Schema::create('user_states', function (Blueprint $table) {
             $table->boolean('navigation_maximize')->default(true);
+            $table->boolean('dark_mode')->default(false);
             $table->softDeletes();
             $table->timestamps();
 

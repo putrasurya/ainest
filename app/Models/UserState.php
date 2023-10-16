@@ -15,5 +15,11 @@ class UserState extends Model
     protected $fillable = [
         'user_id',
         'navigation_maximize',
+        'dark_mode',
+    ];
+
+    protected $casts = [
+        'navigation_maximize' => 'bool',
+        'dark_mode' => 'bool'
     ];
 }

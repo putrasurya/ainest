@@ -24,14 +24,14 @@
 
     {{-- Responsive menu --}}
     <section x-show="open" class="basis-full">
-        <nav class="md:hidden flex flex-col bg-slate-50 rounded-xl overflow-hidden">
-            <a wire:navigate href="{{ route('user.profile', ['username' => $user->username]) }}" class="{{ Route::is('user.profile') ? 'bg-cyan-500 text-white border-b-cyan-500' : 'text-slate-500' }} py-2 px-4 border-b border-b-slate-200 last:border-b-0">Home</a>
-            <a wire:navigate href="{{ route('user.profile.follower', ['username' => $user->username]) }}" class="{{ Route::is('user.profile.follower') ? 'bg-cyan-500 text-white border-b-cyan-500' : 'text-slate-500' }} py-2 px-4 border-b border-b-slate-200 last:border-b-0">Followers</a>
-            <a wire:navigate href="{{ route('user.profile.following', ['username' => $user->username]) }}" class="{{ Route::is('user.profile.following') ? 'bg-cyan-500 text-white border-b-cyan-500' : 'text-slate-500' }} py-2 px-4 border-b border-b-slate-200 last:border-b-0">Following</a>
+        <nav class="md:hidden flex flex-col bg-slate-50 dark:bg-slate-950 rounded-xl overflow-hidden">
+            <a wire:navigate href="{{ route('user.profile', ['username' => $user->username]) }}" class="{{ Route::is('user.profile') ? 'bg-cyan-500 text-white border-b-cyan-500' : 'text-slate-500' }} py-2 px-4 border-b border-b-slate-200 dark:border-b-slate-800 last:border-b-0">Home</a>
+            <a wire:navigate href="{{ route('user.profile.follower', ['username' => $user->username]) }}" class="{{ Route::is('user.profile.follower') ? 'bg-cyan-500 text-white border-b-cyan-500' : 'text-slate-500' }} py-2 px-4 border-b border-b-slate-200 dark:border-b-slate-800 last:border-b-0">Followers</a>
+            <a wire:navigate href="{{ route('user.profile.following', ['username' => $user->username]) }}" class="{{ Route::is('user.profile.following') ? 'bg-cyan-500 text-white border-b-cyan-500' : 'text-slate-500' }} py-2 px-4 border-b border-b-slate-200 dark:border-b-slate-800 last:border-b-0">Following</a>
 
             @if (auth()->user()->is($user))
-                <a wire:navigate href="{{ route('user.profile.purchase', ['username' => $user->username]) }}" class="{{ Route::is('user.profile.purchase') ? 'bg-cyan-500 text-white border-b-cyan-500' : 'text-slate-500' }} py-2 px-4 border-b border-b-slate-200 last:border-b-0">Purchase</a>
-                <a wire:navigate href="{{ route('profile.show') }}" class="{{ Route::is('profile.show') ? 'bg-cyan-500 text-white border-b-cyan-500' : 'text-slate-500' }} py-2 px-4 border-b border-b-slate-200 last:border-b-0">Settings</a>
+                <a wire:navigate href="{{ route('user.profile.purchase', ['username' => $user->username]) }}" class="{{ Route::is('user.profile.purchase') ? 'bg-cyan-500 text-white border-b-cyan-500' : 'text-slate-500' }} py-2 px-4 border-b border-b-slate-200 dark:border-b-slate-800 last:border-b-0">Purchase</a>
+                <a wire:navigate href="{{ route('profile.show') }}" class="{{ Route::is('profile.show') ? 'bg-cyan-500 text-white border-b-cyan-500' : 'text-slate-500' }} py-2 px-4 border-b border-b-slate-200 dark:border-b-slate-800 last:border-b-0">Settings</a>
             @endif
         </nav>
     </section>

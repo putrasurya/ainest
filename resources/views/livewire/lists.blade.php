@@ -4,7 +4,7 @@
             <div class="flex gap-5 flex-col-reverse sm:gap-7 justify-between flex-col sm:flex-row sm:items-center">
                 @if (Route::is('lists.explore.tags'))
                     <header class="flex gap-5 items-center">
-                        <div class="flex items-center text-cyan-700">
+                        <div class="flex items-center text-cyan-700 dark:text-cyan-300">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 24 24" width="27" fill="currentColor"><path d="M6 6v2h2V6H6zm0-2h2V1a1 1 0 1 1 2 0v3h3a1 1 0 0 1 0 2h-3v2h3a1 1 0 0 1 0 2h-3v3a1 1 0 0 1-2 0v-3H6v3a1 1 0 0 1-2 0v-3H1a1 1 0 1 1 0-2h3V6H1a1 1 0 1 1 0-2h3V1a1 1 0 1 1 2 0v3z"></path></svg>
                             <span>{{ __($title) }}</span>
                         </div>
@@ -16,8 +16,8 @@
 
                 <div>
                     <label class="flex gap-3 items-center">
-                        <svg class="text-slate-400" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -4 24 24" width="20" fill="currentColor"><path d="M9 12V1a1 1 0 1 1 2 0v11h1a1 1 0 0 1 0 2h-1v1a1 1 0 0 1-2 0v-1H8a1 1 0 0 1 0-2h1zm7-10V1a1 1 0 0 1 2 0v1h1a1 1 0 0 1 0 2h-1v11a1 1 0 0 1-2 0V4h-1a1 1 0 0 1 0-2h1zM4 5h1a1 1 0 1 1 0 2H4v8a1 1 0 0 1-2 0V7H1a1 1 0 1 1 0-2h1V1a1 1 0 1 1 2 0v4z"></path></svg>
-                        <select wire:model="filter" wire:change="define_lists_and_title" class="bg-slate-50 rounded-xl border-0 text-sm focus:ring-cyan-500">
+                        <svg class="text-slate-400 dark:text-slate-600" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -4 24 24" width="20" fill="currentColor"><path d="M9 12V1a1 1 0 1 1 2 0v11h1a1 1 0 0 1 0 2h-1v1a1 1 0 0 1-2 0v-1H8a1 1 0 0 1 0-2h1zm7-10V1a1 1 0 0 1 2 0v1h1a1 1 0 0 1 0 2h-1v11a1 1 0 0 1-2 0V4h-1a1 1 0 0 1 0-2h1zM4 5h1a1 1 0 1 1 0 2H4v8a1 1 0 0 1-2 0V7H1a1 1 0 1 1 0-2h1V1a1 1 0 1 1 2 0v4z"></path></svg>
+                        <select wire:model="filter" wire:change="define_lists_and_title" class="bg-slate-50 dark:bg-slate-950 rounded-xl border-0 text-sm focus:ring-cyan-500">
                             <option value="newest">Newest</option>
                             <option value="latest_used">Latest used</option>
                             <option value="most_favorite">Most Favorite</option>
@@ -32,8 +32,8 @@
         @if ($prompts->isNotEmpty())
             <x-mixed.prompts-list :prompts="$prompts" />
         @else
-            <div class="flex flex-col py-10 sm:py-5 text-slate-400 items-center justify-center">
-                <x-placeholder-data class="text-slate-300 w-full sm:w-96" />
+            <div class="flex flex-col py-10 sm:py-5 text-slate-400 dark:text-slate-600 items-center justify-center">
+                <x-placeholder-data class="text-slate-300 dark:text-slate-700 w-full sm:w-96" />
                 <h3 class="text-lg sm:text-xl mt-5 mb-8">No Data</h3>
             </div>
         @endif

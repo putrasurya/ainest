@@ -5,7 +5,7 @@
         </x-mixed.page-title>
     </x-slot>
 
-    <form wire:submit="save" class="py-7 sm:px-6">
+    <form wire:submit="save" class="py-7">
         <x-section>
             <x-slot name="title">
                 {{ __('Prompt Information') }}
@@ -23,7 +23,7 @@
                     </div>
                     <div class="col-span-6">
                         <x-label value="{{ __('Prompt Description') }}" />
-                        <x-editor-small wire:model="form.description" class="mt-1 bg-white rounded-md" />
+                        <x-editor-small wire:model="form.description" class="mt-1 bg-white dark:bg-slate-950 rounded-md" />
                         <x-input-error for="form.description" class="mt-2" />
                     </div>
             </x-slot>
@@ -48,8 +48,8 @@
                     @foreach($form->input_name as $index=>$name)
                         <div class="flex gap-5">
                             <div class="flex flex-col gap-4 items-center">
-                                <span class="bg-slate-200 rounded px-1">#{{ $index+1 }}</span>
-                                <button wire:click="remove_input({{ $index }})" class="bg-red-200 hover:bg-red-300 rounded px-2">&times;</button>
+                                <span class="bg-slate-200 dark:bg-slate-950 rounded px-1">#{{ $index+1 }}</span>
+                                <button wire:click="remove_input({{ $index }})" class="bg-red-200 dark:bg-red-800 hover:bg-red-300 dark:hover:bg-red-700 rounded px-2">&times;</button>
                             </div>
                             <div class="flex gap-4 flex-col flex-grow">
                                 <div>
@@ -82,7 +82,7 @@
                         </div>
 
                         @if(count($form->input_name) > 1 && $index < count($form->input_name)-1)
-                            <div class="bg-slate-100 h-1 block -ml-6 -mr-6"></div>
+                            <div class="bg-slate-100 dark:bg-slate-800 h-1 block -ml-6 -mr-6"></div>
                         @endif
                     @endforeach
                 </div>

@@ -106,7 +106,10 @@ class User extends Authenticatable
 
     public function state(): HasOne
     {
-        return $this->hasOne(UserState::class)->withDefault(['navigation_maximize' => true]);
+        return $this->hasOne(UserState::class)->withDefault([
+            'navigation_maximize' => true,
+            'dark_mode' => false
+        ]);
     }
 
     public function is_following(User $user): bool

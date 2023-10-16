@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html class="{{ Auth::user()->state->dark_mode ? 'dark' : '' }}" lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,17 +17,8 @@
         <!-- Styles -->
         @livewireStyles
     </head>
-    <body class="font-sans antialiased bg-slate-200 dark:bg-slate-900 text-slate-700 {{ Auth::user()->state->navigation_maximize ? 'navigation-maximized' : '' }}">
+    <body class="font-sans antialiased bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 {{ Auth::user()->state->navigation_maximize ? 'navigation-maximized' : '' }}">
         <x-banner />
-
-        <section class="w-full h-6 flex text-center text-black font-medium items-stretch">
-            <div class="bg-slate-300 grow sm:hidden">DEFAULT</div>
-            <div class="bg-slate-300 grow md:hidden">SM</div>
-            <div class="bg-slate-300 grow lg:hidden">MD</div>
-            <div class="bg-slate-300 grow xl:hidden">LG</div>
-            <div class="bg-slate-300 grow 2xl:hidden">XL</div>
-            <div class="bg-slate-300 grow 3xl:hidden">2XL</div>
-        </section>
 
         <div class="min-h-screen flex">
             <livewire:layouts.side-navigation />
