@@ -10,7 +10,7 @@ use Livewire\Component;
 class FormCreate extends Component
 {
     public PromptEditorForm $form;
-    public string $title = 'Create Form';
+    public string $title = 'Create AI';
 
     public function add_input(): void
     {

@@ -190,6 +190,7 @@
                     @apply ring-0;
                     @apply relative block;
                     @apply opacity-100;
+                    @apply transition-none ease-in-out delay-0;
                 }
 
                 .dark & {

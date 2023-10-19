@@ -8,21 +8,21 @@
     <form wire:submit="save" class="py-7">
         <x-section>
             <x-slot name="title">
-                {{ __('Prompt Information') }}
+                {{ __('General') }}
             </x-slot>
 
             <x-slot name="description">
-                {{ __('Provide information about your prompt') }}
+                {{ __('Provide information about your AI') }}
             </x-slot>
 
             <x-slot name="form">
                     <div class="col-span-6">
-                        <x-label value="{{ __('Prompt Title') }}" />
+                        <x-label value="{{ __('Title') }}" />
                         <x-input wire:model="form.title" type="text" class="mt-1 block w-full" />
                         <x-input-error for="form.title" class="mt-2" />
                     </div>
                     <div class="col-span-6">
-                        <x-label value="{{ __('Prompt Description') }}" />
+                        <x-label value="{{ __('Description') }}" />
                         <x-editor-small wire:model="form.description" class="mt-1 bg-white dark:bg-slate-950 rounded-md" />
                         <x-input-error for="form.description" class="mt-2" />
                     </div>
@@ -116,11 +116,11 @@
 
         <x-section class="mt-7 sm:mt-0">
             <x-slot name="title">
-                {{ __('Prompt Tags') }}
+                {{ __('Tags') }}
             </x-slot>
 
             <x-slot name="description">
-                {{ __('Tags will enhance the discoverability of your prompt for other users') }}
+                {{ __('Tags will enhance the discoverability of your AI for other users') }}
             </x-slot>
 
             <x-slot name="form">
@@ -136,7 +136,7 @@
 
         <x-section class="mt-7 sm:mt-0">
             <x-slot name="title">
-                {{ __('Publish my Prompt') }}
+                {{ __('Publish my AI') }}
             </x-slot>
 
             <x-slot name="description">

@@ -51,7 +51,7 @@ test("testing user profile contain placeholder when have no data", function () {
     $this->actingAs($user)->get("/u/$user->username")->assertSee('This user does not have any prompts');
     $this->actingAs($user)->get("/u/$user->username/following")->assertSee('This user does not have any followings');
     $this->actingAs($user)->get("/u/$user->username/follower")->assertSee('This user does not have any followers');
-    $this->actingAs($user)->get("/u/$user->username/purchase")->assertSee('No Data');
+    $this->actingAs($user)->get("/u/$user->username/purchase")->assertSee('No Purchase History');
 });
 
 test("test user profile purchase history link visibility", function () {

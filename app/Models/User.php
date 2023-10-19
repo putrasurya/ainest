@@ -104,6 +104,11 @@ class User extends Authenticatable
         return $this->hasMany(MembershipUserInvoice::class)->orderBy('payment_date', 'desc');
     }
 
+    public function roles(): HasManyThrough
+    {
+        return $this->hasManyThrough(Role::class, UserRole::class, 'user_id', 'id', 'id', 'role_id');
+    }
+
     public function state(): HasOne
     {
         return $this->hasOne(UserState::class)->withDefault([
@@ -133,8 +138,13 @@ class User extends Authenticatable
         return $this->membership()->exists();
     }
 
-    public function is_fresh_user()
+    public function is_fresh_user(): bool
     {
         return !$this->is_membership() && !$this->invoices()->exists();
+    }
+
+    public function is_admin(): bool
+    {
+        return $this->roles()->where('role', 'admin')->exists();
     }
 }

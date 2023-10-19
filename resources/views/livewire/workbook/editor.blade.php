@@ -49,7 +49,7 @@
     </form>
 
     <footer class="justify-center mt-7">
-        <h3 class="text-lg mb-3"># Prompt used</h3>
+        <h3 class="text-lg mb-3"># AI used</h3>
         <livewire:prompt.card :prompt="$workbook->prompt" class="max-w-sm" />
     </footer>
 

@@ -56,4 +56,14 @@ Route::middleware([
 
     Route::get('/checkout/success/{invoice_id}', SuccessPage::class)->name('checkout.success');
     Route::get('/checkout/cancel/{invoice_id}', CancelPage::class)->name('checkout.cancel');
+
+    /**
+     * Routes for admin role
+     */
+    Route::middleware('role.admin')->group(function () {
+        Route::get('/admin/dashboard', \App\Livewire\Admin\Dashboard::class)->name('admin.dashboard');
+        Route::get('/admin/users', \App\Livewire\Admin\Users::class)->name('admin.users');
+        Route::get('/admin/monetization', \App\Livewire\Admin\Monetization::class)->name('admin.monetization');
+        Route::get('/admin/settings', \App\Livewire\Admin\Settings::class)->name('admin.settings');
+    });
 });

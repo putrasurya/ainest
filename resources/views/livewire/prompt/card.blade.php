@@ -1,4 +1,4 @@
-<div class="flex flex-col flex-wrap rounded-2xl relative {{ $detail ? 'bg-white dark:bg-slate-900 p-3' : 'hover:ring-cyan-500 hover:ring-2 bg-white dark:bg-slate-900' }} {{ $class }}">
+<div class="flex flex-col flex-wrap rounded-2xl relative bg-white dark:bg-slate-900 {{ $detail ? 'p-3' : 'hover:ring-cyan-500 hover:ring-2' }} {{ $class }}">
 
     <section class="self-start flex flex-col w-full">
         <div class="flex justify-between items-center px-3 pt-3 self-start w-full">

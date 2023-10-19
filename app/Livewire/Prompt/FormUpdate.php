@@ -12,7 +12,7 @@ class FormUpdate extends Component
 {
     public PromptEditorForm $form;
     public Prompt $prompt;
-    public string $title = 'Update Prompt';
+    public string $title = 'Update AI';
 
     public function mount($id): void
     {

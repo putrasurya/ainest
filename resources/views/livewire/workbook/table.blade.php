@@ -11,7 +11,7 @@
                 <header class="grid grid-cols-8 px-2 py-2 text-sm bg-slate-200 dark:bg-slate-800 rounded-t-lg text-slate-500 mr-11">
                     <span class="px-2 col-span-2 xl:col-span-1">Last Update</span>
                     <span class="px-2 col-span-3 xl:col-span-4">Title</span>
-                    <span class="px-2 col-span-3">Prompt Used</span>
+                    <span class="px-2 col-span-3">AI Used</span>
                 </header>
 
                 <section class="w-full">

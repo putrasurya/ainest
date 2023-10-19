@@ -39,9 +39,9 @@ class Lists extends Component
         ][ $this->route_name ]();
 
         $this->title = [
-            'lists.my' => 'My Prompts',
-            'lists.favorite' => 'Favorite Prompts',
-            'lists.explore' => 'Newest Prompts',
+            'lists.my' => 'My AI',
+            'lists.favorite' => 'Favorite AI',
+            'lists.explore' => 'Explore',
             'lists.explore.tags' => $this->tag
         ][ $this->route_name ];
     }
