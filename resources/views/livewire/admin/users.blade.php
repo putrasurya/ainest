@@ -29,7 +29,9 @@
                     </div>
                     <div class="px-2 col-span-2 truncate group-hover:text-cyan-500">{{ $user->username }}</div>
                     <div class="px-2 col-span-2 truncate text-slate-500  group-hover:text-cyan-500">{{ $user->email }}</div>
-                    <div class="px-2 col-span-2 truncate text-slate-500  group-hover:text-cyan-500">{{ $user->email }}</div>
+                    <div class="px-2 col-span-2 truncate text-slate-500  group-hover:text-cyan-500">
+                        {{ implode(',', $user->roles->map(fn ($role) => $role->role)->toArray()) }}
+                    </div>
                 </x-table-row>
             @endforeach
         </x-table>
