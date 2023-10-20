@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html class="{{ Auth::user()->state->dark_mode ? 'dark' : '' }}" lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="csrf-token" content="{{ csrf_token() }}">
+
+        <title>{{ config('app.name', 'Laravel') }}</title>
+
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+
+        <!-- Scripts -->
+        @vite(['resources/css/app.scss', 'resources/js/app.js'])
+
+        <!-- Styles -->
+        @livewireStyles
+    </head>
+    <body class="font-sans antialiased bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 {{ Auth::user()->state->navigation_maximize ? 'navigation-maximized' : '' }}">
+        <x-banner />
+
+        <div class="min-h-screen flex">
+            <livewire:layouts.side-navigation />
+
+            <div class="grow">
+                <livewire:navigation-menu />
+
+                <!-- Page Heading -->
+                @if (isset($header))
+                    <header>
+                        <div class="max-w-7xl mx-auto pt-6 pb-0 px-5 sm:px-6 lg:px-8">
+                            {{ $header }}
+                        </div>
+                    </header>
+                @endif
+
+                <!-- Page Content -->
+                <main class="max-w-7xl min-w-[320px] mx-auto px-5 sm:px-6 lg:px-8">
+                    {{ $slot }}
+                </main>
+            </div>
+
+        </div>
+
+        @persist('membership-paywall')
+            <livewire:membership.paywall />
+        @endpersist
+
+        @stack('modals')
+
+        @livewireScripts
+    </body>
+</html>

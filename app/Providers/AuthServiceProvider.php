@@ -3,7 +3,15 @@
 namespace App\Providers;
 
 // use Illuminate\Support\Facades\Gate;
+use App\Models\Prompt;
+use App\Models\PromptResult;
+use App\Models\Workbook;
+use App\Policies\MembershipUsageLimitPolicy;
+use App\Policies\PromptHistoryPolicy;
+use App\Policies\PromptPolicy;
+use App\Policies\WorkbookPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Gate;
 
 class AuthServiceProvider extends ServiceProvider
 {
@@ -14,6 +22,9 @@ class AuthServiceProvider extends ServiceProvider
      */
     protected $policies = [
         //
+        Prompt::class => PromptPolicy::class,
+        PromptResult::class => PromptHistoryPolicy::class,
+        Workbook::class => WorkbookPolicy::class,
     ];
 
     /**
@@ -21,6 +32,6 @@ class AuthServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Gate::define('use-prompt', [MembershipUsageLimitPolicy::class, 'HasNotReachUsageLimit']);
     }
 }

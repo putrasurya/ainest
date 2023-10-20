@@ -1,0 +1,60 @@
+<?php
+
+namespace App\Livewire\Prompt;
+
+use App\Models\Prompt;
+use App\Models;
+use Illuminate\Support\Facades\Validator;
+use Livewire\Component;
+
+class PromptResult extends Component
+{
+    // component param
+    public Prompt $prompt;
+    public \App\Models\PromptResult $result;
+    public string $result_id;
+
+    // internal usage
+    public string $result_content;
+
+    // save to workbook prop
+    public bool $workbook_form_dialog = false;
+    public string $workbook_title = '';
+
+    public function mount(): void
+    {
+        // get history
+        $this->result = \App\Models\PromptResult::find($this->result_id);
+        $this->result_content = $this->result->result_br;
+    }
+
+    public function show_workbook_form_dialog(): void
+    {
+        $this->workbook_form_dialog = true;
+    }
+
+    public function save_to_workbook(): void
+    {
+        $validate = Validator::make(['title' => $this->workbook_title], ['title' => 'required|max:100']);
+
+        if ($validate->fails()) {
+            $this->setErrorBag($validate->errors());
+            return;
+        }
+
+        $workbook = new Models\Workbook;
+        $workbook->title = $this->workbook_title;
+        $workbook->content = $this->result_content;
+        $workbook->user_id = auth()->id();
+        $workbook->prompt_id = $this->prompt->id;
+
+        $workbook->save();
+
+        $this->reset('workbook_title', 'workbook_form_dialog');
+    }
+
+    public function render()
+    {
+        return view('livewire.prompt.prompt-result');
+    }
+}
