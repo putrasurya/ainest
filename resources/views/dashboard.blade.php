@@ -1,13 +1,13 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-medium text-xl text-slate-800 dark:text-slate-200 leading-tight">
+        <h2 class="font-medium text-xl text-main-800 dark:text-main-200 leading-tight">
             {{ __('Dashboard') }}
         </h2>
     </x-slot>
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-slate-800 overflow-hidden shadow-xl sm:rounded-lg">
+            <div class="bg-white dark:bg-main-800 overflow-hidden shadow-xl sm:rounded-lg">
                 <x-welcome />
             </div>
         </div>

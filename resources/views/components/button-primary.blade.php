@@ -19,6 +19,6 @@ $disabled = [
 ][ $disabled ?? false ];
 @endphp
 
-<{{ $tag }} {{ $tag === 'a' ? 'wire:navigate' : '' }} {{ $disabled }} {{ $attributes->merge(['class' => 'inline-flex items-center justify-center disabled:opacity-70 bg-cyan-500 hover:bg-cyan-600 rounded-lg text-white focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 focus:outline-none transition ease-in-out '.$size])->whereDoesntStartWith(['wire:navigate', 'disabled']) }}>
+<{{ $tag }} {{ $tag === 'a' ? 'wire:navigate' : '' }} {{ $disabled }} {{ $attributes->merge(['class' => 'inline-flex items-center justify-center disabled:opacity-70 bg-accent-500 hover:bg-accent-600 rounded-lg text-white focus:ring-2 focus:ring-offset-2 focus:ring-accent-500 focus:outline-none transition ease-in-out '.$size])->whereDoesntStartWith(['wire:navigate', 'disabled']) }}>
     {{ $slot }}
 </{{ $tag }}>

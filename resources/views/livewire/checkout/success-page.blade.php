@@ -1,6 +1,6 @@
-<div class="p-7 text-center text-slate-500">
+<div class="p-7 text-center text-main-500">
     <figure class="inline-block">
-        <x-placeholder-happy-checked class="text-cyan-500 w-96"/>
+        <x-placeholder-happy-checked class="text-accent-500 w-96"/>
     </figure>
 
     <h1 class="text-lg mt-2">Thank you!</h1>

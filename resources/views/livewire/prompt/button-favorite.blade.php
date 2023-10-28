@@ -1,4 +1,4 @@
-<button wire:click="toggle_favorite" class="flex items-center gap-1 {{ 0 < $count ? 'text-red-400' : 'text-slate-500 hover:text-red-400' }} {{ $class }}">
+<button wire:click="toggle_favorite" class="flex items-center gap-1 {{ 0 < $count ? 'text-red-400' : 'text-main-500 hover:text-red-400' }} {{ $class }}">
     @if (0 < $count)
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -4 24 24" width="{{ $size }}" fill="currentColor"><path d="M9.293 1.55l.707.708.707-.707a5 5 0 1 1 7.071 7.071l-7.07 7.071a1 1 0 0 1-1.415 0L2.222 8.622a5 5 0 1 1 7.07-7.071z"></path></svg>
         <span class="text-sm">{{ $count }}</span>

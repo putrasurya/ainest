@@ -9,5 +9,17 @@ return [
     'number_format' => [
         'decimal_separator' => '.',
         'thousands_separator' => ','
+    ],
+
+    'membership' => [
+        'quota_word_limit' => false,
+        'quota_word_limit_visibility' => false,
+        'quota_token_limit' => true,
+        'quota_token_limit_visibility' => true
+    ],
+
+    'theme' => [
+        'main_color' => 'stone',
+        'accent_color' => 'amber'
     ]
 ];

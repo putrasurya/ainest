@@ -2,7 +2,7 @@
 
 <section class="w-[700px] md:w-full pr-5 sm:pr-6 md:pr-0 pl-5 sm:pl-6 md:pl-0">
     <div>
-        <header class="grid grid-cols-{{ $cols }} px-2 py-2 text-sm bg-slate-200 dark:bg-slate-800 rounded-t-lg text-slate-500 {{ $extraClassHeader ?? '' }}">
+        <header class="grid grid-cols-{{ $cols }} px-2 py-2 text-sm bg-main-200 dark:bg-main-800 rounded-t-lg text-main-500 {{ $extraClassHeader ?? '' }}">
             {{ $header }}
         </header>
 

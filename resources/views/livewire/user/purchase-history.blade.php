@@ -1,7 +1,7 @@
 <div class="max-w-0 md:max-w-full">
     @if ($invoices->isEmpty())
-        <div class="flex flex-col text-slate-400 dark:text-slate-600 mt-12 items-center justify-center">
-            <x-placeholder-data class="text-slate-300 dark:text-slate-700 w-full sm:w-96" />
+        <div class="flex flex-col text-main-400 dark:text-main-600 mt-12 items-center justify-center">
+            <x-placeholder-data class="text-main-300 dark:text-main-700 w-full sm:w-96" />
             <h3 class="md:text-xl mt-5 mb-8">No Purchase History</h3>
         </div>
     @else
@@ -23,13 +23,13 @@
                     <div class="px-2 col-span-1 truncate flex gap-3 items-center">
                         <span>{{ $invoice->payment_status }}</span>
                         @if ($invoice->payment_status === \App\Enums\PaymentStatusEnum::Unpaid)
-                            <a href="{{ route('checkout.cancel', ['invoice_id' => $invoice->id]) }}" class="text-sm text-cyan-500 hover:font-bold">(cancel payment)</a>
+                            <a href="{{ route('checkout.cancel', ['invoice_id' => $invoice->id]) }}" class="text-sm text-accent-500 hover:font-bold">(cancel payment)</a>
                         @endif
                     </div>
                     <div class="px-2 col-span-1 truncate">{{ $invoice->plan->name }}</div>
                     <div class="px-2 col-span-1 truncate">{{ $invoice->currency_symbol.\App\Helpers\Helper::NumberFormat($invoice->total_amount, 2) }}</div>
                     <div class="px-2 col-span-1 truncate">{{ $invoice->payment_gateway }}</div>
-                    <div class="px-2 col-span-1 truncate">{{ $invoice->payment_date }}</div>
+                    <div class="px-2 col-span-1 truncate">{{ $invoice->payment_date_formatted }}</div>
                 </x-table-row>
             @endforeach
         </x-table>

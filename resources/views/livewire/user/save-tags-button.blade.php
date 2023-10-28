@@ -1,6 +1,6 @@
-<div class="rounded-md {{ auth()->user()->is_tags_saved($tags) ? '' : 'ring ring-slate-300' }}">
+<div class="rounded-md {{ auth()->user()->is_tags_saved($tags) ? '' : 'ring ring-main-300' }}">
     @if (auth()->user()->is_tags_saved($tags))
-        <x-button-primary wire:click="unsaved_tag" size="xs" class="border border-cyan-500 px-3">
+        <x-button-primary wire:click="unsaved_tag" size="xs" class="border border-accent-500 px-3">
             <svg class="-ml-1" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="16" fill="currentColor"><path d="M10 16.207l-6.173 3.246 1.179-6.874L.01 7.71l6.902-1.003L10 .453l3.087 6.254 6.902 1.003-4.995 4.869 1.18 6.874z"></path></svg>
             <span>Saved</span>
         </x-button-primary>

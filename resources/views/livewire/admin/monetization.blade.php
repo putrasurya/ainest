@@ -1,3 +1,0 @@
-<div>
-    monetization page
-</div>

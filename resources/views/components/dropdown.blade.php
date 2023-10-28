@@ -1,4 +1,4 @@
-@props(['align' => 'right', 'width' => '48', 'contentClasses' => 'py-1 bg-slate-50 dark:bg-slate-950', 'dropdownClasses' => ''])
+@props(['align' => 'right', 'width' => '48', 'contentClasses' => 'py-1 bg-main-50 dark:bg-main-950', 'dropdownClasses' => ''])
 
 @php
 switch ($align) {

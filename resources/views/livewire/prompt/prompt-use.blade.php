@@ -9,6 +9,6 @@
 
     <div class="flex items-center gap-4 pt-3">
         <x-button-primary wire:click="generate_result" class="max-w-[200px] w-full">Generate</x-button-primary>
-        <span wire:loading class="text-slate-400 grow">Generating your content...</span>
+        <span wire:loading class="text-main-400 grow">Generating your content...</span>
     </div>
 </div>
