@@ -1,0 +1,3 @@
+<div>
+    pricing page
+</div>

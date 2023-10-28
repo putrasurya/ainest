@@ -29,7 +29,7 @@
                     <div class="px-2 col-span-1 truncate">{{ $invoice->plan->name }}</div>
                     <div class="px-2 col-span-1 truncate">{{ $invoice->currency_symbol.\App\Helpers\Helper::NumberFormat($invoice->total_amount, 2) }}</div>
                     <div class="px-2 col-span-1 truncate">{{ $invoice->payment_gateway }}</div>
-                    <div class="px-2 col-span-1 truncate">{{ $invoice->payment_date }}</div>
+                    <div class="px-2 col-span-1 truncate">{{ $invoice->payment_date_formatted }}</div>
                 </x-table-row>
             @endforeach
         </x-table>

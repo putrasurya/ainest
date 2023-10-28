@@ -63,7 +63,7 @@ Route::middleware([
     Route::middleware('role.admin')->group(function () {
         Route::get('/admin/dashboard', \App\Livewire\Admin\Dashboard::class)->name('admin.dashboard');
         Route::get('/admin/users', \App\Livewire\Admin\Users::class)->name('admin.users');
-        Route::get('/admin/monetization', \App\Livewire\Admin\Monetization::class)->name('admin.monetization');
+        Route::get('/admin/pricing', \App\Livewire\Admin\Pricing::class)->name('admin.pricing');
         Route::get('/admin/settings', \App\Livewire\Admin\Settings::class)->name('admin.settings');
     });
 });

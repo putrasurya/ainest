@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\PaymentStatusEnum;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -33,5 +34,10 @@ class MembershipUserInvoice extends Model
     public function plan(): HasOne
     {
         return $this->hasOne(MembershipPlan::class, 'id', 'membership_plan_id')->withTrashed();
+    }
+
+    public function paymentDateFormatted(): Attribute
+    {
+        return Attribute::get(fn () => date_format($this->payment_date, 'Y/m/d H:m'));
     }
 }
