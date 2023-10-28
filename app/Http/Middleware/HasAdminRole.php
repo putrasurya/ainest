@@ -6,7 +6,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-class HasAdminRoleMiddleware
+class HasAdminRole
 {
     public function handle(Request $request, Closure $next)
     {
