@@ -19,7 +19,7 @@ return [
     ],
 
     'theme' => [
-        'main_color' => 'stone',
-        'accent_color' => 'amber'
+        'main_color' => 'slate',
+        'accent_color' => 'cyan'
     ]
 ];
