@@ -17,7 +17,7 @@
         <!-- Styles -->
         @livewireStyles
     </head>
-    <body class="font-sans antialiased bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 {{ Auth::user()->state->navigation_maximize ? 'navigation-maximized' : '' }}">
+    <body class="font-sans antialiased bg-main-200 dark:bg-main-800 text-main-700 dark:text-main-300 {{ Auth::user()->state->navigation_maximize ? 'navigation-maximized' : '' }}">
         <x-banner />
 
         <div class="min-h-screen flex">

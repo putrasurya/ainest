@@ -4,7 +4,7 @@
             <x-authentication-card-logo />
         </x-slot>
 
-        <div class="mb-4 text-sm text-slate-600 dark:text-slate-400">
+        <div class="mb-4 text-sm text-main-600 dark:text-main-400">
             {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
         </div>
 

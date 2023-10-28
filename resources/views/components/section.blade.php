@@ -6,7 +6,7 @@
 
     <div class="mt-5 md:mt-0 md:col-span-2">
         @if (isset($form))
-            <div class="{{ $attributes->get('card') ? 'px-4 py-5 bg-white dark:bg-slate-900 sm:p-6' : '' }}  {{ isset($actions) ? 'sm:rounded-tl-md sm:rounded-tr-md' : 'sm:rounded-md' }}">
+            <div class="{{ $attributes->get('card') ? 'px-4 py-5 bg-white dark:bg-main-900 sm:p-6' : '' }}  {{ isset($actions) ? 'sm:rounded-tl-md sm:rounded-tr-md' : 'sm:rounded-md' }}">
                 <div class="grid grid-cols-6 gap-6">
                     {{ $form }}
                 </div>
@@ -22,7 +22,7 @@
         @endif
 
         @if (isset($actions))
-            <div class="flex items-center justify-end px-4 py-3 bg-slate-100 dark:bg-slate-950 text-right sm:px-6 sm:rounded-bl-md sm:rounded-br-md">
+            <div class="flex items-center justify-end px-4 py-3 bg-main-100 dark:bg-main-950 text-right sm:px-6 sm:rounded-bl-md sm:rounded-br-md">
                 {{ $actions }}
             </div>
         @endif

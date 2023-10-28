@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-medium text-xl text-slate-800 dark:text-slate-200 leading-tight">
+        <h2 class="font-medium text-xl text-main-800 dark:text-main-200 leading-tight">
             {{ __('API Tokens') }}
         </h2>
     </x-slot>

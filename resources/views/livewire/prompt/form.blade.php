@@ -23,7 +23,7 @@
                     </div>
                     <div class="col-span-6">
                         <x-label value="{{ __('Description') }}" />
-                        <x-editor-small wire:model="form.description" class="mt-1 bg-white dark:bg-slate-950 rounded-md" />
+                        <x-editor-small wire:model="form.description" class="mt-1 bg-white dark:bg-main-950 rounded-md" />
                         <x-input-error for="form.description" class="mt-2" />
                     </div>
             </x-slot>
@@ -48,13 +48,13 @@
                     @foreach($form->input_name as $index=>$name)
                         <div class="flex gap-5">
                             <div class="flex flex-col gap-4 items-center">
-                                <span class="bg-slate-200 dark:bg-slate-950 rounded px-1">#{{ $index+1 }}</span>
+                                <span class="bg-main-200 dark:bg-main-950 rounded px-1">#{{ $index+1 }}</span>
                                 <button wire:click="remove_input({{ $index }})" class="bg-red-200 dark:bg-red-800 hover:bg-red-300 dark:hover:bg-red-700 rounded px-2">&times;</button>
                             </div>
                             <div class="flex gap-4 flex-col flex-grow">
                                 <div>
                                     <x-label value="{{ __('Name') }}" />
-                                    <div x-data="{ text: '{{ $form->input_name[$index] }}', copied: false }" x-cloak class="flex gap-2 md:gap-5 flex-col md:flex-row md:items-center text-slate-500 font-medium">
+                                    <div x-data="{ text: '{{ $form->input_name[$index] }}', copied: false }" x-cloak class="flex gap-2 md:gap-5 flex-col md:flex-row md:items-center text-main-500 font-medium">
                                         <x-input-secondary x-model="text" wire:model="form.input_name.{{ $index }}" type="text" class="mt-1 block w-full max-w-xs" />
                                         <button type="button"
                                                 x-show="text.trim() !== ''"
@@ -82,7 +82,7 @@
                         </div>
 
                         @if(count($form->input_name) > 1 && $index < count($form->input_name)-1)
-                            <div class="bg-slate-100 dark:bg-slate-800 h-1 block -ml-6 -mr-6"></div>
+                            <div class="bg-main-100 dark:bg-main-800 h-1 block -ml-6 -mr-6"></div>
                         @endif
                     @endforeach
                 </div>

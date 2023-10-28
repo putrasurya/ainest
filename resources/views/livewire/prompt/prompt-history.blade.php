@@ -3,20 +3,20 @@
         <ul>
             @foreach ($prompt->histories as $history)
                 <li>
-                    <a wire:navigate href="{{ route('prompt.page.result', ['id' => $prompt->id, 'result_id' => $history->id]) }}" class="flex items-center justify-between hover:bg-white dark:hover:bg-slate-900 py-2 px-2 rounded-lg">
+                    <a wire:navigate href="{{ route('prompt.page.result', ['id' => $prompt->id, 'result_id' => $history->id]) }}" class="flex items-center justify-between hover:bg-white dark:hover:bg-main-900 py-2 px-2 rounded-lg">
                         <span class="flex items-center gap-1">
                             <svg class="hidden sm:block" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M11 9h4a1 1 0 0 1 0 2h-5a1 1 0 0 1-1-1V4a1 1 0 1 1 2 0v5zm-1 11C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path></svg>
                             <span class="whitespace-nowrap">{{ $history->created_at_long }}</span>
                         </span>
-                        <span class="flex-grow h-0.5 border border-slate-300 dark:border-slate-700 border-dashed mx-3"></span>
+                        <span class="flex-grow h-0.5 border border-main-300 dark:border-main-700 border-dashed mx-3"></span>
                         <span class="whitespace-nowrap">{{ $history->total_words }} words used</span>
                     </a>
                 </li>
             @endforeach
         </ul>
     @else
-        <div class="flex flex-col text-center text-slate-400 dark:text-slate-600 items-center justify-center">
-            <x-placeholder-history class="text-slate-300 dark:text-slate-700 w-full sm:w-96" />
+        <div class="flex flex-col text-center text-main-400 dark:text-main-600 items-center justify-center">
+            <x-placeholder-history class="text-main-300 dark:text-main-700 w-full sm:w-96" />
             <h3 class="hidden sm:block md:text-lg lg:text-xl mt-5">You have no record</h3>
             <h3 class="sm:hidden md:text-lg lg:text-xl mt-5">You have no record</h3>
             <p class="text-sm sm:text-base mt-2">Please try to use it first</p>
