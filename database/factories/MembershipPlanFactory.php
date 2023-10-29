@@ -25,7 +25,7 @@ class MembershipPlanFactory extends Factory
             'discount_price_decimal' => $this->faker->randomDigit(),
             'currency' => 'USD',
             'currency_symbol' => '$',
-            'is_recommended' => $this->faker->boolean(),
+            'highlight' => $this->faker->boolean(),
             'can_repeat_order' => $this->faker->boolean(),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),

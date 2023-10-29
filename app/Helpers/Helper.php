@@ -43,8 +43,8 @@ class Helper
         return number_format(
             $number,
             $decimal,
-            Config::get('promptforge.number_format.decimal_separator'),
-            Config::get('promptforge.number_format.thousands_separator')
+            Config::get('promptforge.number_and_currencydecimal_separator'),
+            Config::get('promptforge.number_and_currencythousands_separator')
         );
     }
 }

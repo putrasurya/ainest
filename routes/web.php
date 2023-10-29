@@ -4,6 +4,7 @@ use App\Http\Middleware\HasAdminRole;
 use App\Http\Middleware\UserPageOwnership;
 use App\Livewire\Admin\Dashboard;
 use App\Livewire\Admin\Pricing;
+use App\Livewire\Admin\PricingForm;
 use App\Livewire\Admin\Settings;
 use App\Livewire\Admin\Users;
 use App\Livewire\Checkout\CancelPage;
@@ -70,6 +71,8 @@ Route::middleware([
         Route::get('/admin/dashboard', Dashboard::class)->name('admin.dashboard');
         Route::get('/admin/users', Users::class)->name('admin.users');
         Route::get('/admin/pricing', Pricing::class)->name('admin.pricing');
+        Route::get('/admin/pricing/add', PricingForm::class)->name('admin.pricing.add');
+        Route::get('/admin/pricing/edit/{plan_id}', PricingForm::class)->name('admin.pricing.edit');
         Route::get('/admin/settings', Settings::class)->name('admin.settings');
     });
 });
