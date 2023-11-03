@@ -96,13 +96,13 @@
                     <div class="flex gap-2">
                         <x-input wire:model="form.duration_count" type="text" class="mt-1 block w-full text-right" />
                         <label class="mt-1 block w-full">
-                            <select wire:model="form.duration_metric" class="w-full bg-white dark:bg-main-950 rounded-md border-none focus:border-none focus:outline-accent-500">
+                            <x-select wire:model="form.duration_metric" class="w-full">
                                 <option value=""></option>
                                 <option value="day">Day</option>
                                 <option value="week">Week</option>
                                 <option value="month">Month</option>
                                 <option value="year">Year</option>
-                            </select>
+                            </x-select>
                         </label>
                     </div>
                     <x-input-error for="form.duration_count" class="mt-2" />
