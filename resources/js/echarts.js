@@ -1,17 +1,19 @@
 import * as echarts from 'echarts/core';
 import { LineChart } from 'echarts/charts';
+import { BarChart } from 'echarts/charts';
 import { SVGRenderer } from 'echarts/renderers';
 import { GridComponent } from "echarts/components";
 import { UniversalTransition } from "echarts/features";
 
 echarts.use([
     LineChart,
+    BarChart,
     SVGRenderer,
     GridComponent,
     UniversalTransition
 ]);
 
-window.LineEcharts = function (target, options) {
+window.GenericEcharts = function (target, options) {
     const isDarkMode = document.querySelector('html').classList.contains('dark');
     const chart = echarts.init(target, isDarkMode ? 'dark' : null, { renderer: 'svg' });
     const opts = {

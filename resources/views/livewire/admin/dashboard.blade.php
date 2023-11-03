@@ -36,22 +36,22 @@
     @endphp
 
     <section class="grid grid-cols-2 gap-7 mt-7">
-        <div x-init="window.LineEcharts($refs.chart1, '{{ $options }}')" class="col-span-1 py-3 px-4 bg-white dark:bg-main-900 rounded-xl">
+        <div x-init="window.GenericEcharts($refs.chart1, '{{ $options }}')" class="col-span-1 py-3 px-4 bg-white dark:bg-main-900 rounded-xl">
             <h3 class="text-main-500">New users this month</h3>
             <div x-ref="chart1" class="w-full h-64"></div>
         </div>
-        <div x-init="window.LineEcharts($refs.chart2, '{{ $options }}')" class="col-span-1 py-3 px-4 bg-white dark:bg-main-900 rounded-xl">
+        <div x-init="window.GenericEcharts($refs.chart2, '{{ $options }}')" class="col-span-1 py-3 px-4 bg-white dark:bg-main-900 rounded-xl">
             <h3 class="text-main-500">Income this month</h3>
             <div x-ref="chart2" class="w-full h-64"></div>
         </div>
     </section>
 
     <section class="grid grid-cols-2 gap-7 mt-7">
-        <div x-init="window.LineEcharts($refs.chart3, '{{ $options }}')" class="col-span-1 py-3 px-4 bg-white dark:bg-main-900 rounded-xl">
+        <div x-init="window.GenericEcharts($refs.chart3, '{{ $options }}')" class="col-span-1 py-3 px-4 bg-white dark:bg-main-900 rounded-xl">
             <h3 class="text-main-500">New AIs this month</h3>
             <div x-ref="chart3" class="w-full h-64"></div>
         </div>
-        <div x-init="window.LineEcharts($refs.chart4, '{{ $options }}')" class="col-span-1 py-3 px-4 bg-white dark:bg-main-900 rounded-xl">
+        <div x-init="window.GenericEcharts($refs.chart4, '{{ $options }}')" class="col-span-1 py-3 px-4 bg-white dark:bg-main-900 rounded-xl">
             <h3 class="text-main-500">AIs used this month</h3>
             <div x-ref="chart4" class="w-full h-64"></div>
         </div>

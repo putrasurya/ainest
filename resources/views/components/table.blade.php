@@ -29,7 +29,7 @@
     </div>
 
     @if (isset($pagination))
-        <footer class="sm:pl-3 sm:pr-11 mt-5">
+        <footer class="mt-5 {{ $extraClassHeader ?? '' }}">
             {{ $pagination }}
         </footer>
     @endif
