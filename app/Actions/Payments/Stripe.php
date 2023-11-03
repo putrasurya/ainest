@@ -3,6 +3,8 @@
 namespace App\Actions\Payments;
 
 use App\Enums\PaymentStatusEnum;
+use App\Enums\WebConfigEnum;
+use App\Helpers\WebConfig;
 use App\Models\MembershipPlan;
 use App\Models\MembershipUserInvoice;
 use App\Models\User;
@@ -17,7 +19,7 @@ class Stripe implements PaymentInterface
 
     public function __construct()
     {
-        $this->stripe = new StripeClient(Config::get('promptforge.stripe_sk'));
+        $this->stripe = new StripeClient(WebConfig::String(WebConfigEnum::PaymentChannelSK));
     }
 
     public function CreateCheckoutLink(User $user, MembershipPlan $plan, MembershipUserInvoice $invoice): string
@@ -57,7 +59,7 @@ class Stripe implements PaymentInterface
 
         // update invoice with first gateway response
         $invoice->update([
-            'payment_gateway' => 'stripe',
+            'payment_gateway' => WebConfig::String(WebConfigEnum::PaymentChannelName),
             'payment_gateway_identifier' => $response->id
         ]);
 

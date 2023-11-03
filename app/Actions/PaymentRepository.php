@@ -5,6 +5,8 @@ namespace App\Actions;
 use App\Actions\Payments\PaymentInterface;
 use App\Actions\Payments\Stripe;
 use App\Enums\PaymentStatusEnum;
+use App\Enums\WebConfigEnum;
+use App\Helpers\WebConfig;
 use App\Models\MembershipPlan;
 use App\Models\MembershipUserInvoice;
 use App\Models\User;
@@ -16,7 +18,7 @@ class PaymentRepository implements PaymentInterface
 
     public function __construct()
     {
-        $this->instance = new (Config::get('promptforge.payment_repository'))();
+        $this->instance = new (WebConfig::String(WebConfigEnum::PaymentChannelInstance))();
     }
 
     public function CreateCheckoutLink(User $user, MembershipPlan $plan, MembershipUserInvoice $invoice): string
