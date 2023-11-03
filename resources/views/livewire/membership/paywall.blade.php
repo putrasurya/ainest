@@ -34,10 +34,10 @@
 
                             <ul>
                                 <li>For {{ $plan->duration_count }} {{ $plan->duration_metric }}</li>
-                                @if (Config::get('promptforge.membership.quota_word_limit'))
+                                @if (\App\Helpers\WebConfig::Boolean(\App\Enums\WebConfigEnum::MembershipQuotaWordLimitEnabled))
                                     <li>{{ App\Helpers\Helper::NumberFormat($plan->words_quota) }} words</li>
                                 @endif
-                                @if (Config::get('promptforge.membership.quota_token_limit'))
+                                @if (\App\Helpers\WebConfig::Boolean(\App\Enums\WebConfigEnum::MembershipQuotaTokenLimitEnabled))
                                     <li>{{ App\Helpers\Helper::NumberFormat($plan->tokens_quota) }} tokens</li>
                                 @endif
                             </ul>

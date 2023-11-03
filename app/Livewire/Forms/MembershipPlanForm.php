@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Forms;
 
+use App\Enums\WebConfigEnum;
+use App\Helpers\WebConfig;
 use App\Models\MembershipPlan;
 use Livewire\Attributes\Rule;
 use Livewire\Form;
@@ -70,8 +72,8 @@ class MembershipPlanForm extends Form
         $data = array_merge(
             $validated,
             [
-                'currency' => Config::get('promptforge.number_and_currency.currency_code'),
-                'currency_symbol' => Config::get('promptforge.number_and_currency.currency_symbol'),
+                'currency' => WebConfig::Boolean(WebConfigEnum::CurrencyCode),
+                'currency_symbol' => WebConfig::Boolean(WebConfigEnum::CurrencySymbol),
             ]
         );
 

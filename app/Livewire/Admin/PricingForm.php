@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Admin;
 
+use App\Enums\WebConfigEnum;
+use App\Helpers\WebConfig;
 use App\Livewire\Forms\MembershipPlanForm;
 use App\Models\MembershipPlan;
 use Illuminate\Support\Facades\Route;
@@ -50,10 +52,10 @@ class PricingForm extends Component
 
     private function determine_limit_status(): void
     {
-        $this->quota_words_active = Config::get('promptforge.membership.quota_word_limit');
-        $this->quota_words_visible = Config::get('promptforge.membership.quota_word_limit_visibility');
-        $this->quota_tokens_active = Config::get('promptforge.membership.quota_token_limit');
-        $this->quota_tokens_visible = Config::get('promptforge.membership.quota_token_limit_visibility');
+        $this->quota_words_active = WebConfig::Boolean(WebConfigEnum::MembershipQuotaWordLimitEnabled);
+        $this->quota_words_visible = WebConfig::Boolean(WebConfigEnum::MembershipQuotaWordLimitVisible);
+        $this->quota_tokens_active = WebConfig::Boolean(WebConfigEnum::MembershipQuotaTokenLimitEnabled);
+        $this->quota_tokens_visible = WebConfig::Boolean(WebConfigEnum::MembershipQuotaTokenLimitVisible);
     }
 
     private function determine_if_plan_is_update(): void
