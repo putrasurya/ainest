@@ -12,12 +12,17 @@
         </div>
     </section>
 
-    @if ($prompt->discussions->isNotEmpty())
-        <div class="flex flex-col bg-white dark:bg-main-900 rounded-xl">
-            @foreach($prompt->discussions as $discussion)
-                <livewire:prompt.prompt-comment wire:key="{{ $discussion->id }}" :comment="$discussion" :author="$author" />
-            @endforeach
-        </div>
+    @if ($discussions->isNotEmpty())
+        <section class="flex flex-col gap-5">
+            <div class="flex flex-col bg-white dark:bg-main-900 rounded-xl">
+                @foreach($discussions as $discussion)
+                    <livewire:prompt.prompt-comment wire:key="{{ $discussion->id }}" :comment="$discussion" :author="$author" />
+                @endforeach
+            </div>
+            <div>
+                {{ $discussions->links() }}
+            </div>
+        </section>
     @else
         <div class="flex flex-col text-center text-main-400 dark:text-main-600 items-center justify-center">
             <x-placeholder-discussion class="text-main-300 dark:text-main-700 w-full sm:w-96" />

@@ -137,12 +137,12 @@ class Prompt extends Model
 
             'latest_used' => fn () => $query
                 ->withoutGlobalScope(OrderByLatestScope::class)
-                ->join('prompt_metrics', 'prompt_id', '=', 'id')
+                ->join('prompt_metrics', 'prompt_metrics.prompt_id', '=', 'id')
                 ->orderBy('prompt_metrics.latest_used_timestamp', 'desc'),
 
             'most_favorite' => fn () => $query
                 ->withoutGlobalScope(OrderByLatestScope::class)
-                ->join('prompt_metrics', 'prompt_id', '=', 'id')
+                ->join('prompt_metrics', 'prompt_metrics.prompt_id', '=', 'id')
                 ->orderBy('prompt_metrics.total_favorite', 'desc'),
 
         ][ $filter ]();

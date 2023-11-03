@@ -1,10 +1,12 @@
 <?php
 
 return [
-    'payment_repository' => App\Actions\Payments\Stripe::class,
-
-    'stripe_pk' => env('STRIPE_PUBLIC_KEY', ''),
-    'stripe_sk' => env('STRIPE_SECRET_KEY', ''),
+    'payment_channel' => [
+        'name' => 'stripe',
+        'instance' => 'App\Actions\Payments\Stripe',
+        'public_key' => env('STRIPE_PUBLIC_KEY', ''),
+        'secret_key' => env('STRIPE_SECRET_KEY', '')
+    ],
 
     'number_and_currency' => [
         'currency_code' => 'USD',

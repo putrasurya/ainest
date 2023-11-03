@@ -1,7 +1,7 @@
 <div x-data="setupEditor($wire.$entangle('{{ $attributes->wire('model')->value() }}'), '{{ $attributes->get('placeholder') }}')"
-     x-init="() => init($refs.editor)" x-cloak
+     x-cloak
      wire:ignore
-    {{ $attributes->whereDoesntStartWith(['wire:model', 'placeholder']) }}
+     {{ $attributes->whereDoesntStartWith(['wire:model', 'placeholder']) }}
 >
     <div class="focus-within:ring-accent-500 focus-within:ring-2 ring-1 ring-main-200 dark:ring-main-700 p-2 rounded-lg">
         <div x-ref="editor" class="tiptap-wysiwyg-editor-small pb-3.5 pt-2 px-2 rounded-b-lg rounded-r-lg" placeholder="write your comment here"></div>

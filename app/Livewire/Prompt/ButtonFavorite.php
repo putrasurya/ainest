@@ -5,6 +5,8 @@ namespace App\Livewire\Prompt;
 use App\Models\Prompt;
 use App\Models\PromptFavorite;
 use App\Models\PromptMetrics;
+use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
 
 class ButtonFavorite extends Component
@@ -14,11 +16,15 @@ class ButtonFavorite extends Component
     public string $class;
     public string $size;
 
+    #[Computed]
+    public function is_favorited(): bool
+    {
+        return PromptFavorite::FavoritedByUser($this->prompt->id, Auth::id());
+    }
+
     public function toggle_favorite(): void
     {
-        $is_favorite = auth()->user()->favorites->contains($this->prompt);
-
-        if ($is_favorite) {
+        if ($this->is_favorited()) {
             $this->remove_favorite();
             return;
         }
