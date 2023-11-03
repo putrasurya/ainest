@@ -16,4 +16,9 @@ class PromptFavorite extends Pivot
     {
         return $this->belongsToMany(Prompt::class);
     }
+
+    public static function FavoritedByUser(int $prompt_id, int $user_id): bool
+    {
+        return self::where(['prompt_id' => $prompt_id, 'user_id' => $user_id])->exists();
+    }
 }
