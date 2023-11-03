@@ -29,7 +29,7 @@ class PromptDiscussionForm extends Form
         return null;
     }
 
-    public function store(): void
+    public function store(): PromptDiscussion
     {
         $this->validate();
 
@@ -42,5 +42,7 @@ class PromptDiscussionForm extends Form
 
         $comment->save();
         $this->reset();
+
+        return $comment;
     }
 }

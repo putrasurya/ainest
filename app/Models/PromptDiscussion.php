@@ -33,7 +33,7 @@ class PromptDiscussion extends Model
 
     public function replies(): HasMany
     {
-        return $this->hasMany(PromptDiscussion::class, 'parent_id')->latest();
+        return $this->hasMany(PromptDiscussion::class, 'parent_id');
     }
 
     public function likes(): BelongsToMany
@@ -49,5 +49,26 @@ class PromptDiscussion extends Model
     public function getTotalLikesAttribute(): int
     {
         return $this->hasMany(PromptDiscussionLike::class, 'prompt_discussion_id')->count();
+    }
+
+    public static function GetParentCommentIdsRecursive($commentId): array
+    {
+        $parentCommentIds = [];
+
+        $fetchParentIds = function ($currentCommentId) use (&$parentCommentIds, &$fetchParentIds) {
+            $comment = self::find($currentCommentId);
+
+            if ($comment) {
+                $parentCommentIds[] = $comment->id;
+
+                if ($comment->parent_id) {
+                    $fetchParentIds($comment->parent_id);
+                }
+            }
+        };
+
+        $fetchParentIds($commentId);
+
+        return $parentCommentIds;
     }
 }
