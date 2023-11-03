@@ -6,7 +6,9 @@ return [
     'stripe_pk' => env('STRIPE_PUBLIC_KEY', ''),
     'stripe_sk' => env('STRIPE_SECRET_KEY', ''),
 
-    'number_format' => [
+    'number_and_currency' => [
+        'currency_code' => 'USD',
+        'currency_symbol' => '$',
         'decimal_separator' => '.',
         'thousands_separator' => ','
     ],
@@ -19,7 +21,7 @@ return [
     ],
 
     'theme' => [
-        'main_color' => 'stone',
-        'accent_color' => 'amber'
+        'main_color' => 'slate',
+        'accent_color' => 'cyan'
     ]
 ];

@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Config;
 
 class MembershipPlan extends Model
 {
@@ -27,13 +28,13 @@ class MembershipPlan extends Model
         'discount_price_decimal',
         'currency',
         'currency_symbol',
-        'is_recommended',
+        'highlight',
         'can_repeat_order',
     ];
 
     protected $casts = [
         'can_repeat_order' => 'boolean',
-        'is_recommended' => 'boolean',
+        'highlight' => 'boolean',
         'price' => 'integer',
         'discount_price' => 'integer',
         'words_quota' => 'integer',
@@ -49,6 +50,18 @@ class MembershipPlan extends Model
     public function tokensQuotaFormatted(): Attribute
     {
         return Attribute::get(fn () => Helper::NumberFormat($this->tokens_quota));
+    }
+
+    public function priceOriginFormatted(): Attribute
+    {
+        $decimal_separator = Config::get('promptforge.number_and_currency.decimal_separator');
+        return Attribute::get(fn () => $this->currency_symbol.Helper::NumberFormat($this->price).$decimal_separator.$this->price_decimal);
+    }
+
+    public function priceDiscountFormatted(): Attribute
+    {
+        $decimal_separator = Config::get('promptforge.number_and_currency.decimal_separator');
+        return Attribute::get(fn () => $this->currency_symbol.Helper::NumberFormat($this->discount_price).$decimal_separator.($this->discount_price_decimal ?? 0));
     }
 
     public function total_price_topay()

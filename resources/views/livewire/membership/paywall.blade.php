@@ -15,26 +15,19 @@
                         <div wire:key="membership-plan-{{ $plan->id }}"
                              class="py-3 pb-5 px-6 bg-main-300 dark:bg-main-700 text-main-800 dark:text-main-200 rounded-xl w-[210px]">
                             <header class="text-xl font-medium">{{ $plan->name }}</header>
-                            <p class="{{ $plan->is_recommended ? 'text-accent-600 dark:text-accent-400' : 'text-main-600 dark:text-main-400' }}">{{ $plan->description }}</p>
+                            <p class="{{ $plan->highlight ? 'text-accent-600 dark:text-accent-400' : 'text-main-600 dark:text-main-400' }}">{{ $plan->description }}</p>
 
                             <div class="py-3">
                                 @if (!is_null($plan->discount_price))
-                                    <div class="inline-flex gap-1 items-center relative text-main-400 dark:text-main-600">
-                                        <span class="text-md">{{ $plan->currency_symbol }}</span>
-                                        <strong class="text-xl">{{ $plan->price }}</strong>
-{{--                                        <span class="italic text-sm">/ duration</span>--}}
-                                        <div class="bg-main-600 dark:bg-main-400 h-0.5 block w-full absolute top-50 mt-0.5"></div>
-                                    </div>
                                     <div class="inline-flex gap-1 items-center">
-                                        <span class="text-xl">{{ $plan->currency_symbol }}</span>
-                                        <strong class="text-3xl">{{ $plan->discount_price }}</strong>
-{{--                                        <span class="italic">/ duration</span>--}}
+                                        <strong class="text-3xl">{{ $plan->price_discount_formatted }}</strong>
+                                    </div>
+                                    <div class="inline-flex gap-1 items-center relative text-main-500">
+                                        <strong class="text-xl line-through">{{ $plan->price_origin_formatted }}</strong>
                                     </div>
                                 @else
                                     <div class="inline-flex gap-1 items-center">
-                                        <span class="text-xl">{{ $plan->currency_symbol }}</span>
-                                        <strong class="text-3xl">{{ $plan->price }}</strong>
-{{--                                        <span class="italic">/ duration</span>--}}
+                                        <strong class="text-3xl">{{ $plan->price_origin_formatted }}</strong>
                                     </div>
                                 @endif
                             </div>
@@ -49,7 +42,7 @@
                                 @endif
                             </ul>
 
-                            @if ($plan->is_recommended)
+                            @if ($plan->highlight)
                                 <x-button-primary
                                     wire:click="purchase({{ $plan->id }})"
                                     :disabled="!$plan->user_can_purchase(Auth::user())"

@@ -1,5 +1,13 @@
 <?php
 
+use App\Http\Middleware\HasAdminRole;
+use App\Http\Middleware\UserPageOwnership;
+use App\Livewire\Admin\Dashboard;
+use App\Livewire\Admin\Income;
+use App\Livewire\Admin\Pricing;
+use App\Livewire\Admin\PricingForm;
+use App\Livewire\Admin\Settings;
+use App\Livewire\Admin\Users;
 use App\Livewire\Checkout\CancelPage;
 use App\Livewire\Checkout\SuccessPage;
 use App\Livewire\Lists;
@@ -49,7 +57,7 @@ Route::middleware([
     Route::get('/u/{username}', Profile::class)->name('user.profile');
     Route::get('/u/{username}/following', Profile::class)->name('user.profile.following');
     Route::get('/u/{username}/follower', Profile::class)->name('user.profile.follower');
-    Route::get('/u/{username}/purchase', Profile::class)->name('user.profile.purchase');
+    Route::get('/u/{username}/purchase', Profile::class)->name('user.profile.purchase')->middleware(UserPageOwnership::class);
 
     Route::get('/workbook', Workbook::class)->name('workbook');
     Route::get('/workbook/editor/{workbook_id}', Workbook::class)->name('workbook.editor');
@@ -60,10 +68,13 @@ Route::middleware([
     /**
      * Routes for admin role
      */
-    Route::middleware('role.admin')->group(function () {
-        Route::get('/admin/dashboard', \App\Livewire\Admin\Dashboard::class)->name('admin.dashboard');
-        Route::get('/admin/users', \App\Livewire\Admin\Users::class)->name('admin.users');
-        Route::get('/admin/pricing', \App\Livewire\Admin\Pricing::class)->name('admin.pricing');
-        Route::get('/admin/settings', \App\Livewire\Admin\Settings::class)->name('admin.settings');
+    Route::middleware(HasAdminRole::class)->group(function () {
+        Route::get('/admin/dashboard', Dashboard::class)->name('admin.dashboard');
+        Route::get('/admin/users', Users::class)->name('admin.users');
+        Route::get('/admin/income', Income::class)->name('admin.income');
+        Route::get('/admin/pricing', Pricing::class)->name('admin.pricing');
+        Route::get('/admin/pricing/add', PricingForm::class)->name('admin.pricing.add');
+        Route::get('/admin/pricing/edit/{plan_id}', PricingForm::class)->name('admin.pricing.edit');
+        Route::get('/admin/settings', Settings::class)->name('admin.settings');
     });
 });

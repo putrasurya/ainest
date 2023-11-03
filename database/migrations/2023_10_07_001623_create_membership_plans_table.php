@@ -21,8 +21,8 @@ return new class extends Migration {
             $table->integer('discount_price_decimal')->nullable();
             $table->string('currency');
             $table->string('currency_symbol');
-            $table->boolean('is_recommended')->default(false);
-            $table->boolean('can_repeat_order');
+            $table->boolean('highlight')->default(false);
+            $table->boolean('can_repeat_order')->default(false);
             $table->softDeletes();
             $table->timestamps();
         });
@@ -50,7 +50,8 @@ return new class extends Migration {
             'price' => 5,
             'currency' => 'USD',
             'currency_symbol' => '$',
-            'can_repeat_order' => true
+            'can_repeat_order' => true,
+            'highlight' => true
         ]);
     }
 
