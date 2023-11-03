@@ -1,7 +1,7 @@
 <div x-data="setupEditor($wire.$entangle('{{ $attributes->wire('model')->value() }}'))"
-    x-init="() => init($refs.editor)" x-cloak
-    wire:ignore
-    {{ $attributes->whereDoesntStartWith('wire:model') }}
+     x-cloak
+     wire:ignore
+     {{ $attributes->whereDoesntStartWith('wire:model') }}
 >
     <template x-if="editor">
         <section class="flex justify-between">

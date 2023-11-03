@@ -17,8 +17,8 @@ window.setupEditor = function (content, placeholder) {
         editor: null,
         placeholder: placeholder,
 
-        init(element) {
-            if (undefined === element) return;
+        init() {
+            if (undefined === this.$refs['editor']) return;
 
             const extensions = [
                 StarterKit,
@@ -35,7 +35,7 @@ window.setupEditor = function (content, placeholder) {
             }
 
             this.editor = new Editor({
-                element: element,
+                element: this.$refs['editor'],
                 extensions: extensions,
                 content: this.content,
                 onUpdate: ({ editor }) => {
@@ -45,7 +45,7 @@ window.setupEditor = function (content, placeholder) {
 
             this.$watch('content', (content) => {
                 // If the new content matches TipTap's then we just skip.
-                if (content === this.editor.getHTML()) return
+                if (content === Alpine.raw(this.editor).getHTML()) return
 
                 /*
                   Otherwise, it means that a force external to TipTap
@@ -56,7 +56,7 @@ window.setupEditor = function (content, placeholder) {
                   For more information on the `setContent()` method, see:
                     https://www.tiptap.dev/api/commands/set-content
                 */
-                this.editor.commands.setContent(content, false)
+                Alpine.raw(this.editor).commands.setContent(content, false)
             })
         }
     }
