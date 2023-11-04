@@ -22,8 +22,12 @@ return [
         'quota_token_limit_visibility' => true
     ],
 
-    'theme' => [
+    'app' => [
         'main_color' => 'slate',
-        'accent_color' => 'cyan'
+        'accent_color' => 'cyan',
+        'desktop_logo_light' => '/storage/app/desktop_light.svg',
+        'desktop_logo_dark' => '/storage/app/desktop_dark.svg',
+        'mobile_logo_light' => '/storage/app/mobile_light.svg',
+        'mobile_logo_dark' => '/storage/app/mobile_dark.svg',
     ]
 ];

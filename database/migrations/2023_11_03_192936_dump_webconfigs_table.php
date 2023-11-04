@@ -23,8 +23,12 @@ return new class extends Migration
         DB::table('webconfigs')->insert(['key' => 'promptforge.number_and_currency.currency_symbol', 'value' => '$']);
         DB::table('webconfigs')->insert(['key' => 'promptforge.number_and_currency.decimal_separator', 'value' => '.']);
         DB::table('webconfigs')->insert(['key' => 'promptforge.number_and_currency.thousands_separator', 'value' => ',']);
-        DB::table('webconfigs')->insert(['key' => 'promptforge.theme.main_color', 'value' => 'slate']);
-        DB::table('webconfigs')->insert(['key' => 'promptforge.theme.accent_color', 'value' => 'cyan']);
+        DB::table('webconfigs')->insert(['key' => 'promptforge.app.main_color', 'value' => 'slate']);
+        DB::table('webconfigs')->insert(['key' => 'promptforge.app.accent_color', 'value' => 'cyan']);
+        DB::table('webconfigs')->insert(['key' => 'promptforge.app.desktop_logo_light', 'value' => '/storage/app/desktop_light.svg']);
+        DB::table('webconfigs')->insert(['key' => 'promptforge.app.desktop_logo_dark', 'value' => '/storage/app/desktop_dark.svg']);
+        DB::table('webconfigs')->insert(['key' => 'promptforge.app.mobile_logo_light', 'value' => '/storage/app/mobile_light.svg']);
+        DB::table('webconfigs')->insert(['key' => 'promptforge.app.mobile_logo_dark', 'value' => '/storage/app/mobile_dark.svg']);
     }
 
     /**
@@ -44,7 +48,11 @@ return new class extends Migration
         DB::table('webconfigs')->delete(['key' => 'promptforge.number_and_currency.currency_symbol']);
         DB::table('webconfigs')->delete(['key' => 'promptforge.number_and_currency.decimal_separator']);
         DB::table('webconfigs')->delete(['key' => 'promptforge.number_and_currency.thousands_separator']);
-        DB::table('webconfigs')->delete(['key' => 'promptforge.theme.main_color']);
-        DB::table('webconfigs')->delete(['key' => 'promptforge.theme.accent_color']);
+        DB::table('webconfigs')->delete(['key' => 'promptforge.app.main_color']);
+        DB::table('webconfigs')->delete(['key' => 'promptforge.app.accent_color']);
+        DB::table('webconfigs')->delete(['key' => 'promptforge.app.desktop_logo_light']);
+        DB::table('webconfigs')->delete(['key' => 'promptforge.app.desktop_logo_dark']);
+        DB::table('webconfigs')->delete(['key' => 'promptforge.app.mobile_logo_light']);
+        DB::table('webconfigs')->delete(['key' => 'promptforge.app.mobile_logo_dark']);
     }
 };

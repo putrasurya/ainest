@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="theme-main-{{ config('promptforge.theme.main_color') }} theme-accent-{{ config('promptforge.theme.accent_color') }} {{ Auth::user()->state->dark_mode ? 'dark' : '' }}" lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html class="theme-main-{{ \App\Helpers\WebConfig::String(\App\Enums\WebConfigEnum::AppMainColor) }} theme-accent-{{ \App\Helpers\WebConfig::String(\App\Enums\WebConfigEnum::AppAccentColor) }} {{ Auth::user()->state->dark_mode ? 'dark' : '' }}" lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">

@@ -32,8 +32,16 @@ enum WebConfigEnum {
     #[ConfigRetrieval(path: 'promptforge.number_and_currency.thousands_separator')]
     case NumberThousandSeparator;
 
-    #[ConfigRetrieval(path: 'promptforge.theme.main_color')]
-    case ThemeMainColor;
-    #[ConfigRetrieval(path: 'promptforge.theme.accent_color')]
-    case ThemeAccentColor;
+    #[ConfigRetrieval(path: 'promptforge.app.main_color')]
+    case AppMainColor;
+    #[ConfigRetrieval(path: 'promptforge.app.accent_color')]
+    case AppAccentColor;
+    #[ConfigRetrieval(path: 'promptforge.app.desktop_logo_light')]
+    case AppDesktopLogoLight;
+    #[ConfigRetrieval(path: 'promptforge.app.desktop_logo_dark')]
+    case AppDesktopLogoDark;
+    #[ConfigRetrieval(path: 'promptforge.app.mobile_logo_light')]
+    case AppMobileLogoLight;
+    #[ConfigRetrieval(path: 'promptforge.app.mobile_logo_dark')]
+    case AppMobileLogoDark;
 }

@@ -10,10 +10,10 @@
             <div id="brand">
                 <a wire:navigate href="{{ route('lists.explore') }}">
                     <figure class="logo-desktop">
-                        <x-application-mark />
+                        <x-application-logo-desktop />
                     </figure>
                     <figure class="logo-mobile">
-                        <x-application-logo />
+                        <x-application-logo-mobile />
                     </figure>
                 </a>
             </div>
