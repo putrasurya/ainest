@@ -13,7 +13,7 @@ class WebConfig {
 
     public static function Boolean(WebConfigEnum $config): bool
     {
-        return (bool) ConfigRetrieval::Retrieve($config);
+        return filter_var(ConfigRetrieval::Retrieve($config), FILTER_VALIDATE_BOOLEAN);
     }
 
     public static function Int(WebConfigEnum $config): int
