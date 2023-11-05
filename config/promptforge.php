@@ -25,9 +25,9 @@ return [
     'app' => [
         'main_color' => 'slate',
         'accent_color' => 'cyan',
-        'desktop_logo_light' => '/storage/app/desktop_light.svg',
-        'desktop_logo_dark' => '/storage/app/desktop_dark.svg',
-        'mobile_logo_light' => '/storage/app/mobile_light.svg',
-        'mobile_logo_dark' => '/storage/app/mobile_dark.svg',
+        'desktop_logo_light' => '/images/desktop_light.svg',
+        'desktop_logo_dark' => '/images/desktop_dark.svg',
+        'mobile_logo_light' => '/images/mobile_light.svg',
+        'mobile_logo_dark' => '/images/mobile_dark.svg',
     ]
 ];
