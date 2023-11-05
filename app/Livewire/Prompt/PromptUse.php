@@ -7,6 +7,7 @@ use App\Actions\GenerateOpenAiText;
 use App\Enums\AiTypeEnum;
 use App\Models;
 use App\Policies\MembershipUsageLimitPolicy;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Livewire\Component;
 use OpenAI\Laravel\Facades\OpenAI;
@@ -52,7 +53,7 @@ class PromptUse extends Component
         }
 
         if (AiTypeEnum::Image === $this->prompt->ai_type) {
-            $response = app(GenerateOpenAiImage::class)($this->prompt, $this->user_input);
+            $response = app(GenerateOpenAiImage::class)($this->prompt, $this->user_input, Auth::user());
         }
 
         if (!isset($response)) throw new \Exception('Ai type is not found');

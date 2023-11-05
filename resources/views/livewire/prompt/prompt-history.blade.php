@@ -15,7 +15,7 @@
                 <li class="{{ $li_class }}">
                     <a wire:navigate href="{{ route('prompt.page.result', ['id' => $prompt->id, 'result_id' => $history->id]) }}" class="flex items-center justify-between hover:bg-white dark:hover:bg-main-900 py-2 px-2 rounded-lg">
                         @if ($prompt->ai_type === \App\Enums\AiTypeEnum::Image)
-                            <img class="object-cover rounded-md" src="{{ $history->result }}" alt="{{ $prompt->title }}">
+                            <img class="object-cover rounded-md" src="{{ $history->result }}" alt="{{ $prompt->title }}" loading="lazy">
                         @else
                             <span class="flex items-center gap-1">
                                 <svg class="hidden sm:block" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M11 9h4a1 1 0 0 1 0 2h-5a1 1 0 0 1-1-1V4a1 1 0 1 1 2 0v5zm-1 11C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path></svg>
