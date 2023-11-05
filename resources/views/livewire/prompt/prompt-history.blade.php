@@ -9,7 +9,11 @@
                             <span class="whitespace-nowrap">{{ $history->created_at_long }}</span>
                         </span>
                         <span class="flex-grow h-0.5 border border-main-300 dark:border-main-700 border-dashed mx-3"></span>
-                        <span class="whitespace-nowrap">{{ $history->total_words }} words used</span>
+                        @if (\App\Helpers\WebConfig::Boolean(\App\Enums\WebConfigEnum::MembershipQuotaWordLimitEnabled))
+                            <span class="whitespace-nowrap">{{ $history->total_words }} words used</span>
+                        @elseif (\App\Helpers\WebConfig::Boolean(\App\Enums\WebConfigEnum::MembershipQuotaTokenLimitEnabled))
+                            <span class="whitespace-nowrap">{{ $history->total_tokens }} tokens used</span>
+                        @endif
                     </a>
                 </li>
             @endforeach
