@@ -14,6 +14,8 @@ return new class extends Migration {
             $table->text('prompt');
             $table->json('input_name')->nullable();
             $table->json('input_label')->nullable();
+            $table->json('input_type')->nullable();
+            $table->json('input_options')->nullable();
             $table->softDeletes();
             $table->timestamps();
 

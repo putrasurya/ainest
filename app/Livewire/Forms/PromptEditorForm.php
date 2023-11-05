@@ -23,13 +23,37 @@ class PromptEditorForm extends Form
     #[Rule('required|max:5000')]
     public string $prompt = '';
 
-    #[Rule(['form.input_name' => 'array_unique'])]
-    #[Rule(['form.input_name.*' => 'required|alpha_dash|max:25'])]
+    #[Rule([
+        'form.input_name' => 'array_unique',
+        'form.input_name.*' => 'required|alpha_dash|max:25'
+    ], attribute: [
+        'form.input_name.*' => 'hook name'
+    ])]
     public array $input_name = [''];
 
-    #[Rule(['form.input_label' => 'array_size_match:form.input_name'])]
-    #[Rule(['form.input_label.*' => 'required|max:80'])]
+    #[Rule([
+        'form.input_label' => 'array_size_match:form.input_name',
+        'form.input_label.*' => 'required|max:80'
+    ], attribute: [
+        'form.input_label.*' => 'input label'
+    ])]
     public array $input_label = [''];
+
+    #[Rule([
+        'form.input_type' => 'array_size_match:form.input_name',
+        'form.input_type.*' => 'required|max:80'
+    ], message: [
+        'form.input_type.*' => 'Required'
+    ])]
+    public array $input_type = [''];
+
+    #[Rule([
+        'form.input_options' => 'array_size_match:form.input_name',
+        'form.input_options.*' => 'max:80'
+    ], message: [
+        'form.input_options.*' => 'Required'
+    ])]
+    public array $input_options = [''];
 
     public string $prompt_tags = '';
 
@@ -37,14 +61,20 @@ class PromptEditorForm extends Form
     {
         $this->input_name[] = '';
         $this->input_label[] = '';
+        $this->input_type[] = '';
+        $this->input_options[] = '';
     }
 
     public function remove_input($index): void
     {
         unset($this->input_name[$index]);
         unset($this->input_label[$index]);
+        unset($this->input_type[$index]);
+        unset($this->input_options[$index]);
         $this->input_name = array_values($this->input_name);
         $this->input_label = array_values($this->input_label);
+        $this->input_type = array_values($this->input_type);
+        $this->input_options = array_values($this->input_options);
     }
 
     public function store(): Prompt
@@ -103,6 +133,8 @@ class PromptEditorForm extends Form
         $this->prompt = $prompt->prompt;
         $this->input_name = $prompt->input_name;
         $this->input_label = $prompt->input_label;
+        $this->input_type = $prompt->input_type;
+        $this->input_options = $prompt->input_options;
         $this->prompt_tags = $prompt->tags_string_comma;
     }
 

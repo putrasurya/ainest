@@ -53,8 +53,11 @@
                             </div>
                             <div class="flex gap-4 flex-col flex-grow">
                                 <div>
-                                    <x-label value="{{ __('Name') }}" />
-                                    <div x-data="{ text: '{{ $form->input_name[$index] }}', copied: false }" x-cloak class="flex gap-2 md:gap-5 flex-col md:flex-row md:items-center text-main-500 font-medium">
+                                    <x-label class="flex gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 24 24" width="20" fill="currentColor"><path d="M3.19 9.345a.97.97 0 0 1 1.37 0 .966.966 0 0 1 0 1.367l-2.055 2.052a1.932 1.932 0 0 0 0 2.735 1.94 1.94 0 0 0 2.74 0l4.794-4.787a.966.966 0 0 0 0-1.367.966.966 0 0 1 0-1.368.97.97 0 0 1 1.37 0 2.898 2.898 0 0 1 0 4.103l-4.795 4.787a3.879 3.879 0 0 1-5.48 0 3.864 3.864 0 0 1 0-5.47L3.19 9.344zm11.62-.69a.97.97 0 0 1-1.37 0 .966.966 0 0 1 0-1.367l2.055-2.052a1.932 1.932 0 0 0 0-2.735 1.94 1.94 0 0 0-2.74 0L7.962 7.288a.966.966 0 0 0 0 1.367.966.966 0 0 1 0 1.368.97.97 0 0 1-1.37 0 2.898 2.898 0 0 1 0-4.103l4.795-4.787a3.879 3.879 0 0 1 5.48 0 3.864 3.864 0 0 1 0 5.47L14.81 8.656z"></path></svg>
+                                        <span>Hook Name</span>
+                                    </x-label>
+                                    <div x-data="{ text: '{{ $form->input_name[$index] }}', copied: false }" x-cloak class="flex gap-2 mt-1 md:gap-5 flex-col md:flex-row md:items-center text-main-500 font-medium">
                                         <x-input-secondary x-model="text" wire:model="form.input_name.{{ $index }}" type="text" class="mt-1 block w-full max-w-xs" />
                                         <button type="button"
                                                 x-show="text.trim() !== ''"
@@ -74,9 +77,34 @@
                                 </div>
 
                                 <div>
-                                    <x-label value="{{ __('Label') }}" />
-                                    <x-input-secondary wire:model="form.input_label.{{ $index }}" type="text" class="mt-1 block w-full" />
-                                    <x-input-error for="form.input_label.{{ $index }}" class="mt-2" />
+                                    <span class="flex items-center gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.5 -2.5 24 24" width="20" fill="currentColor"><path d="M12.238 5.472L3.2 14.51l-.591 2.016 1.975-.571 9.068-9.068-1.414-1.415zM13.78 3.93l1.414 1.414 1.318-1.318a.5.5 0 0 0 0-.707l-.708-.707a.5.5 0 0 0-.707 0L13.781 3.93zm3.439-2.732l.707.707a2.5 2.5 0 0 1 0 3.535L5.634 17.733l-4.22 1.22a1 1 0 0 1-1.237-1.241l1.248-4.255 12.26-12.26a2.5 2.5 0 0 1 3.535 0z"></path></svg>
+                                        User Input
+                                    </span>
+
+                                    <div class="grow mt-3">
+                                        <x-input-secondary wire:model="form.input_label.{{ $index }}" placeholder="Label" type="text" class="block w-full" />
+                                        <x-input-error for="form.input_label.{{ $index }}" class="mt-2" />
+                                    </div>
+
+                                    <div class="flex items-start gap-4 mt-3">
+                                        <div>
+                                            <div class="inline-block mt-1 rounded-md bg-main-300 border border-main-200">
+                                                <x-select wire:model="form.input_type.{{ $index }}">
+                                                    <option value=""></option>
+                                                    <option value="text">Text</option>
+                                                    <option value="textarea">Textarea</option>
+                                                    <option value="dropdown">Dropdown</option>
+                                                </x-select>
+                                            </div>
+                                            <x-input-error for="form.input_type.{{ $index }}" class="mt-2" />
+                                        </div>
+                                        <div class="grow">
+                                            <x-input-secondary wire:model="form.input_options.{{ $index }}" placeholder="" type="text" class="mt-1 block w-full" />
+                                            <x-input-error for="form.input_options.{{ $index }}" class="mt-2" />
+                                            <span class="mt-1 text-sm text-main-400 block text-right">dropdown options seperated by comma, eg: red, blue, green</span>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

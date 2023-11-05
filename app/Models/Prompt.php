@@ -25,11 +25,15 @@ class Prompt extends Model
         'prompt',
         'input_name',
         'input_label',
+        'input_type',
+        'input_options'
     ];
 
     protected $casts = [
         'input_name' => 'array',
         'input_label' => 'array',
+        'input_type' => 'array',
+        'input_options' => 'array',
     ];
 
     protected $with = [
