@@ -29,5 +29,6 @@ return [
         'desktop_logo_dark' => '/images/desktop_dark.svg',
         'mobile_logo_light' => '/images/mobile_light.svg',
         'mobile_logo_dark' => '/images/mobile_dark.svg',
+        'auth_background_image' => '/images/auth_background.jpg'
     ]
 ];

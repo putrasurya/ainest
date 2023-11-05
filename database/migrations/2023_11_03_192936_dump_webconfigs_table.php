@@ -29,6 +29,7 @@ return new class extends Migration
         DB::table('webconfigs')->insert(['key' => 'promptforge.app.desktop_logo_dark', 'value' => '/images/desktop_dark.svg']);
         DB::table('webconfigs')->insert(['key' => 'promptforge.app.mobile_logo_light', 'value' => '/images/mobile_light.svg']);
         DB::table('webconfigs')->insert(['key' => 'promptforge.app.mobile_logo_dark', 'value' => '/images/mobile_dark.svg']);
+        DB::table('webconfigs')->insert(['key' => 'promptforge.app.auth_background_image', 'value' => '/images/auth_background.jpg']);
     }
 
     /**
@@ -54,5 +55,6 @@ return new class extends Migration
         DB::table('webconfigs')->delete(['key' => 'promptforge.app.desktop_logo_dark']);
         DB::table('webconfigs')->delete(['key' => 'promptforge.app.mobile_logo_light']);
         DB::table('webconfigs')->delete(['key' => 'promptforge.app.mobile_logo_dark']);
+        DB::table('webconfigs')->delete(['key' => 'promptforge.app.auth_background_image']);
     }
 };

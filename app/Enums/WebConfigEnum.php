@@ -44,4 +44,6 @@ enum WebConfigEnum {
     case AppMobileLogoLight;
     #[ConfigRetrieval(path: 'promptforge.app.mobile_logo_dark')]
     case AppMobileLogoDark;
+    #[ConfigRetrieval(path: 'promptforge.app.auth_background_image')]
+    case AppAuthBackgroundImage;
 }
