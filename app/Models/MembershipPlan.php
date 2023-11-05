@@ -56,13 +56,13 @@ class MembershipPlan extends Model
 
     public function priceOriginFormatted(): Attribute
     {
-        $decimal_separator = WebConfig::Boolean(WebConfigEnum::NumberDecimalSeparator);
+        $decimal_separator = WebConfig::String(WebConfigEnum::NumberDecimalSeparator);
         return Attribute::get(fn () => $this->currency_symbol.Helper::NumberFormat($this->price).$decimal_separator.$this->price_decimal);
     }
 
     public function priceDiscountFormatted(): Attribute
     {
-        $decimal_separator = WebConfig::Boolean(WebConfigEnum::NumberDecimalSeparator);
+        $decimal_separator = WebConfig::String(WebConfigEnum::NumberDecimalSeparator);
         return Attribute::get(fn () => $this->currency_symbol.Helper::NumberFormat($this->discount_price).$decimal_separator.($this->discount_price_decimal ?? 0));
     }
 
