@@ -13,6 +13,8 @@ class FormUpdate extends Component
 {
     public PromptEditorForm $form;
     public Prompt $prompt;
+    public int $id;
+
     public string $title = 'Update AI';
     public bool $is_saved = false;
     public bool $is_update = true;

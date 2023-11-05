@@ -84,6 +84,7 @@ class PromptEditorForm extends Form
     {
         $prompt = null;
         $prompt_values = $this->validate();
+        $prompt_values['ai_type'] = $this->ai_type;
 
         $exception = DB::transaction(function () use (&$prompt, $prompt_values) {
             $prompt = auth()
@@ -133,6 +134,7 @@ class PromptEditorForm extends Form
         $this->model = $prompt;
         $this->title = $prompt->title;
         $this->description = $prompt->description;
+        $this->ai_type = $prompt->ai_type;
         $this->prompt = $prompt->prompt;
         $this->input_name = $prompt->input_name;
         $this->input_label = $prompt->input_label;

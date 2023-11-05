@@ -11,6 +11,7 @@ return new class extends Migration {
             $table->id();
             $table->string('title');
             $table->text('description');
+            $table->string('ai_type');
             $table->text('prompt');
             $table->json('input_name')->nullable();
             $table->json('input_label')->nullable();

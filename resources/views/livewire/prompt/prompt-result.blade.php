@@ -6,30 +6,47 @@
         </a>
 
         <div class="flex gap-7 justify-between items-end">
-            <button wire:click="show_workbook_form_dialog" class="text-md flex items-center gap-1 hover:text-accent-600 dark:hover:text-accent-400">
-                @if ($is_saved)
-                    <svg class="text-green-500" xmlns="http://www.w3.org/2000/svg" viewBox="-5 -7 24 24" width="24" fill="currentColor"><path d="M5.486 9.73a.997.997 0 0 1-.707-.292L.537 5.195A1 1 0 1 1 1.95 3.78l3.535 3.535L11.85.952a1 1 0 0 1 1.415 1.414L6.193 9.438a.997.997 0 0 1-.707.292z"></path></svg>
-                @endif
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -2 24 24" width="20" fill="currentColor"><path d="M3 0h10a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3zm0 2a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1H3zm2 1h6a1 1 0 0 1 0 2H5a1 1 0 1 1 0-2zm0 12h2a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2zm0-4h6a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2zm0-4h6a1 1 0 0 1 0 2H5a1 1 0 1 1 0-2z"></path></svg>
-                <span>Save to Workbook</span>
-            </button>
+            @if ($prompt->ai_type === \App\Enums\AiTypeEnum::Text)
+                <button wire:click="show_workbook_form_dialog" class="text-md flex items-center gap-1 hover:text-accent-600 dark:hover:text-accent-400">
+                    @if ($is_saved)
+                        <svg class="text-green-500" xmlns="http://www.w3.org/2000/svg" viewBox="-5 -7 24 24" width="24" fill="currentColor"><path d="M5.486 9.73a.997.997 0 0 1-.707-.292L.537 5.195A1 1 0 1 1 1.95 3.78l3.535 3.535L11.85.952a1 1 0 0 1 1.415 1.414L6.193 9.438a.997.997 0 0 1-.707.292z"></path></svg>
+                    @endif
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -2 24 24" width="20" fill="currentColor"><path d="M3 0h10a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3zm0 2a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1H3zm2 1h6a1 1 0 0 1 0 2H5a1 1 0 1 1 0-2zm0 12h2a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2zm0-4h6a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2zm0-4h6a1 1 0 0 1 0 2H5a1 1 0 1 1 0-2z"></path></svg>
+                    <span>Save to Workbook</span>
+                </button>
 
-            <button x-data="{ copied: false }" x-cloak @click="copyEditor('#result-editor .tiptap'); copied = true" class="text-md flex items-center gap-1 hover:text-accent-600 dark:hover:text-accent-400">
-                <svg xmlns="http://www.w3.org/2000/svg" x-show="copied" class="text-green-500" viewBox="-5 -7 24 24" width="20" fill="currentColor"><path d="M5.486 9.73a.997.997 0 0 1-.707-.292L.537 5.195A1 1 0 1 1 1.95 3.78l3.535 3.535L11.85.952a1 1 0 0 1 1.415 1.414L6.193 9.438a.997.997 0 0 1-.707.292z"></path></svg>
-                <svg xmlns="http://www.w3.org/2000/svg" x-show="!copied" viewBox="-3 -2 24 24" width="20" fill="currentColor"><path d="M6 15H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3h3l3 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-3zm0-2V7a2 2 0 0 1 2-2h2V2H2v11h4zm8.172-6H8v11h8V8.828L14.172 7z"></path></svg>
-                <span>Copy</span>
-            </button>
+                <button x-data="{ copied: false }" x-cloak @click="copyEditor('#result-editor .tiptap'); copied = true" class="text-md flex items-center gap-1 hover:text-accent-600 dark:hover:text-accent-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" x-show="copied" class="text-green-500" viewBox="-5 -7 24 24" width="20" fill="currentColor"><path d="M5.486 9.73a.997.997 0 0 1-.707-.292L.537 5.195A1 1 0 1 1 1.95 3.78l3.535 3.535L11.85.952a1 1 0 0 1 1.415 1.414L6.193 9.438a.997.997 0 0 1-.707.292z"></path></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" x-show="!copied" viewBox="-3 -2 24 24" width="20" fill="currentColor"><path d="M6 15H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3h3l3 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-3zm0-2V7a2 2 0 0 1 2-2h2V2H2v11h4zm8.172-6H8v11h8V8.828L14.172 7z"></path></svg>
+                    <span>Copy</span>
+                </button>
+            @endif
+
+            @if ($prompt->ai_type === \App\Enums\AiTypeEnum::Image)
+                <a href="{{ $result->result }}" target="_blank" class="text-md flex items-center gap-1 hover:text-accent-600 dark:hover:text-accent-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 24 24" width="24" fill="currentColor"><path d="M8 6.641l1.121-1.12a1 1 0 0 1 1.415 1.413L7.707 9.763a.997.997 0 0 1-1.414 0L3.464 6.934A1 1 0 1 1 4.88 5.52L6 6.641V1a1 1 0 1 1 2 0v5.641zM1 12h12a1 1 0 0 1 0 2H1a1 1 0 0 1 0-2z"></path></svg>
+                    <span>Download</span>
+                </a>
+            @endif
         </div>
     </header>
 
-    <x-editor-large wire:model="result_content" class="mt-5" id="result-editor">
-        <x-slot name="buttons">
-            <span class="hidden md:text-xs lg:text-base md:flex text-main-400 dark:text-main-600 flex items-center gap-1">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M11 9h4a1 1 0 0 1 0 2h-5a1 1 0 0 1-1-1V4a1 1 0 1 1 2 0v5zm-1 11C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path></svg>
-                <span>{{ $result->created_at_long }}</span>
-            </span>
-        </x-slot>
-    </x-editor-large>
+    @if ($prompt->ai_type === \App\Enums\AiTypeEnum::Text)
+        <x-editor-large wire:model="result_content" class="mt-5" id="result-editor">
+            <x-slot name="buttons">
+                <span class="hidden md:text-xs lg:text-base md:flex text-main-400 dark:text-main-600 flex items-center gap-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M11 9h4a1 1 0 0 1 0 2h-5a1 1 0 0 1-1-1V4a1 1 0 1 1 2 0v5zm-1 11C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path></svg>
+                    <span>{{ $result->created_at_long }}</span>
+                </span>
+            </x-slot>
+        </x-editor-large>
+    @endif
+
+    @if ($prompt->ai_type === \App\Enums\AiTypeEnum::Image)
+        <div class="mt-5 max-h-96 w-full rounded-xl text-center bg-black overflow-hidden">
+            <img src="{{ $result->result }}" alt="{{ $prompt->title }}" class="object-contain max-h-96 w-full inline-block">
+        </div>
+    @endif
 
     <div class="bg-white dark:bg-main-900 rounded-lg p-3 mt-7">
         <h3 class="text-lg mb-3">User Input Log:</h3>

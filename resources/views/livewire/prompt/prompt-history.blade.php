@@ -1,18 +1,32 @@
+@php
+    $ul_class = '';
+    $li_class = '';
+
+    if ($prompt->ai_type === \App\Enums\AiTypeEnum::Image) {
+        $ul_class = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2';
+        $li_class = 'col-span-1';
+    }
+@endphp
+
 <div>
     @if ($prompt->histories->isNotEmpty())
-        <ul>
+        <ul class="{{ $ul_class }}">
             @foreach ($prompt->histories as $history)
-                <li>
+                <li class="{{ $li_class }}">
                     <a wire:navigate href="{{ route('prompt.page.result', ['id' => $prompt->id, 'result_id' => $history->id]) }}" class="flex items-center justify-between hover:bg-white dark:hover:bg-main-900 py-2 px-2 rounded-lg">
-                        <span class="flex items-center gap-1">
-                            <svg class="hidden sm:block" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M11 9h4a1 1 0 0 1 0 2h-5a1 1 0 0 1-1-1V4a1 1 0 1 1 2 0v5zm-1 11C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path></svg>
-                            <span class="whitespace-nowrap">{{ $history->created_at_long }}</span>
-                        </span>
-                        <span class="flex-grow h-0.5 border border-main-300 dark:border-main-700 border-dashed mx-3"></span>
-                        @if (\App\Helpers\WebConfig::Boolean(\App\Enums\WebConfigEnum::MembershipQuotaWordLimitEnabled))
-                            <span class="whitespace-nowrap">{{ $history->total_words }} words used</span>
-                        @elseif (\App\Helpers\WebConfig::Boolean(\App\Enums\WebConfigEnum::MembershipQuotaTokenLimitEnabled))
-                            <span class="whitespace-nowrap">{{ $history->total_tokens }} tokens used</span>
+                        @if ($prompt->ai_type === \App\Enums\AiTypeEnum::Image)
+                            <img class="object-cover rounded-md" src="{{ $history->result }}" alt="{{ $prompt->title }}">
+                        @else
+                            <span class="flex items-center gap-1">
+                                <svg class="hidden sm:block" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M11 9h4a1 1 0 0 1 0 2h-5a1 1 0 0 1-1-1V4a1 1 0 1 1 2 0v5zm-1 11C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path></svg>
+                                <span class="whitespace-nowrap">{{ $history->created_at_long }}</span>
+                            </span>
+                            <span class="flex-grow h-0.5 border border-main-300 dark:border-main-700 border-dashed mx-3"></span>
+                            @if (\App\Helpers\WebConfig::Boolean(\App\Enums\WebConfigEnum::MembershipQuotaWordLimitEnabled))
+                                <span class="whitespace-nowrap">{{ $history->total_words }} words used</span>
+                            @elseif (\App\Helpers\WebConfig::Boolean(\App\Enums\WebConfigEnum::MembershipQuotaTokenLimitEnabled))
+                                <span class="whitespace-nowrap">{{ $history->total_tokens }} tokens used</span>
+                            @endif
                         @endif
                     </a>
                 </li>

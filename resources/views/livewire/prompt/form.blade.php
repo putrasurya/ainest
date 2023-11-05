@@ -1,8 +1,17 @@
 <section>
     <x-slot name="header">
-        <x-mixed.page-title>
-            {{ __($title) }}
-        </x-mixed.page-title>
+        <div class="flex justify-between">
+            <x-mixed.page-title>
+                {{ __($title) }}
+            </x-mixed.page-title>
+
+            @if (isset($is_update) && $is_update)
+                <a wire:navigate href="{{ route('prompt.page', ['id' => $id]) }}" class="flex gap-1 items-center text-main-500 hover:text-cyan-500">
+                    <span>Use AI</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6.5 24 24" width="24" fill="currentColor"><path d="M7.828 2.414H2.243a1 1 0 1 1 0-2h8a.997.997 0 0 1 1 1v8a1 1 0 0 1-2 0V3.828l-6.779 6.779A1 1 0 0 1 1.05 9.192l6.778-6.778z"></path></svg>
+                </a>
+            @endif
+        </div>
     </x-slot>
 
     <form wire:submit="save" class="py-7">
@@ -31,9 +40,7 @@
 
         <x-section-border />
 
-        @if (!isset($is_update))
-            <x-mixed.prompt-ai-type-form :ai_type="$ai_type" />
-        @endif
+        <x-mixed.prompt-ai-type-form :ai_type="$ai_type" :is_update="isset($is_update) && true === $is_update" />
 
         @if ($ai_type === \App\Enums\AiTypeEnum::Text || $ai_type === \App\Enums\AiTypeEnum::Image)
             <x-mixed.prompt-user-input-form :form="$form" />
