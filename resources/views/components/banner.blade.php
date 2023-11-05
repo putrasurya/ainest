@@ -1,7 +1,7 @@
 @props(['style' => session('flash.bannerStyle', 'success'), 'message' => session('flash.banner')])
 
 <div x-data="{{ json_encode(['show' => true, 'style' => $style, 'message' => $message]) }}"
-            :class="{ 'bg-main-500': style == 'success', 'bg-red-700': style == 'danger', 'bg-main-500': style != 'success' && style != 'danger' }"
+            :class="{ 'bg-main-500': style == 'success', 'bg-red-700 dark:bg-red-300': style == 'danger', 'bg-main-500': style != 'success' && style != 'danger' }"
             style="display: none;"
             x-show="show && message"
             x-on:banner-message.window="
@@ -12,7 +12,7 @@
     <div class="max-w-screen-xl mx-auto py-2 px-3 sm:px-6 lg:px-8 mt-3">
         <div class="flex items-center justify-between flex-wrap">
             <div class="w-0 flex-1 flex items-center min-w-0">
-                <span class="flex p-2 rounded-lg" :class="{ 'bg-main-600': style == 'success', 'bg-red-600': style == 'danger' }">
+                <span class="flex p-2 rounded-lg" :class="{ 'bg-main-600 dark:bg-main-400': style == 'success', 'bg-red-600': style == 'danger' }">
                     <svg x-show="style == 'success'" class="h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
@@ -24,17 +24,17 @@
                     </svg>
                 </span>
 
-                <p class="ml-3 font-medium text-sm text-white truncate" x-text="message"></p>
+                <p class="ml-3 font-medium text-sm text-black dark:text-white truncate" x-text="message"></p>
             </div>
 
             <div class="shrink-0 sm:ml-3">
                 <button
                     type="button"
                     class="-mr-1 flex p-2 rounded-md focus:outline-none sm:-mr-2 transition"
-                    :class="{ 'hover:bg-main-600 focus:bg-main-600': style == 'success', 'hover:bg-red-600 focus:bg-red-600': style == 'danger' }"
+                    :class="{ 'hover:bg-main-600 focus:bg-main-600 dark:hover:bg-main-400 dark:focus:bg-main-400': style == 'success', 'hover:bg-red-600 focus:bg-red-600 dark:hover:bg-red-400 dark:focus:bg-red-400': style == 'danger' }"
                     aria-label="Dismiss"
                     x-on:click="show = false">
-                    <svg class="h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <svg class="h-5 w-5 text-black dark:text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>

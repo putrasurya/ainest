@@ -4,13 +4,14 @@ namespace App\Actions;
 
 use App\Models;
 use OpenAI\Laravel\Facades\OpenAI;
-use OpenAI\Responses\Completions\CreateResponse;
-use OpenAI\Responses\Completions\CreateResponseChoice;
+use OpenAI\Responses\Chat\CreateResponse;
+use OpenAI\Responses\Chat\CreateResponseChoice;
 
 class GenerateOpenAICompletion
 {
     public string $model;
     public string $result = '';
+    public array $messages = [];
     public int $totalTokens = 0;
     public int $promptTokens = 0;
     public int $completionTokens = 0;
@@ -28,13 +29,18 @@ class GenerateOpenAICompletion
         return $this;
     }
 
-    protected function applyUserInputToPrompt(string $prompt, array $user_input): string
+    protected function applyUserInputToPrompt(string $prompt, array $user_input): void
     {
+        $this->prompt = $prompt;
+
         foreach ($user_input as $name => $value) {
-            $this->prompt = str()->replace('{{'.$name.'}}', $value, $prompt);
+            $this->prompt = preg_replace('/{{\s*'.$name.'\s*}}/s', $value, $this->prompt);
         }
 
-        return $this->prompt;
+        $this->messages = [
+            ['role' => 'system', 'content' => 'You are a helpful assistant.'],
+            ['role' => 'user', 'content' => $this->prompt]
+        ];
     }
 
     protected function runCompletionUntilFinish(): void
@@ -49,11 +55,9 @@ class GenerateOpenAICompletion
 
     protected function getCompletion(): void
     {
-        $this->response = OpenAI::completions()->create([
-            'model' => 'gpt-3.5-turbo-instruct',
-            'prompt' => $this->prompt,
-            'max_tokens' => 250,
-            'temperature' => 1
+        $this->response = OpenAI::chat()->create([
+            'model' => 'gpt-3.5-turbo',
+            'messages' => $this->messages
         ]);
     }
 
@@ -79,8 +83,8 @@ class GenerateOpenAICompletion
     protected function summarizeResultAndPrompt(): void
     {
         foreach ($this->response->choices as $choice) {
-            $this->prompt .= $choice->text;
-            $this->result .= $choice->text;
+            $this->messages[] = ['role' => $choice->message->role, 'content' => $choice->message->content];
+            $this->result .= $choice->message->content;
             $this->lastFinishReason = $choice->finishReason;
 
             if ("stop" === $choice->finishReason) {
