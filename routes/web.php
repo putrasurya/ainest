@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('frontpage.welcome');
 })->name('root');
 
 Route::middleware([
@@ -38,10 +38,6 @@ Route::middleware([
     config('jetstream.auth_session'),
     'verified',
 ])->group(function () {
-    Route::get('/dashboard', function () {
-        return redirect()->route('lists.explore');
-    });
-
     Route::get('/my', Lists::class)->name('lists.my');
     Route::get('/favorite', Lists::class)->name('lists.favorite');
     Route::get('/explore', Lists::class)->name('lists.explore');
