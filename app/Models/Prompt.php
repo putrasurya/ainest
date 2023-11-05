@@ -26,7 +26,8 @@ class Prompt extends Model
         'input_name',
         'input_label',
         'input_type',
-        'input_options'
+        'input_options',
+        'is_featured'
     ];
 
     protected $casts = [
@@ -34,6 +35,7 @@ class Prompt extends Model
         'input_label' => 'array',
         'input_type' => 'array',
         'input_options' => 'array',
+        'is_featured' => 'bool'
     ];
 
     protected $with = [
@@ -150,5 +152,10 @@ class Prompt extends Model
                 ->orderBy('prompt_metrics.total_favorite', 'desc'),
 
         ][ $filter ]();
+    }
+
+    public function scopeIncludeFeatured(Builder $query)
+    {
+        return $query->orderBy('is_featured', 'desc');
     }
 }

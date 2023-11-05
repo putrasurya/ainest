@@ -34,8 +34,8 @@ class Lists extends Component
         $this->prompts =  [
             'lists.my' => fn () => Auth::user()->prompts()->filter($this->filter)->get(),
             'lists.favorite' => fn () => Auth::user()->favorites()->filter($this->filter)->get(),
-            'lists.explore' => fn () => Prompt::filter($this->filter)->get(),
-            'lists.explore.tags' => fn () => Tags::which($this->tag)->firstOrFail()->prompts()->filter($this->filter)->get(),
+            'lists.explore' => fn () => Prompt::includeFeatured()->filter($this->filter)->get(),
+            'lists.explore.tags' => fn () => Tags::which($this->tag)->firstOrFail()->prompts()->includeFeatured()->filter($this->filter)->get(),
         ][ $this->route_name ]();
 
         $this->title = [

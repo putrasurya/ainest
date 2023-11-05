@@ -1,4 +1,7 @@
-<div class="flex flex-col flex-wrap rounded-2xl relative bg-white dark:bg-main-900 {{ $detail ? 'p-3' : 'hover:ring-accent-500 hover:ring-2' }} {{ $class }}">
+<div class="flex overflow-hidden flex-col flex-wrap rounded-2xl relative bg-white dark:bg-main-900 {{ $detail ? 'p-3' : 'hover:ring-accent-500 hover:ring-2' }} {{ $class }}">
+    @if (true === $prompt->is_featured)
+    <span class="text-xs relative inline text-center w-[70px] text-accent-500 bg-main-100 dark:bg-main-950 rounded-xl mt-2 py-1 px-3 top-0 left-2">featured</span>
+    @endif
 
     <section class="self-start flex flex-col w-full">
         <div class="flex justify-between items-center px-3 pt-3 self-start w-full">
@@ -111,5 +114,15 @@
             height: 1rem;
         }
     </style>
+
+    @if ($detail && Auth::user()->is_admin())
+        <div class="my-3 py-1 px-3">
+            @if (true === $prompt->is_featured)
+                <x-button wire:click="unset_feature_ai">Unset from Feature AI</x-button>
+            @else
+                <x-button wire:click="set_feature_ai">Set as Feature AI</x-button>
+            @endif
+        </div>
+    @endif
 </div>
 
