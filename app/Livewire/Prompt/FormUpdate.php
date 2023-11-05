@@ -13,6 +13,7 @@ class FormUpdate extends Component
     public PromptEditorForm $form;
     public Prompt $prompt;
     public string $title = 'Update AI';
+    public bool $is_saved = false;
 
     public function mount($id): void
     {
@@ -34,6 +35,7 @@ class FormUpdate extends Component
     {
         $this->authorize('update', $this->prompt);
         $this->form->update();
+        $this->is_saved = true;
     }
 
     #[Layout('layouts.app')]

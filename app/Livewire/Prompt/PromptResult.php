@@ -16,6 +16,7 @@ class PromptResult extends Component
 
     // internal usage
     public string $result_content;
+    public bool $is_saved = false;
 
     // save to workbook prop
     public bool $workbook_form_dialog = false;
@@ -51,6 +52,7 @@ class PromptResult extends Component
         $workbook->save();
 
         $this->reset('workbook_title', 'workbook_form_dialog');
+        $this->is_saved = true;
     }
 
     public function render()

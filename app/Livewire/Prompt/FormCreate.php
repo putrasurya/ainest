@@ -25,6 +25,8 @@ class FormCreate extends Component
     public function save(): void
     {
         $prompt = $this->form->store();
+        session()->flash('flash.bannerStyle', 'success');
+        session()->flash('flash.banner', 'AI has been created and published successfully');
         $this->redirect(route('prompt.update', ['id' => $prompt->id]), navigate: true);
     }
 

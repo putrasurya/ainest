@@ -89,7 +89,7 @@
 
                                     <div class="flex items-start gap-4 mt-3">
                                         <div>
-                                            <div class="inline-block mt-1 rounded-md bg-main-300 border border-main-200">
+                                            <div class="inline-block mt-1 rounded-md bg-main-300 dark:bg-main-800 border border-main-200 dark:border-main-800">
                                                 <x-select wire:model="form.input_type.{{ $index }}">
                                                     <option value=""></option>
                                                     <option value="text">Text</option>
@@ -172,8 +172,14 @@
             </x-slot>
 
             <x-slot name="plain">
-                <div class="col-span-6">
+                <div class="col-span-6 flex gap-4 items-center">
                     <x-button-primary type="submit" size="lg" class="max-w-[200px] w-full">Save & Publish</x-button-primary>
+                    @if (isset($is_saved) && true === $is_saved)
+                        <span class="flex gap-1 text-main-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -7 24 24" width="24" fill="currentColor"><path d="M5.486 9.73a.997.997 0 0 1-.707-.292L.537 5.195A1 1 0 1 1 1.95 3.78l3.535 3.535L11.85.952a1 1 0 0 1 1.415 1.414L6.193 9.438a.997.997 0 0 1-.707.292z"></path></svg>
+                            Saved
+                        </span>
+                    @endif
                 </div>
             </x-slot>
         </x-section>
