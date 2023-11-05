@@ -10,6 +10,7 @@ return new class extends Migration {
         Schema::create('prompt_results', function (Blueprint $table) {
             $table->ulid('id')->primary();
             $table->string('gpt_model');
+            $table->string('ai_type');
             $table->text('result');
             $table->integer('total_words');
             $table->integer('total_tokens');

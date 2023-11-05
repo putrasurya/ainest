@@ -2,7 +2,9 @@
 
 namespace App\Livewire\Prompt;
 
-use App\Actions\GenerateOpenAICompletion;
+use App\Actions\GenerateOpenAiImage;
+use App\Actions\GenerateOpenAiText;
+use App\Enums\AiTypeEnum;
 use App\Models;
 use App\Policies\MembershipUsageLimitPolicy;
 use Illuminate\Support\Facades\Gate;
@@ -45,7 +47,15 @@ class PromptUse extends Component
             array_values($this->user_input)
         );
 
-        $response = app(GenerateOpenAICompletion::class)($this->prompt, $this->user_input);
+        if (AiTypeEnum::Text === $this->prompt->ai_type) {
+            $response = app(GenerateOpenAiText::class)($this->prompt, $this->user_input);
+        }
+
+        if (AiTypeEnum::Image === $this->prompt->ai_type) {
+            $response = app(GenerateOpenAiImage::class)($this->prompt, $this->user_input);
+        }
+
+        if (!isset($response)) throw new \Exception('Ai type is not found');
 
         $result = new Models\PromptResult;
         $result->gpt_model = $response->model;

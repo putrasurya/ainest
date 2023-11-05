@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Forms;
 
+use App\Enums\AiTypeEnum;
 use App\Models\Prompt;
 use App\Models\PromptMetrics;
 use App\Models\PromptTags;
@@ -56,6 +57,8 @@ class PromptEditorForm extends Form
     public array $input_options = [''];
 
     public string $prompt_tags = '';
+
+    public AiTypeEnum $ai_type = AiTypeEnum::Text;
 
     public function add_input(): void
     {
