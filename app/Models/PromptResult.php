@@ -19,6 +19,7 @@ class PromptResult extends Model
     protected $fillable = [
         'gpt_model',
         'result',
+        'image_dimension',
         'total_words',
         'total_tokens',
         'tokens_prompt',
