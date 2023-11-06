@@ -11,6 +11,7 @@ return new class extends Migration {
             $table->ulid('id')->primary();
             $table->string('gpt_model');
             $table->text('result');
+            $table->string('size')->nullable();
             $table->integer('total_words');
             $table->integer('total_tokens');
             $table->integer('tokens_prompt');

@@ -9,9 +9,9 @@
 @endphp
 
 <div>
-    @if ($prompt->histories->isNotEmpty())
+    @if ($histories->isNotEmpty())
         <ul class="{{ $ul_class }}">
-            @foreach ($prompt->histories as $history)
+            @foreach ($histories as $history)
                 <li class="{{ $li_class }}">
                     <a wire:navigate href="{{ route('prompt.page.result', ['id' => $prompt->id, 'result_id' => $history->id]) }}" class="flex items-center justify-between hover:bg-white dark:hover:bg-main-900 py-2 px-2 rounded-lg">
                         @if ($prompt->ai_type === \App\Enums\AiTypeEnum::Image)
@@ -32,6 +32,10 @@
                 </li>
             @endforeach
         </ul>
+
+        <div class="pt-5">
+            {{ $histories->links() }}
+        </div>
     @else
         <div class="flex flex-col text-center text-main-400 dark:text-main-600 items-center justify-center">
             <x-placeholder-history class="text-main-300 dark:text-main-700 w-full sm:w-96" />

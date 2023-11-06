@@ -46,4 +46,17 @@ enum WebConfigEnum {
     case AppMobileLogoDark;
     #[ConfigRetrieval(path: 'promptforge.app.auth_background_image')]
     case AppAuthBackgroundImage;
+
+    #[ConfigRetrieval(path: 'promptforge.openai.text_model')]
+    case OpenAiModelText;
+    #[ConfigRetrieval(path: 'promptforge.openai.chat_model')]
+    case OpenAiModelChat;
+    #[ConfigRetrieval(path: 'promptforge.openai.image_model')]
+    case OpenAiModelImage;
+    #[ConfigRetrieval(path: 'promptforge.openai.image_token_256x256')]
+    case OpenAiTokenImage256x256;
+    #[ConfigRetrieval(path: 'promptforge.openai.image_token_512x512')]
+    case OpenAiTokenImage512x512;
+    #[ConfigRetrieval(path: 'promptforge.openai.image_token_1024x1024')]
+    case OpenAiTokenImage1024x1024;
 }

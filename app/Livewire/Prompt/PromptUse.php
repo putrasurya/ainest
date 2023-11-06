@@ -5,11 +5,14 @@ namespace App\Livewire\Prompt;
 use App\Actions\GenerateOpenAiImage;
 use App\Actions\GenerateOpenAiText;
 use App\Enums\AiTypeEnum;
+use App\Enums\ImageSizeEnum;
 use App\Models;
 use App\Policies\MembershipUsageLimitPolicy;
+use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Livewire\Component;
+use OpenAI\Exceptions\ErrorException;
 use OpenAI\Laravel\Facades\OpenAI;
 
 class PromptUse extends Component
@@ -19,6 +22,7 @@ class PromptUse extends Component
 
     public array $user_input = [];
     public array $user_input_log = [];
+    public string $image_size = ImageSizeEnum::s256x256->value;
 
     public function mount(): void
     {
@@ -48,12 +52,18 @@ class PromptUse extends Component
             array_values($this->user_input)
         );
 
-        if (AiTypeEnum::Text === $this->prompt->ai_type) {
-            $response = app(GenerateOpenAiText::class)($this->prompt, $this->user_input);
-        }
+        try {
+            if (AiTypeEnum::Text === $this->prompt->ai_type) {
+                $response = app(GenerateOpenAiText::class)($this->prompt, $this->user_input);
+            }
 
-        if (AiTypeEnum::Image === $this->prompt->ai_type) {
-            $response = app(GenerateOpenAiImage::class)($this->prompt, $this->user_input, Auth::user());
+            if (AiTypeEnum::Image === $this->prompt->ai_type) {
+                $response = app(GenerateOpenAiImage::class)($this->prompt, $this->user_input, Auth::user(), ImageSizeEnum::from($this->image_size));
+            }
+        }
+        catch (Exception $exception) {
+            $this->addError('openai', $exception->getMessage());
+            return;
         }
 
         if (!isset($response)) throw new \Exception('Ai type is not found');
@@ -61,6 +71,7 @@ class PromptUse extends Component
         $result = new Models\PromptResult;
         $result->gpt_model = $response->model;
         $result->result = $response->result;
+        $result->image_dimension = $response->generatedImageSize;
         $result->total_words = str()->wordCount($response->result);
         $result->total_tokens = $response->totalTokens;
         $result->tokens_prompt = $response->promptTokens;

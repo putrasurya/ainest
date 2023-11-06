@@ -17,6 +17,7 @@ return new class extends Migration {
             $table->json('input_label')->nullable();
             $table->json('input_type')->nullable();
             $table->json('input_options')->nullable();
+            $table->json('chat_training')->nullable();
             $table->boolean('is_featured')->nullable();
             $table->softDeletes();
             $table->timestamps();

@@ -2,6 +2,9 @@
 
 namespace App\Actions;
 
+use App\Enums\ImageSizeEnum;
+use App\Enums\WebConfigEnum;
+use App\Helpers\WebConfig;
 use App\Models;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
@@ -17,10 +20,16 @@ class GenerateOpenAiImage
     protected CreateResponse $response;
     protected CreateResponseData $data;
     protected User $user;
+    protected ImageSizeEnum $size;
 
-    public function __invoke(Models\Prompt $prompt, array $user_input, User $user): static
+    /**
+     * @throws \Exception
+     */
+    public function __invoke(Models\Prompt $prompt, array $user_input, User $user, ImageSizeEnum $size): static
     {
         $this->user = $user;
+        $this->size = $size;
+        $this->checkIfUserHasTokenForNextAction($user, ImageSizeEnum::GetTokenCost($size));
         $this->applyUserInputToPrompt($prompt->prompt, $user_input);
         $this->runDallE();
         $this->summarizeResult();
@@ -33,7 +42,7 @@ class GenerateOpenAiImage
         $this->response = OpenAI::images()->create([
             'prompt' => $this->prompt,
             'n' => 1,
-            'size' => '512x512',
+            'size' => $this->size->value,
             'response_format' => 'url',
         ]);
 
@@ -42,11 +51,13 @@ class GenerateOpenAiImage
 
     protected function summarizeResult(): void
     {
-        // TODO: create configuration of how much token used for image generation
         $url = $this->savingGeneratedImageAndReturnUrl();
 
-        $this->model = 'dall-e';
+        $this->model = WebConfig::String(WebConfigEnum::OpenAiModelImage);
         $this->result = $url;
+        $this->generatedImageSize = $this->size->value;
+        $this->totalTokens = ImageSizeEnum::GetTokenCost($this->size);
+        $this->completionTokens = ImageSizeEnum::GetTokenCost($this->size);
         $this->lastFinishReason = 'stop';
     }
 

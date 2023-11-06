@@ -2,6 +2,9 @@
 
 namespace App\Actions;
 
+use App\Enums\ImageSizeEnum;
+use App\Models\User;
+
 trait GenerateOpenAi
 {
     public string $model;
@@ -11,6 +14,7 @@ trait GenerateOpenAi
     public int $promptTokens = 0;
     public int $completionTokens = 0;
     public string $lastFinishReason;
+    public ?string $generatedImageSize;
 
     protected string $prompt = '';
 
@@ -26,5 +30,15 @@ trait GenerateOpenAi
             ['role' => 'system', 'content' => 'You are a helpful assistant.'],
             ['role' => 'user', 'content' => $this->prompt]
         ];
+    }
+
+    /**
+     * @throws \Exception
+     */
+    protected function checkIfUserHasTokenForNextAction(User $user, int $token): void
+    {
+        if (false === app(MembershipUsageAvailableForGivenToken::class)($user, $token)) {
+            throw new \Exception('Your current token allocation is insufficient to proceed with the process.');
+        }
     }
 }

@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Config;
 
 class MembershipUsageHasReachLimit
 {
-    public function __invoke(User $user)
+    public function __invoke(User $user): bool
     {
         $membership = $user->membership;
 

@@ -30,5 +30,14 @@ return [
         'mobile_logo_light' => '/images/mobile_light.svg',
         'mobile_logo_dark' => '/images/mobile_dark.svg',
         'auth_background_image' => '/images/auth_background.jpg'
+    ],
+
+    'openai' => [
+        'text_model' => 'gpt-3.5-turbo',
+        'chat_model' => 'gpt-3.5-turbo',
+        'image_model' => 'dall-e',
+        'image_token_256x256' => 7000,
+        'image_token_512x512' => 12000,
+        'image_token_1024x1024' => 17000
     ]
 ];
