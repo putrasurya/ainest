@@ -2,6 +2,8 @@
 
 namespace App\Actions;
 
+use App\Enums\WebConfigEnum;
+use App\Helpers\WebConfig;
 use App\Models;
 use OpenAI\Laravel\Facades\OpenAI;
 use OpenAI\Responses\Chat\CreateResponse;
@@ -35,7 +37,7 @@ class GenerateOpenAiText
     protected function getCompletion(): void
     {
         $this->response = OpenAI::chat()->create([
-            'model' => 'gpt-3.5-turbo',
+            'model' => WebConfig::String(WebConfigEnum::OpenAiModelText),
             'messages' => $this->messages
         ]);
     }

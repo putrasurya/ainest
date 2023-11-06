@@ -72,6 +72,7 @@ class PromptUse extends Component
         $result->gpt_model = $response->model;
         $result->result = $response->result;
         $result->image_dimension = $response->generatedImageSize;
+        $result->messages = $response->messages;
         $result->total_words = str()->wordCount($response->result);
         $result->total_tokens = $response->totalTokens;
         $result->tokens_prompt = $response->promptTokens;

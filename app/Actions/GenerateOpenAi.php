@@ -14,7 +14,7 @@ trait GenerateOpenAi
     public int $promptTokens = 0;
     public int $completionTokens = 0;
     public string $lastFinishReason;
-    public ?string $generatedImageSize;
+    public ?string $generatedImageSize = null;
 
     protected string $prompt = '';
 

@@ -33,7 +33,7 @@ return [
     ],
 
     'openai' => [
-        'text_model' => 'gpt-3.5-turbo',
+        'text_model' => 'gpt-4',
         'chat_model' => 'gpt-3.5-turbo',
         'image_model' => 'dall-e',
         'image_token_256x256' => 7000,
