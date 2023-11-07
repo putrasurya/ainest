@@ -30,6 +30,12 @@ return new class extends Migration
         DB::table('webconfigs')->insert(['key' => 'promptforge.app.mobile_logo_light', 'value' => '/images/mobile_light.svg']);
         DB::table('webconfigs')->insert(['key' => 'promptforge.app.mobile_logo_dark', 'value' => '/images/mobile_dark.svg']);
         DB::table('webconfigs')->insert(['key' => 'promptforge.app.auth_background_image', 'value' => '/images/auth_background.jpg']);
+        DB::table('webconfigs')->insert(['key' => 'promptforge.openai.text_model', 'value' => 'gpt-3.5-turbo']);
+        DB::table('webconfigs')->insert(['key' => 'promptforge.openai.chat_model', 'value' => 'gpt-3.5-turbo']);
+        DB::table('webconfigs')->insert(['key' => 'promptforge.openai.image_model', 'value' => 'dall-e']);
+        DB::table('webconfigs')->insert(['key' => 'promptforge.openai.image_token_256x256', 'value' => '7000']);
+        DB::table('webconfigs')->insert(['key' => 'promptforge.openai.image_token_512x512', 'value' => '12000']);
+        DB::table('webconfigs')->insert(['key' => 'promptforge.openai.image_token_1024x1024', 'value' => '17000']);
     }
 
     /**
@@ -56,5 +62,11 @@ return new class extends Migration
         DB::table('webconfigs')->delete(['key' => 'promptforge.app.mobile_logo_light']);
         DB::table('webconfigs')->delete(['key' => 'promptforge.app.mobile_logo_dark']);
         DB::table('webconfigs')->delete(['key' => 'promptforge.app.auth_background_image']);
+        DB::table('webconfigs')->delete(['key' => 'promptforge.openai.text_model']);
+        DB::table('webconfigs')->delete(['key' => 'promptforge.openai.chat_model']);
+        DB::table('webconfigs')->delete(['key' => 'promptforge.openai.image_model']);
+        DB::table('webconfigs')->delete(['key' => 'promptforge.openai.image_token_256x256']);
+        DB::table('webconfigs')->delete(['key' => 'promptforge.openai.image_token_512x512']);
+        DB::table('webconfigs')->delete(['key' => 'promptforge.openai.image_token_1024x1024']);
     }
 };

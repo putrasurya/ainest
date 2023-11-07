@@ -10,6 +10,7 @@ use App\Livewire\Admin\Settings;
 use App\Livewire\Admin\Users;
 use App\Livewire\Checkout\CancelPage;
 use App\Livewire\Checkout\SuccessPage;
+use App\Livewire\Gallery\Gallery;
 use App\Livewire\Lists;
 use App\Livewire\Prompt\FormCreate;
 use App\Livewire\Prompt\FormUpdate;
@@ -57,6 +58,8 @@ Route::middleware([
 
     Route::get('/workbook', Workbook::class)->name('workbook');
     Route::get('/workbook/editor/{workbook_id}', Workbook::class)->name('workbook.editor');
+
+    Route::get('/gallery', Gallery::class)->name('gallery');
 
     Route::get('/checkout/success/{invoice_id}', SuccessPage::class)->name('checkout.success');
     Route::get('/checkout/cancel/{invoice_id}', CancelPage::class)->name('checkout.cancel');

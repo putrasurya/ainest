@@ -39,7 +39,7 @@ class Helper
         return floatval($int . '.' . $decimal);
     }
 
-    public static function NumberFormat($number, $decimal = 0)
+    public static function NumberFormat($number, $decimal = 0): string
     {
         return number_format(
             $number,

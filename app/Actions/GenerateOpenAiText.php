@@ -2,23 +2,18 @@
 
 namespace App\Actions;
 
+use App\Enums\WebConfigEnum;
+use App\Helpers\WebConfig;
 use App\Models;
 use OpenAI\Laravel\Facades\OpenAI;
 use OpenAI\Responses\Chat\CreateResponse;
 use OpenAI\Responses\Chat\CreateResponseChoice;
 
-class GenerateOpenAICompletion
+class GenerateOpenAiText
 {
-    public string $model;
-    public string $result = '';
-    public array $messages = [];
-    public int $totalTokens = 0;
-    public int $promptTokens = 0;
-    public int $completionTokens = 0;
-    public string $lastFinishReason;
+    use GenerateOpenAi;
 
     protected CreateResponse $response;
-    protected string $prompt = '';
     protected bool $is_finish = false;
 
     public function __invoke(Models\Prompt $prompt, array $user_input): static
@@ -27,20 +22,6 @@ class GenerateOpenAICompletion
         $this->runCompletionUntilFinish();
 
         return $this;
-    }
-
-    protected function applyUserInputToPrompt(string $prompt, array $user_input): void
-    {
-        $this->prompt = $prompt;
-
-        foreach ($user_input as $name => $value) {
-            $this->prompt = preg_replace('/{{\s*'.$name.'\s*}}/s', $value, $this->prompt);
-        }
-
-        $this->messages = [
-            ['role' => 'system', 'content' => 'You are a helpful assistant.'],
-            ['role' => 'user', 'content' => $this->prompt]
-        ];
     }
 
     protected function runCompletionUntilFinish(): void
@@ -56,7 +37,7 @@ class GenerateOpenAICompletion
     protected function getCompletion(): void
     {
         $this->response = OpenAI::chat()->create([
-            'model' => 'gpt-3.5-turbo',
+            'model' => WebConfig::String(WebConfigEnum::OpenAiModelText),
             'messages' => $this->messages
         ]);
     }
