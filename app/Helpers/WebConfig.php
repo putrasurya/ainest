@@ -4,6 +4,7 @@ namespace App\Helpers;
 
 use App\Attributes\ConfigRetrieval;
 use App\Enums\WebConfigEnum;
+use App\Models\Webconfigs;
 
 class WebConfig {
     public static function String(WebConfigEnum $config): string
@@ -24,5 +25,13 @@ class WebConfig {
     public static function Float(WebConfigEnum $config): float
     {
         return (float) ConfigRetrieval::Retrieve($config);
+    }
+
+    public static function UpdateConfig(WebConfigEnum $enum, mixed $value): void
+    {
+        $key = ConfigRetrieval::RetrieveKey($enum);
+        $config = Webconfigs::firstOrNew(['key' => $key]);
+        $config->value = (string) $value;
+        $config->save();
     }
 }

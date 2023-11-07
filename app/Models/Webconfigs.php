@@ -7,7 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Webconfigs extends Model
 {
-    use HasFactory;
+    protected $primaryKey = 'key';
+    public $timestamps = false;
+    public $incrementing = false;
 
     protected $fillable = [
         'key',

@@ -21,6 +21,12 @@ class ConfigRetrieval
         return self::RetrieveConfig($path);
     }
 
+    public static function RetrieveKey(WebConfigEnum $config): string
+    {
+        $reflection = new \ReflectionEnum(WebConfigEnum::class);
+        return self::GetConfigPath($reflection, $config);
+    }
+
     private static function GetConfigPath(\ReflectionEnum $reflection, WebConfigEnum $config): string
     {
         $path = '';
