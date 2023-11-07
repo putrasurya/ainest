@@ -49,4 +49,105 @@
     </form>
 
     <x-section-border />
+
+    <form wire:submit="save_logo_and_background">
+        <x-section card>
+            <x-slot:title>Logo & Background</x-slot:title>
+            <x-slot:description>Setup app logo and background</x-slot:description>
+            <x-slot:form>
+                <div class="col-span-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="col-span-1">
+                        <x-label for="desktop_logo_light">Desktop Logo (Light Theme)</x-label>
+                        <x-input-secondary type="file" wire:model="file_desktop_logo_light" class="mt-2 p-2" />
+                        <x-input-error for="file_desktop_logo_light" />
+                    </div>
+
+                    <div class="col-span-1 bg-main-100 dark:bg-main-950 py-4 px-4 rounded-xl">
+                        @if ($file_desktop_logo_light)
+                            <img class="h-14 w-full object-contain rounded-md" src="{{ $file_desktop_logo_light->temporaryUrl() }}" alt="App desktop logo light theme">
+                        @else
+                            <img class="h-14 w-full object-contain rounded-md" src="{{ $url_desktop_logo_light }}" alt="App desktop logo light theme">
+                        @endif
+                    </div>
+
+                    <div class="col-span-2">
+                        <div class="w-full h-0.5 bg-main-100/50 dark:bg-main-950/50"></div>
+                    </div>
+
+                    <div class="col-span-1">
+                        <x-label for="desktop_logo_dark">Desktop Logo (Dark Theme)</x-label>
+                        <x-input-secondary type="file" wire:model="file_desktop_logo_dark" class="mt-2 p-2" />
+                        <x-input-error for="file_desktop_logo_dark" />
+                    </div>
+
+                    <div class="col-span-1 bg-main-100 dark:bg-main-950 py-4 px-4 rounded-xl">
+                        @if ($file_desktop_logo_dark)
+                            <img class="h-14 w-full object-contain rounded-md" src="{{ $file_desktop_logo_dark->temporaryUrl() }}" alt="App desktop logo light theme">
+                        @else
+                            <img class="h-14 w-full object-contain rounded-md" src="{{ $url_desktop_logo_dark }}" alt="App desktop logo light theme">
+                        @endif
+                    </div>
+
+                    <div class="col-span-2">
+                        <div class="w-full h-0.5 bg-main-100/50 dark:bg-main-950/50"></div>
+                    </div>
+
+                    <div class="col-span-1">
+                        <x-label for="mobile_logo_light">Mobile Logo (Light Theme)</x-label>
+                        <x-input-secondary type="file" wire:model="file_mobile_logo_light" class="mt-2 p-2" />
+                        <x-input-error for="file_mobile_logo_light" />
+                    </div>
+
+                    <div class="col-span-1 bg-main-100 dark:bg-main-950 py-4 px-4 rounded-xl">
+                        @if ($file_mobile_logo_light)
+                            <img class="h-14 w-full object-contain rounded-md" src="{{ $file_mobile_logo_light->temporaryUrl() }}" alt="App desktop logo light theme">
+                        @else
+                            <img class="h-14 w-full object-contain rounded-md" src="{{ $url_mobile_logo_light }}" alt="App desktop logo light theme">
+                        @endif
+                    </div>
+
+                    <div class="col-span-2">
+                        <div class="w-full h-0.5 bg-main-100/50 dark:bg-main-950/50"></div>
+                    </div>
+
+                    <div class="col-span-1">
+                        <x-label for="mobile_logo_dark">Mobile Logo (Dark Theme)</x-label>
+                        <x-input-secondary type="file" wire:model="file_mobile_logo_dark" class="mt-2 p-2" />
+                        <x-input-error for="file_mobile_logo_dark" />
+                    </div>
+
+                    <div class="col-span-1 bg-main-100 dark:bg-main-950 py-4 px-4 rounded-xl">
+                        @if ($file_mobile_logo_dark)
+                            <img class="h-14 w-full object-contain rounded-md" src="{{ $file_mobile_logo_dark->temporaryUrl() }}" alt="App desktop logo light theme">
+                        @else
+                            <img class="h-14 w-full object-contain rounded-md" src="{{ $url_mobile_logo_dark }}" alt="App desktop logo light theme">
+                        @endif
+                    </div>
+
+                    <div class="col-span-2">
+                        <div class="w-full h-0.5 bg-main-100/50 dark:bg-main-950/50"></div>
+                    </div>
+
+                    <div class="col-span-1">
+                        <x-label for="authentication_background">Authentication Background Image</x-label>
+                        <x-input-secondary type="file" wire:model="file_authentication_background" class="mt-2 p-2" />
+                        <x-input-error for="file_authentication_background" />
+                    </div>
+
+                    <div class="col-span-1 bg-main-100 dark:bg-main-950 py-4 px-4 rounded-xl">
+                        @if ($file_authentication_background)
+                            <img class="h-52 w-full object-contain rounded-md" src="{{ $file_authentication_background->temporaryUrl() }}" alt="App desktop logo light theme">
+                        @else
+                            <img class="h-52 w-full object-contain rounded-md" src="{{ $url_authentication_background }}" alt="App desktop logo light theme">
+                        @endif
+                    </div>
+                </div>
+            </x-slot:form>
+            <x-slot:actions>
+                <x-button type="submit">Save Changes</x-button>
+            </x-slot:actions>
+        </x-section>
+    </form>
+
+    <x-section-border />
 </div>
