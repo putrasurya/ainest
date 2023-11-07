@@ -33,7 +33,7 @@
     @endif
 
     @if ($user->is_fresh_user())
-        <x-button-primary class="px-3 py-1 rounded-xl" wire:click="$dispatch('show-paywall')">Buy Plan
+        <x-button-primary class="px-3 py-1 rounded-xl" wire:click="$dispatch('show-paywall')">Choose Plan
         </x-button-primary>
     @endif
 </div>
