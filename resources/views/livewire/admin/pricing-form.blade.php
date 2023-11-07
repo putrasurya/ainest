@@ -112,7 +112,7 @@
                     <x-label value="{{ __('Price') }}" />
                     <div class="flex gap-2 items-center">
                         <span class="text-lg font-bold text-main-500">{{ \App\Helpers\WebConfig::String(\App\Enums\WebConfigEnum::CurrencyCode) }}</span>
-                        <span class="text-lg font-bold">$</span>
+                        <span class="text-lg font-bold">{{ \App\Helpers\WebConfig::String(\App\Enums\WebConfigEnum::CurrencySymbol) }}</span>
                         <x-input wire:model="form.price" type="text" class="mt-1 block w-full text-right" />
                         <span class="text-lg font-bold">{{ \App\Helpers\WebConfig::String(\App\Enums\WebConfigEnum::NumberDecimalSeparator) }}</span>
                         <x-input wire:model="form.price_decimal" type="text" class="mt-1 block w-[60px]" />
@@ -130,7 +130,7 @@
                     <x-label value="{{ __('Discount Price') }}" />
                     <div class="flex gap-2 items-center">
                         <span class="text-lg font-bold text-main-500">{{ \App\Helpers\WebConfig::String(\App\Enums\WebConfigEnum::CurrencyCode) }}</span>
-                        <span class="text-lg font-bold">$</span>
+                        <span class="text-lg font-bold">{{ \App\Helpers\WebConfig::String(\App\Enums\WebConfigEnum::CurrencySymbol) }}</span>
                         <x-input wire:model="form.discount_price" type="text" class="mt-1 block w-full text-right" />
                         <span class="text-lg font-bold">{{ \App\Helpers\WebConfig::String(\App\Enums\WebConfigEnum::NumberDecimalSeparator) }}</span>
                         <x-input wire:model="form.discount_price_decimal" type="text" class="mt-1 block w-[60px]" />

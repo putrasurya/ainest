@@ -35,6 +35,11 @@ class Settings extends Component
     #[Rule('image')]
     public $file_authentication_background;
 
+    public string $currency_code;
+    public string $currency_symbol;
+    public string $thousands_separator;
+    public string $decimal_separator;
+
     public function mount(): void
     {
         $this->main_color = WebConfig::String(WebConfigEnum::AppMainColor);
@@ -45,6 +50,11 @@ class Settings extends Component
         $this->url_mobile_logo_light = url(WebConfig::String(WebConfigEnum::AppMobileLogoLight));
         $this->url_mobile_logo_dark = url(WebConfig::String(WebConfigEnum::AppMobileLogoDark));
         $this->url_authentication_background = url(WebConfig::String(WebConfigEnum::AppAuthBackgroundImage));
+
+        $this->currency_code = WebConfig::String(WebConfigEnum::CurrencyCode);
+        $this->currency_symbol = WebConfig::String(WebConfigEnum::CurrencySymbol);
+        $this->thousands_separator = WebConfig::String(WebConfigEnum::NumberThousandSeparator);
+        $this->decimal_separator = WebConfig::String(WebConfigEnum::NumberDecimalSeparator);
     }
 
     public function save_theme(): void
@@ -76,6 +86,15 @@ class Settings extends Component
             $filepath = $this->file_authentication_background->storePublicly('public/images/upload');
             WebConfig::UpdateConfig(WebConfigEnum::AppAuthBackgroundImage, str_replace('public', 'storage', $filepath));
         }
+        $this->js('window.location.reload(false)');
+    }
+
+    public function save_number_and_format(): void
+    {
+        WebConfig::UpdateConfig(WebConfigEnum::CurrencyCode, $this->currency_code);
+        WebConfig::UpdateConfig(WebConfigEnum::CurrencySymbol, $this->currency_symbol);
+        WebConfig::UpdateConfig(WebConfigEnum::NumberThousandSeparator, $this->thousands_separator);
+        WebConfig::UpdateConfig(WebConfigEnum::NumberDecimalSeparator, $this->decimal_separator);
         $this->js('window.location.reload(false)');
     }
 

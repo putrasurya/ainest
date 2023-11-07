@@ -51,9 +51,9 @@
     <x-section-border />
 
     <form wire:submit="save_logo_and_background">
-        <x-section card>
+        <x-section class="mt-7 sm:mt-0" card>
             <x-slot:title>Logo & Background</x-slot:title>
-            <x-slot:description>Setup app logo and background</x-slot:description>
+            <x-slot:description>Customize app logos for individual platforms and themes, along with setting up authentication background images.</x-slot:description>
             <x-slot:form>
                 <div class="col-span-6 grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div class="col-span-1">
@@ -70,7 +70,7 @@
                         @endif
                     </div>
 
-                    <div class="col-span-2">
+                    <div class="col-span-1 md:col-span-2">
                         <div class="w-full h-0.5 bg-main-100/50 dark:bg-main-950/50"></div>
                     </div>
 
@@ -88,7 +88,7 @@
                         @endif
                     </div>
 
-                    <div class="col-span-2">
+                    <div class="col-span-1 md:col-span-2">
                         <div class="w-full h-0.5 bg-main-100/50 dark:bg-main-950/50"></div>
                     </div>
 
@@ -106,7 +106,7 @@
                         @endif
                     </div>
 
-                    <div class="col-span-2">
+                    <div class="col-span-1 md:col-span-2">
                         <div class="w-full h-0.5 bg-main-100/50 dark:bg-main-950/50"></div>
                     </div>
 
@@ -124,7 +124,7 @@
                         @endif
                     </div>
 
-                    <div class="col-span-2">
+                    <div class="col-span-1 md:col-span-2">
                         <div class="w-full h-0.5 bg-main-100/50 dark:bg-main-950/50"></div>
                     </div>
 
@@ -150,4 +150,38 @@
     </form>
 
     <x-section-border />
+
+    <form wire:submit="save_number_and_format">
+        <x-section class="mt-7 sm:mt-0" card>
+            <x-slot:title>Number & Currency</x-slot:title>
+            <x-slot:description>Configure currency, numbers, and formatting. Updates to currency codes or symbols will be applied to new user plans. The currency of user plans is persistent, ensuring it does not impact the existing currency of active user plans</x-slot:description>
+            <x-slot:form>
+                <div class="col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="col-span-1">
+                        <x-label>Currency Code</x-label>
+                        <x-input-secondary wire:model="currency_code" class="w-full mt-2" />
+                        <x-input-error for="currency_code" />
+                    </div>
+                    <div class="col-span-1">
+                        <x-label>Currency Symbol</x-label>
+                        <x-input-secondary wire:model="currency_symbol" class="w-full mt-2" />
+                        <x-input-error for="currency_symbol" />
+                    </div>
+                    <div class="col-span-1">
+                        <x-label>Thousands Separator</x-label>
+                        <x-input-secondary wire:model="thousands_separator" class="w-full mt-2" />
+                        <x-input-error for="thousands_separator" />
+                    </div>
+                    <div class="col-span-1">
+                        <x-label>Decimal Separator</x-label>
+                        <x-input-secondary wire:model="decimal_separator" class="w-full mt-2" />
+                        <x-input-error for="decimal_separator" />
+                    </div>
+                </div>
+            </x-slot:form>
+            <x-slot:actions>
+                <x-button type="submit">Save Changes</x-button>
+            </x-slot:actions>
+        </x-section>
+    </form>
 </div>
