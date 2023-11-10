@@ -198,26 +198,77 @@
                 <div class="col-span-6 grid grid-cols-2 gap-5">
                     <div class="col-span-2 sm:col-span-1">
                         <x-label>Payment Channel</x-label>
-                        <x-input class="w-full mt-2" readonly="readonly" value="{{ \App\Helpers\WebConfig::String(\App\Enums\WebConfigEnum::PaymentChannelName) }}" />
+                        <x-input-secondary class="w-full mt-2" readonly="readonly" value="{{ \App\Helpers\WebConfig::String(\App\Enums\WebConfigEnum::PaymentChannelName) }}" />
                     </div>
                     <div class="col-span-2">
                         <x-label>Payment Instance Path</x-label>
-                        <x-input class="w-full mt-2" readonly="readonly" value="{{ \App\Helpers\WebConfig::String(\App\Enums\WebConfigEnum::PaymentChannelInstance) }}" />
+                        <x-input-secondary class="w-full mt-2" readonly="readonly" value="{{ \App\Helpers\WebConfig::String(\App\Enums\WebConfigEnum::PaymentChannelInstance) }}" />
                     </div>
                     <div class="col-span-2 sm:col-span-1">
                         <x-label>Public Key</x-label>
-                        <x-input class="w-full mt-2" type="password" wire:model="payment_channel_pk" />
+                        <x-input-secondary class="w-full mt-2" type="password" wire:model="payment_channel_pk" />
                         <x-input-error for="payment_channel_pk" />
                     </div>
                     <div class="col-span-2 sm:col-span-1">
                         <x-label>Secret Key</x-label>
-                        <x-input class="w-full mt-2" type="password" wire:model="payment_channel_sk" />
+                        <x-input-secondary class="w-full mt-2" type="password" wire:model="payment_channel_sk" />
                         <x-input-error for="payment_channel_sk" />
                     </div>
                 </div>
             </x-slot:form>
             <x-slot:actions>
                 @if ($saved_states['payment_setting'])
+                    <span class="text-main-500 mr-5">Saved.</span>
+                @endif
+                <x-button type="submit">Save Changes</x-button>
+            </x-slot:actions>
+        </x-section>
+    </form>
+
+    <x-section-border />
+
+    <form wire:submit="save_membership_setting">
+        <x-section class="mt-7 sm:mt-0" card>
+            <x-slot:title>Membership Limit Meters</x-slot:title>
+            <x-slot:description>Set membership AI usage limit meters, allowing you to toggle user restrictions based on words, tokens, or both. Additionally, customize the visibility settings for these meters</x-slot:description>
+            <x-slot:form>
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>AI usage limit by words</x-label>
+                        <x-select class="w-full mt-2" wire:model="quota_words_active">
+                            <option value="true">True</option>
+                            <option value="false">False</option>
+                        </x-select>
+                        <x-input-error for="quota_words_active" />
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>Words usage visibility</x-label>
+                        <x-select class="w-full mt-2" wire:model="quota_words_visibility">
+                            <option value="true">True</option>
+                            <option value="false">False</option>
+                        </x-select>
+                        <x-input-error for="quota_words_visibility" />
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>AI usage limit by tokens</x-label>
+                        <x-select class="w-full mt-2" wire:model="quota_tokens_active">
+                            <option value="true">True</option>
+                            <option value="false">False</option>
+                        </x-select>
+                        <x-input-error for="quota_tokens_active" />
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>Tokens usage visibility</x-label>
+                        <x-select class="w-full mt-2" wire:model="quota_tokens_visibility">
+                            <option value="true">True</option>
+                            <option value="false">False</option>
+                        </x-select>
+                        <x-input-error for="quota_tokens_visibility" />
+                    </div>
+                </div>
+            </x-slot:form>
+            <x-slot:actions>
+                @if ($saved_states['membership_setting'])
                     <span class="text-main-500 mr-5">Saved.</span>
                 @endif
                 <x-button type="submit">Save Changes</x-button>

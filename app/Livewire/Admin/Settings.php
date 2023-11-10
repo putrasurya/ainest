@@ -43,9 +43,15 @@ class Settings extends Component
     public string $payment_channel_pk = "__empty_placeholder__";
     public string $payment_channel_sk = "__empty_placeholder__";
 
+    public string $quota_words_active;
+    public string $quota_words_visibility;
+    public string $quota_tokens_active;
+    public string $quota_tokens_visibility;
+
     public array $saved_states = [
         'number_and_currency' => false,
-        'payment_setting' => false
+        'payment_setting' => false,
+        'membership_setting' => false,
     ];
 
     public function mount(): void
@@ -63,6 +69,11 @@ class Settings extends Component
         $this->currency_symbol = WebConfig::String(WebConfigEnum::CurrencySymbol);
         $this->thousands_separator = WebConfig::String(WebConfigEnum::NumberThousandSeparator);
         $this->decimal_separator = WebConfig::String(WebConfigEnum::NumberDecimalSeparator);
+
+        $this->quota_words_active = WebConfig::String(WebConfigEnum::MembershipQuotaWordLimitEnabled);
+        $this->quota_words_visibility = WebConfig::String(WebConfigEnum::MembershipQuotaWordLimitVisible);
+        $this->quota_tokens_active = WebConfig::String(WebConfigEnum::MembershipQuotaTokenLimitEnabled);
+        $this->quota_tokens_visibility = WebConfig::String(WebConfigEnum::MembershipQuotaTokenLimitVisible);
     }
 
     public function save_theme(): void
@@ -111,6 +122,15 @@ class Settings extends Component
         if ("__empty_placeholder__" !== $this->payment_channel_pk) WebConfig::UpdateConfig(WebConfigEnum::PaymentChannelPK, $this->payment_channel_pk);
         if ("__empty_placeholder__" !== $this->payment_channel_sk) WebConfig::UpdateConfig(WebConfigEnum::PaymentChannelSK, $this->payment_channel_sk);
         $this->saved_states['payment_setting'] = true;
+    }
+
+    public function save_membership_setting(): void
+    {
+        WebConfig::UpdateConfig(WebConfigEnum::MembershipQuotaWordLimitEnabled, $this->quota_words_active);
+        WebConfig::UpdateConfig(WebConfigEnum::MembershipQuotaWordLimitVisible, $this->quota_words_visibility);
+        WebConfig::UpdateConfig(WebConfigEnum::MembershipQuotaTokenLimitEnabled, $this->quota_tokens_active);
+        WebConfig::UpdateConfig(WebConfigEnum::MembershipQuotaTokenLimitVisible, $this->quota_tokens_visibility);
+        $this->saved_states['membership_setting'] = true;
     }
 
     #[Layout('layouts.app')]
