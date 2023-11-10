@@ -12,7 +12,7 @@
         <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-7">
             @foreach ($galleries as $image)
                 <li class="col-span-1">
-                    <img class="object-cover rounded-md" src="{{ $image->url }}" alt="{{ $image->name }}" loading="lazy">
+                    <img class="object-cover rounded-md w-full" src="{{ $image->url }}" alt="{{ $image->name }}" loading="lazy">
                     <div class="flex gap-3 justify-between items-center text-main-500 text-sm pt-2">
                         <span class="grow truncate">{{ $image->name }}</span>
                         <span>{{ $image->size }}</span>

@@ -6,6 +6,7 @@ use App\Attributes\ConfigRetrieval;
 use App\Enums\WebConfigEnum;
 use App\Helpers\WebConfig;
 use App\Models\Webconfigs;
+use Illuminate\Support\Facades\Artisan;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Rule;
 use Livewire\Component;
@@ -52,6 +53,7 @@ class Settings extends Component
         'number_and_currency' => false,
         'payment_setting' => false,
         'membership_setting' => false,
+        'troubleshoot_link_storage' => false,
     ];
 
     public function mount(): void
@@ -131,6 +133,12 @@ class Settings extends Component
         WebConfig::UpdateConfig(WebConfigEnum::MembershipQuotaTokenLimitEnabled, $this->quota_tokens_active);
         WebConfig::UpdateConfig(WebConfigEnum::MembershipQuotaTokenLimitVisible, $this->quota_tokens_visibility);
         $this->saved_states['membership_setting'] = true;
+    }
+
+    public function troubleshoot_link_storage(): void
+    {
+        Artisan::call('storage:link');
+        $this->saved_states['troubleshoot_link_storage'] = true;
     }
 
     #[Layout('layouts.app')]
