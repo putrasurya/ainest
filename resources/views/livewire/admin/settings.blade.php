@@ -180,6 +180,46 @@
                 </div>
             </x-slot:form>
             <x-slot:actions>
+                @if ($saved_states['number_and_currency'])
+                    <span class="text-main-500 mr-5">Saved.</span>
+                @endif
+                <x-button type="submit">Save Changes</x-button>
+            </x-slot:actions>
+        </x-section>
+    </form>
+
+    <x-section-border />
+
+    <form wire:submit="save_payment_setting">
+        <x-section class="mt-7 sm:mt-0" card>
+            <x-slot:title>Payment Channel</x-slot:title>
+            <x-slot:description>Configure payment channels, instances, and API keys for payments.</x-slot:description>
+            <x-slot:form>
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>Payment Channel</x-label>
+                        <x-input class="w-full mt-2" readonly="readonly" value="{{ \App\Helpers\WebConfig::String(\App\Enums\WebConfigEnum::PaymentChannelName) }}" />
+                    </div>
+                    <div class="col-span-2">
+                        <x-label>Payment Instance Path</x-label>
+                        <x-input class="w-full mt-2" readonly="readonly" value="{{ \App\Helpers\WebConfig::String(\App\Enums\WebConfigEnum::PaymentChannelInstance) }}" />
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>Public Key</x-label>
+                        <x-input class="w-full mt-2" type="password" wire:model="payment_channel_pk" />
+                        <x-input-error for="payment_channel_pk" />
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>Secret Key</x-label>
+                        <x-input class="w-full mt-2" type="password" wire:model="payment_channel_sk" />
+                        <x-input-error for="payment_channel_sk" />
+                    </div>
+                </div>
+            </x-slot:form>
+            <x-slot:actions>
+                @if ($saved_states['payment_setting'])
+                    <span class="text-main-500 mr-5">Saved.</span>
+                @endif
                 <x-button type="submit">Save Changes</x-button>
             </x-slot:actions>
         </x-section>

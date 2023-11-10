@@ -40,6 +40,14 @@ class Settings extends Component
     public string $thousands_separator;
     public string $decimal_separator;
 
+    public string $payment_channel_pk = "__empty_placeholder__";
+    public string $payment_channel_sk = "__empty_placeholder__";
+
+    public array $saved_states = [
+        'number_and_currency' => false,
+        'payment_setting' => false
+    ];
+
     public function mount(): void
     {
         $this->main_color = WebConfig::String(WebConfigEnum::AppMainColor);
@@ -95,7 +103,14 @@ class Settings extends Component
         WebConfig::UpdateConfig(WebConfigEnum::CurrencySymbol, $this->currency_symbol);
         WebConfig::UpdateConfig(WebConfigEnum::NumberThousandSeparator, $this->thousands_separator);
         WebConfig::UpdateConfig(WebConfigEnum::NumberDecimalSeparator, $this->decimal_separator);
-        $this->js('window.location.reload(false)');
+        $this->saved_states['number_and_currency'] = true;
+    }
+
+    public function save_payment_setting(): void
+    {
+        if ("__empty_placeholder__" !== $this->payment_channel_pk) WebConfig::UpdateConfig(WebConfigEnum::PaymentChannelPK, $this->payment_channel_pk);
+        if ("__empty_placeholder__" !== $this->payment_channel_sk) WebConfig::UpdateConfig(WebConfigEnum::PaymentChannelSK, $this->payment_channel_sk);
+        $this->saved_states['payment_setting'] = true;
     }
 
     #[Layout('layouts.app')]
