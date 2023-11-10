@@ -9,7 +9,6 @@ use App\Models;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use OpenAI\Laravel\Facades\OpenAI;
 use OpenAI\Responses\Images\CreateResponse;
 use OpenAI\Responses\Images\CreateResponseData;
 
@@ -39,7 +38,7 @@ class GenerateOpenAiImage
 
     protected function runDallE(): void
     {
-        $this->response = OpenAI::images()->create([
+        $this->response = $this->OpenAiClient()->images()->create([
             'prompt' => $this->prompt,
             'n' => 1,
             'size' => $this->size->value,

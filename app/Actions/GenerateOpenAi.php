@@ -3,7 +3,10 @@
 namespace App\Actions;
 
 use App\Enums\ImageSizeEnum;
+use App\Enums\WebConfigEnum;
+use App\Helpers\WebConfig;
 use App\Models\User;
+use OpenAI;
 
 trait GenerateOpenAi
 {
@@ -17,6 +20,26 @@ trait GenerateOpenAi
     public ?string $generatedImageSize = null;
 
     protected string $prompt = '';
+
+    /**
+     * @throws \Exception
+     */
+    protected function OpenAiClient()
+    {
+        $apiKey = WebConfig::String(WebConfigEnum::OpenAiApiToken);
+        $organization = WebConfig::String(WebConfigEnum::OpenAiOrganization);
+        $timeout = WebConfig::Int(WebConfigEnum::OpenAiTimeout);
+
+        if (! is_string($apiKey) || ($organization !== null && ! is_string($organization))) {
+            throw new \Exception('Api token for OpenAI is missing. Contact administrator for fix.');
+        }
+
+        return OpenAI::factory()
+            ->withApiKey($apiKey)
+            ->withOrganization($organization)
+            ->withHttpClient(new \GuzzleHttp\Client(['timeout' => $timeout]))
+            ->make();
+    }
 
     protected function applyUserInputToPrompt(string $prompt, array $user_input): void
     {

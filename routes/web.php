@@ -17,6 +17,7 @@ use App\Livewire\Prompt\FormUpdate;
 use App\Livewire\Prompt\PromptPage;
 use App\Livewire\User\Profile;
 use App\Livewire\Workbook\Workbook;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
 /*

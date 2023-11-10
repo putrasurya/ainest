@@ -33,6 +33,9 @@ return [
     ],
 
     'openai' => [
+        'api_token' => 'REMOVED_OPENAI_KEY',
+        'organization' => '',
+        'timeout' => 60,
         'text_model' => 'gpt-4',
         'chat_model' => 'gpt-3.5-turbo',
         'image_model' => 'dall-e',

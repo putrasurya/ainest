@@ -47,6 +47,12 @@ enum WebConfigEnum {
     #[ConfigRetrieval(path: 'promptforge.app.auth_background_image')]
     case AppAuthBackgroundImage;
 
+    #[ConfigRetrieval(path: 'promptforge.openai.api_token')]
+    case OpenAiApiToken;
+    #[ConfigRetrieval(path: 'promptforge.openai.organization')]
+    case OpenAiOrganization;
+    #[ConfigRetrieval(path: 'promptforge.openai.timeout')]
+    case OpenAiTimeout;
     #[ConfigRetrieval(path: 'promptforge.openai.text_model')]
     case OpenAiModelText;
     #[ConfigRetrieval(path: 'promptforge.openai.chat_model')]
