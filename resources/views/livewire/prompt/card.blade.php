@@ -92,7 +92,7 @@
         @if ($detail)
             <div class="px-3 pb-3 flex flex-col mt-2">
                 @foreach ($prompt->tags as $tag)
-                    <a wire:navigate href="{{ route('lists.explore.tags', ['tag' => $tag->tag]) }}" class="text-main-400 dark:text-main-600 hover:text-accent-500">#{{ $tag->tag }}</a>
+                    <a wire:key="card-tag-{{ $tag->tag }}" wire:navigate href="{{ route('lists.explore.tags', ['tag' => $tag->tag]) }}" class="text-main-400 dark:text-main-600 hover:text-accent-500">#{{ $tag->tag }}</a>
                 @endforeach
             </div>
         @endif

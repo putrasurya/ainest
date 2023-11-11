@@ -16,7 +16,7 @@
                 <x-input-error for="form.input_label" class="mt-2" />
 
                 @foreach($form->input_name as $index=>$name)
-                    <div class="flex gap-5">
+                    <div wire:key="user-input-{{ $index }}" class="flex gap-5">
                         <div class="flex flex-col gap-4 items-center">
                             <span class="bg-main-200 dark:bg-main-950 rounded px-1">#{{ $index+1 }}</span>
                             <button wire:click="remove_input({{ $index }})" class="bg-red-200 dark:bg-red-800 hover:bg-red-300 dark:hover:bg-red-700 rounded px-2">&times;</button>

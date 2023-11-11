@@ -19,7 +19,7 @@
             </x-slot:pagination>
 
             @foreach($invoices as $invoice)
-                <x-table-row cols="5">
+                <x-table-row wire:key="invoice-{{ $invoice->id }}" cols="5">
                     <div class="px-2 col-span-1 truncate flex gap-3 items-center">
                         <span>{{ $invoice->payment_status }}</span>
                         @if ($invoice->payment_status === \App\Enums\PaymentStatusEnum::Unpaid)

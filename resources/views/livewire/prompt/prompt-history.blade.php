@@ -12,7 +12,7 @@
     @if ($histories->isNotEmpty())
         <ul class="{{ $ul_class }}">
             @foreach ($histories as $history)
-                <li class="{{ $li_class }}">
+                <li wire:key="history-{{ $history->id }}" class="{{ $li_class }}">
                     <a wire:navigate href="{{ route('prompt.page.result', ['id' => $prompt->id, 'result_id' => $history->id]) }}" class="flex items-center justify-between hover:bg-white dark:hover:bg-main-900 py-2 px-2 rounded-lg">
                         @if ($prompt->ai_type === \App\Enums\AiTypeEnum::Image)
                             <img class="object-cover rounded-md" src="{{ $history->result }}" alt="{{ $prompt->title }}" loading="lazy">

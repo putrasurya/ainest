@@ -16,7 +16,7 @@
         <section class="flex flex-col gap-5">
             <div class="flex flex-col bg-white dark:bg-main-900 rounded-xl">
                 @foreach($discussions as $discussion)
-                    <livewire:prompt.prompt-comment wire:key="{{ $discussion->id }}" :comment="$discussion" :author="$author" />
+                    <livewire:prompt.prompt-comment wire:key="discussion-{{ $discussion->id }}" :comment="$discussion" :author="$author" />
                 @endforeach
             </div>
             <div>

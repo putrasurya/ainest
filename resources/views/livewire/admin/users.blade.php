@@ -22,7 +22,7 @@
             </x-slot:pagination>
 
             @foreach($users as $user)
-                <x-table-row cols="8" href="{{ route('user.profile', ['username' => $user->username]) }}">
+                <x-table-row wire:key="user-row-{{ $user->id }}" cols="8" href="{{ route('user.profile', ['username' => $user->username]) }}">
                     <div class="px-2 col-span-2 flex gap-3 items-center whitespace-nowrap overflow-hidden text-main-500  group-hover:text-accent-500">
                         <figure class="rounded-full overflow-hidden w-6 h-6"><img class="w-fit" src="{{ $user->profile_photo_url }}" alt="{{ $user->name }}"></figure>
                         {{ $user->name }}

@@ -53,7 +53,7 @@
                     </x-slot:pagination>
 
                     @foreach($purchases as $purchase)
-                        <x-table-row cols="5">
+                        <x-table-row wire:key="purchase-{{ $purchase->created_at }}" cols="5">
                             <div class="px-2 col-span-1 flex gap-3 items-center whitespace-nowrap overflow-hidden text-main-500  group-hover:text-accent-500">
                                 <figure class="rounded-full overflow-hidden w-6 h-6"><img class="w-fit" src="{{ $purchase->user->profile_photo_url }}" alt="{{ $purchase->user->name }}"></figure>
                                 {{ $purchase->user->name }}

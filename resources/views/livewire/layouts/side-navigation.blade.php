@@ -124,7 +124,7 @@
                 <nav>
                     @foreach ($saved_tags as $tags)
                         <a
-                            wire:key="{{ $tags->id }}"
+                            wire:key="saved-tag-{{ $tags->id }}"
                             wire:navigate
                             href="{{ route('lists.explore.tags', ['tag' => $tags->tag]) }}"
                             class="{{ Route::isWith('lists.explore.tags', $tags->tag) ? 'is_active' : '' }}">

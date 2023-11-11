@@ -4,7 +4,7 @@
     <div class="bg-main-50 dark:bg-main-900 rounded-xl">
         @if ($followings->isNotEmpty())
             @foreach ($followings as $following)
-                <x-mixed.user-card wire:key="{{ $following->id }}" :user="$following" />
+                <x-mixed.user-card wire:key="following-{{ $following->id }}" :user="$following" />
             @endforeach
         @else
             <div class="flex flex-col text-main-400 dark:text-main-600 items-center justify-center">
