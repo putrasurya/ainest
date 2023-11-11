@@ -49,11 +49,23 @@ class Settings extends Component
     public string $quota_tokens_active;
     public string $quota_tokens_visibility;
 
+    public string $openai_api_token = "__empty_placeholder__";
+    public string $openai_organization;
+    public string $openai_timeout;
+
+    public string $gpt_text_model;
+    public string $gpt_chat_model;
+    public string $token_image_256x256;
+    public string $token_image_512x512;
+    public string $token_image_1024x1024;
+
     public array $saved_states = [
         'number_and_currency' => false,
         'payment_setting' => false,
         'membership_setting' => false,
         'troubleshoot_link_storage' => false,
+        'openai_setting' => false,
+        'ai_model_and_token_setting' => false,
     ];
 
     public function mount(): void
@@ -76,6 +88,15 @@ class Settings extends Component
         $this->quota_words_visibility = WebConfig::String(WebConfigEnum::MembershipQuotaWordLimitVisible);
         $this->quota_tokens_active = WebConfig::String(WebConfigEnum::MembershipQuotaTokenLimitEnabled);
         $this->quota_tokens_visibility = WebConfig::String(WebConfigEnum::MembershipQuotaTokenLimitVisible);
+
+        $this->openai_organization = WebConfig::String(WebConfigEnum::OpenAiOrganization);
+        $this->openai_timeout = WebConfig::String(WebConfigEnum::OpenAiTimeout);
+
+        $this->gpt_text_model = WebConfig::String(WebConfigEnum::OpenAiModelText);
+        $this->gpt_chat_model = WebConfig::String(WebConfigEnum::OpenAiModelChat);
+        $this->token_image_256x256 = WebConfig::String(WebConfigEnum::OpenAiTokenImage256x256);
+        $this->token_image_512x512 = WebConfig::String(WebConfigEnum::OpenAiTokenImage512x512);
+        $this->token_image_1024x1024 = WebConfig::String(WebConfigEnum::OpenAiTokenImage1024x1024);
     }
 
     public function save_theme(): void
@@ -133,6 +154,33 @@ class Settings extends Component
         WebConfig::UpdateConfig(WebConfigEnum::MembershipQuotaTokenLimitEnabled, $this->quota_tokens_active);
         WebConfig::UpdateConfig(WebConfigEnum::MembershipQuotaTokenLimitVisible, $this->quota_tokens_visibility);
         $this->saved_states['membership_setting'] = true;
+    }
+
+    public function save_openai_setting(): void
+    {
+        if ("__empty_placeholder__" !== $this->openai_api_token) WebConfig::UpdateConfig(WebConfigEnum::OpenAiApiToken, $this->openai_api_token);
+        WebConfig::UpdateConfig(WebConfigEnum::OpenAiOrganization, $this->openai_organization);
+        WebConfig::UpdateConfig(WebConfigEnum::OpenAiTimeout, $this->openai_timeout);
+        $this->saved_states['openai_setting'] = true;
+    }
+
+    public function save_ai_model_and_token(): void
+    {
+        $validate = $this->validate([
+            'gpt_text_model' => 'required',
+            'gpt_chat_model' => 'required',
+            'token_image_256x256' => 'required|numeric',
+            'token_image_512x512' => 'required|numeric',
+            'token_image_1024x1024' => 'required|numeric',
+        ]);
+        if (!$validate) return;
+
+        WebConfig::UpdateConfig(WebConfigEnum::OpenAiModelText, $this->gpt_text_model);
+        WebConfig::UpdateConfig(WebConfigEnum::OpenAiModelChat, $this->gpt_chat_model);
+        WebConfig::UpdateConfig(WebConfigEnum::OpenAiTokenImage256x256, $this->token_image_256x256);
+        WebConfig::UpdateConfig(WebConfigEnum::OpenAiTokenImage512x512, $this->token_image_512x512);
+        WebConfig::UpdateConfig(WebConfigEnum::OpenAiTokenImage1024x1024, $this->token_image_1024x1024);
+        $this->saved_states['ai_model_and_token_setting'] = true;
     }
 
     public function troubleshoot_link_storage(): void

@@ -278,6 +278,90 @@
 
     <x-section-border />
 
+    <form wire:submit="save_openai_setting">
+        <x-section class="mt-7 sm:mt-0" card>
+            <x-slot:title>OpenAI</x-slot:title>
+            <x-slot:description>OpenAI API key, organization and timeout settings</x-slot:description>
+            <x-slot:form>
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2">
+                        <x-label>API Token</x-label>
+                        <x-input-secondary class="w-full mt-2" type="password" wire:model="openai_api_token" />
+                        <x-input-error for="openai_api_token" />
+                    </div>
+                    <div class="col-span-2">
+                        <x-label>Organization</x-label>
+                        <x-input-secondary class="w-full mt-2" wire:model="openai_organization" />
+                        <x-input-error for="openai_organization" />
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>Timeout</x-label>
+                        <x-input-secondary class="w-full mt-2" type="number" wire:model="openai_timeout" />
+                        <x-input-error for="openai_timeout" />
+                    </div>
+                </div>
+            </x-slot:form>
+            <x-slot:actions>
+                @if ($saved_states['openai_setting'])
+                    <span class="text-main-500 mr-5">Saved.</span>
+                @endif
+                <x-button type="submit">Save Changes</x-button>
+            </x-slot:actions>
+        </x-section>
+    </form>
+
+    <x-section-border />
+
+    <form wire:submit="save_ai_model_and_token">
+        <x-section class="mt-7 sm:mt-0" card>
+            <x-slot:title>GPT Model & Image Token</x-slot:title>
+            <x-slot:description>Select the GPT model of your choice and configure the cost settings for the AI image generator.</x-slot:description>
+            <x-slot:form>
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>Text Model (Content Generator)</x-label>
+                        <x-select wire:model="gpt_text_model" class="w-full mt-2">
+                            <option value="gpt-4">GPT 4</option>
+                            <option value="gpt-3.5-turbo">GPT 3.5 Turbo</option>
+                        </x-select>
+                        <x-input-error for="gpt_text_model" />
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>Chat Model (AI Assistant)</x-label>
+                        <x-select wire:model="gpt_chat_model" class="w-full mt-2">
+                            <option value="gpt-4">GPT 4</option>
+                            <option value="gpt-3.5-turbo">GPT 3.5 Turbo</option>
+                        </x-select>
+                        <x-input-error for="gpt_chat_model" />
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>Token cost for image 256x256</x-label>
+                        <x-input-secondary type="number" wire:model="token_image_256x256" class="w-full mt-2" />
+                        <x-input-error for="token_image_256x256" />
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>Token cost for image 512x512</x-label>
+                        <x-input-secondary type="number" wire:model="token_image_512x512" class="w-full mt-2" />
+                        <x-input-error for="token_image_512x512" />
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>Token cost for image 1024x1024</x-label>
+                        <x-input-secondary type="number" wire:model="token_image_1024x1024" class="w-full mt-2" />
+                        <x-input-error for="token_image_1024x1024" />
+                    </div>
+                </div>
+            </x-slot:form>
+            <x-slot:actions>
+                @if ($saved_states['ai_model_and_token_setting'])
+                    <span class="text-main-500 mr-5">Saved.</span>
+                @endif
+                <x-button type="submit">Save Changes</x-button>
+            </x-slot:actions>
+        </x-section>
+    </form>
+
+    <x-section-border />
+
     <x-section class="mt-7 sm:mt-0" card>
         <x-slot:title>Link Storage</x-slot:title>
         <x-slot:description>Troubleshoot Link Storage</x-slot:description>
