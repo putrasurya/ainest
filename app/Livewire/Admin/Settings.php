@@ -133,6 +133,14 @@ class Settings extends Component
 
     public function save_number_and_format(): void
     {
+        $validate = $this->validate([
+            'currency_code' => 'required',
+            'currency_symbol' => 'required',
+            'thousands_separator' => 'required',
+            'decimal_separator' => 'required',
+        ]);
+        if (!$validate) return;
+
         WebConfig::UpdateConfig(WebConfigEnum::CurrencyCode, $this->currency_code);
         WebConfig::UpdateConfig(WebConfigEnum::CurrencySymbol, $this->currency_symbol);
         WebConfig::UpdateConfig(WebConfigEnum::NumberThousandSeparator, $this->thousands_separator);
@@ -142,6 +150,15 @@ class Settings extends Component
 
     public function save_payment_setting(): void
     {
+        $validate = $this->validate([
+            'payment_channel_sk' => 'required',
+            'payment_channel_pk' => 'required',
+        ], [
+            'payment_channel_sk.required' => 'Secret Key is required',
+            'payment_channel_pk.required' => 'Public Key is required',
+        ]);
+        if (!$validate) return;
+
         if ("__empty_placeholder__" !== $this->payment_channel_pk) WebConfig::UpdateConfig(WebConfigEnum::PaymentChannelPK, $this->payment_channel_pk);
         if ("__empty_placeholder__" !== $this->payment_channel_sk) WebConfig::UpdateConfig(WebConfigEnum::PaymentChannelSK, $this->payment_channel_sk);
         $this->saved_states['payment_setting'] = true;
@@ -149,6 +166,14 @@ class Settings extends Component
 
     public function save_membership_setting(): void
     {
+        $validate = $this->validate([
+            'quota_words_active' => 'required',
+            'quota_words_visibility' => 'required',
+            'quota_tokens_active' => 'required',
+            'quota_tokens_visibility' => 'required',
+        ]);
+        if (!$validate) return;
+
         WebConfig::UpdateConfig(WebConfigEnum::MembershipQuotaWordLimitEnabled, $this->quota_words_active);
         WebConfig::UpdateConfig(WebConfigEnum::MembershipQuotaWordLimitVisible, $this->quota_words_visibility);
         WebConfig::UpdateConfig(WebConfigEnum::MembershipQuotaTokenLimitEnabled, $this->quota_tokens_active);
@@ -158,6 +183,12 @@ class Settings extends Component
 
     public function save_openai_setting(): void
     {
+        $validate = $this->validate([
+            'openai_api_token' => 'required',
+            'timeout' => 'required|numeric'
+        ]);
+        if (!$validate) return;
+
         if ("__empty_placeholder__" !== $this->openai_api_token) WebConfig::UpdateConfig(WebConfigEnum::OpenAiApiToken, $this->openai_api_token);
         WebConfig::UpdateConfig(WebConfigEnum::OpenAiOrganization, $this->openai_organization);
         WebConfig::UpdateConfig(WebConfigEnum::OpenAiTimeout, $this->openai_timeout);
