@@ -30,7 +30,7 @@
             @if (!$detail)
                 <div class="flex justify-between w-full items-start">
                     <a wire:navigate href="{{ route('user.profile', ['username' => $prompt->author->username]) }}" class="flex gap-2 items-center group flex-grow">
-                        <figure class="rounded-full overflow-hidden inline-block h-7 w-7"><img alt="profile photo" class="w-full" src="{{ $prompt->author->profile_photo_url }}" /></figure>
+                        <figure class="rounded-full overflow-hidden inline-block h-7 w-7"><img alt="profile photo" class="w-full h-full object-cover" src="{{ $prompt->author->profile_photo_url }}" /></figure>
                         <span class="text-sm text-main-400 dark:text-main-600 group-hover:text-accent-400 dark:group-hover:text-accent-600 group-hover:font-medium">{{ $prompt->author->username }}</span>
                     </a>
 

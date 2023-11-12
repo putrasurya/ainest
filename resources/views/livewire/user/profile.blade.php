@@ -7,8 +7,8 @@
         <section class="flex md:items-center gap-3 md:gap-20 flex-col md:flex-row">
             <div class="">
                 <a wire:navigate href="{{ route('user.profile', ['username' => $user->username]) }}" class="flex gap-4 items-center" wire:navigate>
-                    <figure class="inline-block w-17 h-17 rounded-full overflow-hidden shadow-sm">
-                        <img src="{{ $user->profile_photo_url }}" alt="{{ $user->name }}" class="w-full" />
+                    <figure class="inline-block w-16 h-16 rounded-full overflow-hidden shadow-sm">
+                        <img src="{{ $user->profile_photo_url }}" alt="{{ $user->name }}" class="w-16 h-16 object-cover" />
                     </figure>
                     <div class="flex-grow">
                         <p class="font-medium whitespace-nowrap">{{ $user->name }}</p>
