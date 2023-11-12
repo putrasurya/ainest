@@ -58,7 +58,7 @@
 
     @if (!$detail)
         <a wire:navigate href="{{ route('prompt.page', ['id' => $prompt->id]) }}" class="px-3 py-2 w-full group grow flex flex-col justify-between sm:h-[8rem]">
-            <h4 class="mt-1 leading-5 text-main-600 dark:text-main-400 font-medium group-hover:text-accent-400 dark:group-hover:text-accent-600">
+            <h4 class="mt-1 leading-5 text-main-600 dark:text-main-400 font-medium group-hover:text-accent-600 dark:group-hover:text-accent-500">
                 <p class="line-clamp-3">{{ $prompt->title }}</p>
             </h4>
 
