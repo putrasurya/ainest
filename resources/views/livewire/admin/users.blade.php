@@ -20,12 +20,13 @@
                 </form>
             </section>
 
-            <x-table cols="8">
+            <x-table cols="10">
                 <x-slot:header>
                     <span class="px-2 col-span-2">Name</span>
                     <span class="px-2 col-span-2">Username</span>
                     <span class="px-2 col-span-2">Email</span>
-                    <span class="px-2 col-span-2">Role</span>
+                    <span class="px-2 col-span-2">User Plan</span>
+                    <span class="px-2 col-span-2 text-right">Role</span>
                 </x-slot:header>
 
                 <x-slot:pagination>
@@ -33,14 +34,15 @@
                 </x-slot:pagination>
 
                 @foreach($users as $user)
-                    <x-table-row wire:key="user-row-{{ $user->id }}" cols="8" href="{{ route('user.profile', ['username' => $user->username]) }}">
+                    <x-table-row wire:key="user-row-{{ $user->id }}" cols="10" href="{{ route('user.profile', ['username' => $user->username]) }}">
                         <div class="px-2 col-span-2 flex gap-3 items-center whitespace-nowrap overflow-hidden text-main-500  group-hover:text-accent-500">
                             <figure class="rounded-full overflow-hidden w-6 h-6"><img class="w-full h-full object-cover" src="{{ $user->profile_photo_url }}" alt="{{ $user->name }}"></figure>
                             {{ $user->name }}
                         </div>
                         <div class="px-2 col-span-2 truncate group-hover:text-accent-500">{{ $user->username }}</div>
                         <div class="px-2 col-span-2 truncate text-main-500  group-hover:text-accent-500">{{ $user->email }}</div>
-                        <div class="px-2 col-span-2 truncate text-main-500  group-hover:text-accent-500">
+                        <div class="px-2 col-span-2 truncate text-main-500  group-hover:text-accent-500">{{ $user->membership->plan->name }}</div>
+                        <div class="px-2 col-span-2 truncate text-main-500  group-hover:text-accent-500 text-right">
                             {{ implode(',', $user->roles->map(fn ($role) => $role->role)->toArray()) }}
                         </div>
                     </x-table-row>
