@@ -73,7 +73,7 @@
         @if($show_replies)
             <section class="flex flex-col mt-2">
                 @foreach($comment->replies as $reply)
-                    <livewire:prompt.prompt-comment wire:key="{{ $reply->id }}" :comment="$reply" :author="$author" :is_reply="true" />
+                    <livewire:prompt.prompt-comment wire:key="reply-{{ $reply->id }}" :comment="$reply" :author="$author" :is_reply="true" />
                 @endforeach
             </section>
         @endif

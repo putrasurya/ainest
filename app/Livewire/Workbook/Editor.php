@@ -17,6 +17,8 @@ class Editor extends Component
     // delete modal
     public bool $delete_modal = false;
 
+    public bool $is_saved = false;
+
     public function toggle_delete_modal(): void
     {
         $this->delete_modal = !$this->delete_modal;
@@ -41,6 +43,7 @@ class Editor extends Component
 
         $this->workbook->fill($validated);
         $this->workbook->save();
+        $this->is_saved = true;
     }
 
     public function delete_workbook(): void

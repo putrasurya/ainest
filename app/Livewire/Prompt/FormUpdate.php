@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Prompt;
 
+use App\Enums\AiTypeEnum;
 use App\Livewire\Forms\PromptEditorForm;
 use App\Models\Prompt;
 use Livewire\Attributes\Layout;
@@ -12,12 +13,18 @@ class FormUpdate extends Component
 {
     public PromptEditorForm $form;
     public Prompt $prompt;
+    public int $id;
+
     public string $title = 'Update AI';
+    public bool $is_saved = false;
+    public bool $is_update = true;
+    public AiTypeEnum $ai_type;
 
     public function mount($id): void
     {
         $this->prompt = Prompt::find($id);
         $this->form->setPrompt($this->prompt);
+        $this->ai_type = $this->prompt->ai_type;
     }
 
     public function add_input(): void
@@ -34,6 +41,7 @@ class FormUpdate extends Component
     {
         $this->authorize('update', $this->prompt);
         $this->form->update();
+        $this->is_saved = true;
     }
 
     #[Layout('layouts.app')]

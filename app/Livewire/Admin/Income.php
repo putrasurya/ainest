@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Admin;
 
+use App\Enums\WebConfigEnum;
+use App\Helpers\WebConfig;
 use App\Models\MembershipUserInvoice;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
@@ -18,8 +20,8 @@ class Income extends Component
         return view('livewire.admin.income', [
             'purchases' => MembershipUserInvoice::paid()->newest()->paginate(50),
             'total_amounts_of_current_year' => \App\Models\MembershipUserInvoice::GetTotalAmountsOfCurrentYear(),
-            'currency_code' => Config::get('promptforge.number_and_currency.currency_code'),
-            'currency_symbol' => Config::get('promptforge.number_and_currency.currency_symbol')
+            'currency_code' => WebConfig::String(WebConfigEnum::CurrencyCode),
+            'currency_symbol' => WebConfig::String(WebConfigEnum::CurrencySymbol)
         ]);
     }
 }

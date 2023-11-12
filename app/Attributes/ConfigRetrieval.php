@@ -3,7 +3,9 @@
 namespace App\Attributes;
 
 use App\Enums\WebConfigEnum;
+use App\Models\Webconfigs;
 use Attribute;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
 
 #[Attribute(Attribute::TARGET_CLASS_CONSTANT)]
@@ -16,7 +18,13 @@ class ConfigRetrieval
         $reflection = new \ReflectionEnum(WebConfigEnum::class);
         $path = self::GetConfigPath($reflection, $config);
 
-        return Config::get($path);
+        return self::RetrieveConfig($path);
+    }
+
+    public static function RetrieveKey(WebConfigEnum $config): string
+    {
+        $reflection = new \ReflectionEnum(WebConfigEnum::class);
+        return self::GetConfigPath($reflection, $config);
     }
 
     private static function GetConfigPath(\ReflectionEnum $reflection, WebConfigEnum $config): string
@@ -34,5 +42,43 @@ class ConfigRetrieval
         }
 
         return $path;
+    }
+
+    private static function RetrieveConfig(string $key)
+    {
+        $value = self::RetrieveFromCache($key);
+        $cached = true;
+
+        if (null === $value) {
+            $value = self::RetrieveFromDB($key);
+            $cached = false;
+        }
+
+        if (null === $value) {
+            $value = self::RetrieveFromEnvironment($key);
+            $cached = false;
+        }
+
+        if (!$cached) Cache::store('file')->forever($key, $value);
+
+        return $value;
+    }
+
+    private static function RetrieveFromCache(string $key)
+    {
+        return Cache::store('file')->get($key);
+    }
+
+    private static function RetrieveFromDB(string $key)
+    {
+        if (Webconfigs::where('key', $key)->exists()) {
+            return Webconfigs::where('key', $key)->first()->value;
+        }
+        return null;
+    }
+
+    private static function RetrieveFromEnvironment(string $key)
+    {
+        return Config::get($key, null);
     }
 }

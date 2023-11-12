@@ -104,6 +104,27 @@ window.copyText = function (text) {
 }
 
 /**
+ * Copy image to clipboard
+ *
+ * @param url
+ * @returns {Promise<void>}
+ */
+window.copyImage = async function (url) {
+    try {
+        const data = await fetch(url);
+        const blob = await data.blob();
+        await navigator.clipboard.write([
+            new ClipboardItem({
+                [blob.type]: blob,
+            }),
+        ]);
+    } catch (err) {
+        console.error(err.name, err.message);
+    }
+}
+
+
+/**
  * When DOM is loaded we add function logic for sidebar navigation
  */
 window.getWindowWidth = function () {

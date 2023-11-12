@@ -3,6 +3,7 @@
 namespace App\Helpers;
 
 use App\Enums\DurationMetricEnum;
+use App\Enums\WebConfigEnum;
 use Carbon\Carbon;
 use Carbon\CarbonInterval;
 use Illuminate\Support\Facades\Config;
@@ -38,13 +39,13 @@ class Helper
         return floatval($int . '.' . $decimal);
     }
 
-    public static function NumberFormat($number, $decimal = 0)
+    public static function NumberFormat($number, $decimal = 0): string
     {
         return number_format(
             $number,
             $decimal,
-            Config::get('promptforge.number_and_currencydecimal_separator'),
-            Config::get('promptforge.number_and_currencythousands_separator')
+            WebConfig::String(WebConfigEnum::NumberDecimalSeparator),
+            WebConfig::String(WebConfigEnum::NumberThousandSeparator)
         );
     }
 }

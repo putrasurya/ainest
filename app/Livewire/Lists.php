@@ -9,14 +9,15 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class Lists extends Component
 {
-    public Collection $prompts;
-    public Tags $tags;
+    use WithPagination;
 
+    public Tags $tags;
     public string $title;
-    public string $filter = 'newest';
+    public string $filter = 'latest_used';
 
     // route param
     public ?string $tag = '';
@@ -26,18 +27,11 @@ class Lists extends Component
     {
         $this->define_tag_if_possible();
         $this->define_route_name();
-        $this->define_lists_and_title();
+        $this->define_title();
     }
 
-    public function define_lists_and_title(): void
+    public function define_title(): void
     {
-        $this->prompts =  [
-            'lists.my' => fn () => Auth::user()->prompts()->filter($this->filter)->get(),
-            'lists.favorite' => fn () => Auth::user()->favorites()->filter($this->filter)->get(),
-            'lists.explore' => fn () => Prompt::filter($this->filter)->get(),
-            'lists.explore.tags' => fn () => Tags::which($this->tag)->firstOrFail()->prompts()->filter($this->filter)->get(),
-        ][ $this->route_name ]();
-
         $this->title = [
             'lists.my' => 'My AI',
             'lists.favorite' => 'Favorite AI',
@@ -74,6 +68,13 @@ class Lists extends Component
     #[Layout('layouts.app')]
     public function render()
     {
-        return view('livewire.lists');
+        return view('livewire.lists', [
+            'prompts' => [
+                'lists.my' => fn () => Auth::user()->prompts()->filter($this->filter)->paginate(42),
+                'lists.favorite' => fn () => Auth::user()->favorites()->filter($this->filter)->paginate(42),
+                'lists.explore' => fn () => Prompt::includeFeatured()->filter($this->filter)->paginate(42),
+                'lists.explore.tags' => fn () => Tags::which($this->tag)->firstOrFail()->prompts()->includeFeatured()->filter($this->filter)->paginate(42),
+            ][ $this->route_name ]()
+        ]);
     }
 }

@@ -10,10 +10,10 @@
             <div id="brand">
                 <a wire:navigate href="{{ route('lists.explore') }}">
                     <figure class="logo-desktop">
-                        <x-application-mark />
+                        <x-application-logo-desktop />
                     </figure>
                     <figure class="logo-mobile">
-                        <x-application-logo />
+                        <x-application-logo-mobile />
                     </figure>
                 </a>
             </div>
@@ -105,6 +105,13 @@
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -2 24 24" width="24" fill="currentColor"><path d="M5 18v2H3v-2H0V0h11a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5zM3 2H2v14h1V2zm2 0v14h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1H5zm1 2h5v2H6V4zm0 3h5v2H6V7z"></path></svg>
                         <span>Workbook</span>
                     </a>
+                    <a
+                        wire:navigate
+                        href="{{ route('gallery') }}"
+                        class="{{ Route::is('gallery') ? 'is_active' : '' }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="24" fill="currentColor"><path d="M2 8v10h12V8H2zm2-2V2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2v4a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2zm2 0h8a2 2 0 0 1 2 2v4h2V2H6v4zm0 9a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-2a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"></path><path d="M7 6a3 3 0 1 1 6 0h-2a1 1 0 0 0-2 0H7zm1.864 13.518l2.725-4.672a1 1 0 0 1 1.6-.174l1.087 1.184 1.473-1.354-1.088-1.183a3 3 0 0 0-4.8.52L7.136 18.51l1.728 1.007zm6.512-12.969a2.994 2.994 0 0 1 3.285.77l1.088 1.183-1.473 1.354-1.087-1.184A1 1 0 0 0 16 8.457V8c0-.571-.24-1.087-.624-1.451z"></path></svg>
+                        <span>Gallery</span>
+                    </a>
                 </nav>
             </div>
 
@@ -117,7 +124,7 @@
                 <nav>
                     @foreach ($saved_tags as $tags)
                         <a
-                            wire:key="{{ $tags->id }}"
+                            wire:key="saved-tag-{{ $tags->id }}"
                             wire:navigate
                             href="{{ route('lists.explore.tags', ['tag' => $tags->tag]) }}"
                             class="{{ Route::isWith('lists.explore.tags', $tags->tag) ? 'is_active' : '' }}">

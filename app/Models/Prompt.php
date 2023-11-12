@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\AiTypeEnum;
 use App\Models\Scopes\OrderByLatestScope;
 use App\Models\Traits\HasDateFormat;
 use Illuminate\Database\Eloquent\Builder;
@@ -23,13 +24,21 @@ class Prompt extends Model
         'title',
         'description',
         'prompt',
+        'ai_type',
         'input_name',
         'input_label',
+        'input_type',
+        'input_options',
+        'is_featured'
     ];
 
     protected $casts = [
+        'ai_type' => AiTypeEnum::class,
         'input_name' => 'array',
         'input_label' => 'array',
+        'input_type' => 'array',
+        'input_options' => 'array',
+        'is_featured' => 'bool'
     ];
 
     protected $with = [
@@ -146,5 +155,10 @@ class Prompt extends Model
                 ->orderBy('prompt_metrics.total_favorite', 'desc'),
 
         ][ $filter ]();
+    }
+
+    public function scopeIncludeFeatured(Builder $query)
+    {
+        return $query->orderBy('is_featured', 'desc');
     }
 }

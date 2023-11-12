@@ -1,4 +1,15 @@
-<div class="flex flex-col flex-wrap rounded-2xl relative bg-white dark:bg-main-900 {{ $detail ? 'p-3' : 'hover:ring-accent-500 hover:ring-2' }} {{ $class }}">
+<div class="flex overflow-hidden flex-col flex-wrap rounded-2xl relative bg-white dark:bg-main-900 {{ $detail ? 'p-3' : 'hover:ring-accent-500 hover:ring-2' }} {{ $class }}">
+    <div class="flex gap-2">
+        @if (true === $prompt->is_featured)
+            <span class="uppercase mt-2 py-1 px-3 top-0 left-2 text-xs relative inline text-center text-accent-500 bg-main-100 dark:bg-main-950 rounded-xl">
+                featured
+            </span>
+        @endif
+
+        <span class="uppercase mt-2 py-1 px-3 top-0 left-2 text-xs relative inline text-center text-accent-500 bg-main-100 dark:bg-main-950 rounded-xl">
+            {{ $prompt->ai_type }}
+        </span>
+    </div>
 
     <section class="self-start flex flex-col w-full">
         <div class="flex justify-between items-center px-3 pt-3 self-start w-full">
@@ -47,7 +58,7 @@
 
     @if (!$detail)
         <a wire:navigate href="{{ route('prompt.page', ['id' => $prompt->id]) }}" class="px-3 py-2 w-full group grow flex flex-col justify-between sm:h-[8rem]">
-            <h4 class="mt-0 leading-5 text-main-600 dark:text-main-400 font-medium group-hover:text-accent-400 dark:group-hover:text-accent-600">
+            <h4 class="mt-1 leading-5 text-main-600 dark:text-main-400 font-medium group-hover:text-accent-400 dark:group-hover:text-accent-600">
                 <p class="line-clamp-3">{{ $prompt->title }}</p>
             </h4>
 
@@ -89,7 +100,7 @@
         @if ($detail)
             <div class="px-3 pb-3 flex flex-col mt-2">
                 @foreach ($prompt->tags as $tag)
-                    <a wire:navigate href="{{ route('lists.explore.tags', ['tag' => $tag->tag]) }}" class="text-main-400 dark:text-main-600 hover:text-accent-500">#{{ $tag->tag }}</a>
+                    <a wire:key="card-tag-{{ $tag->tag }}" wire:navigate href="{{ route('lists.explore.tags', ['tag' => $tag->tag]) }}" class="text-main-400 dark:text-main-600 hover:text-accent-500">#{{ $tag->tag }}</a>
                 @endforeach
             </div>
         @endif
@@ -111,5 +122,15 @@
             height: 1rem;
         }
     </style>
+
+    @if ($detail && Auth::user()->is_admin())
+        <div class="my-3 py-1 px-3">
+            @if (true === $prompt->is_featured)
+                <x-button wire:click="unset_feature_ai">Unset from Feature AI</x-button>
+            @else
+                <x-button wire:click="set_feature_ai">Set as Feature AI</x-button>
+            @endif
+        </div>
+    @endif
 </div>
 

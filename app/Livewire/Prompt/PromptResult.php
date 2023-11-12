@@ -16,10 +16,15 @@ class PromptResult extends Component
 
     // internal usage
     public string $result_content;
+    public bool $is_saved = false;
 
     // save to workbook prop
     public bool $workbook_form_dialog = false;
     public string $workbook_title = '';
+
+    // save to gallery prop
+    public bool $gallery_form_dialog = false;
+    public string $image_name = '';
 
     public function mount(): void
     {
@@ -31,6 +36,11 @@ class PromptResult extends Component
     public function show_workbook_form_dialog(): void
     {
         $this->workbook_form_dialog = true;
+    }
+
+    public function show_gallery_form_dialog(): void
+    {
+        $this->gallery_form_dialog = true;
     }
 
     public function save_to_workbook(): void
@@ -51,6 +61,29 @@ class PromptResult extends Component
         $workbook->save();
 
         $this->reset('workbook_title', 'workbook_form_dialog');
+        $this->is_saved = true;
+    }
+
+    public function save_to_gallery(): void
+    {
+        $validate = Validator::make(['name' => $this->image_name], ['name' => 'required|max:200']);
+
+        if ($validate->fails()) {
+            $this->setErrorBag($validate->errors());
+            return;
+        }
+
+        $image = new Models\Gallery();
+        $image->name = $this->image_name;
+        $image->url = $this->result->result;
+        $image->size = $this->result->image_dimension;
+        $image->user_id = auth()->id();
+        $image->prompt_id = $this->prompt->id;
+
+        $image->save();
+
+        $this->reset('image_name', 'gallery_form_dialog');
+        $this->is_saved = true;
     }
 
     public function render()

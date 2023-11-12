@@ -19,6 +19,8 @@ class PromptResult extends Model
     protected $fillable = [
         'gpt_model',
         'result',
+        'image_dimension',
+        'messages',
         'total_words',
         'total_tokens',
         'tokens_prompt',
@@ -30,7 +32,8 @@ class PromptResult extends Model
     ];
 
     protected $casts = [
-        'user_input_log' => 'array'
+        'user_input_log' => 'array',
+        'messages' => 'array'
     ];
 
     protected $dispatchesEvents = [

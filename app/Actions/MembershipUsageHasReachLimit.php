@@ -2,12 +2,14 @@
 
 namespace App\Actions;
 
+use App\Enums\WebConfigEnum;
+use App\Helpers\WebConfig;
 use App\Models\User;
 use Illuminate\Support\Facades\Config;
 
 class MembershipUsageHasReachLimit
 {
-    public function __invoke(User $user)
+    public function __invoke(User $user): bool
     {
         $membership = $user->membership;
 
@@ -15,8 +17,8 @@ class MembershipUsageHasReachLimit
 
         $plan = $user->membership->plan;
 
-        $is_quota_word_active = Config::get('promptforge.membership.quota_word_limit');
-        $is_quota_token_active = Config::get('promptforge.membership.quota_token_limit');
+        $is_quota_word_active = WebConfig::Boolean(WebConfigEnum::MembershipQuotaWordLimitEnabled);
+        $is_quota_token_active = WebConfig::Boolean(WebConfigEnum::MembershipQuotaTokenLimitEnabled);
 
         $words_reach_limit = $membership->words_used >= $plan->words_quota;
         $tokens_reach_limit = $membership->tokens_used >= $plan->tokens_quota;

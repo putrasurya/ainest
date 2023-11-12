@@ -22,8 +22,25 @@ return [
         'quota_token_limit_visibility' => true
     ],
 
-    'theme' => [
+    'app' => [
         'main_color' => 'slate',
-        'accent_color' => 'cyan'
+        'accent_color' => 'cyan',
+        'desktop_logo_light' => '/images/desktop_light.svg',
+        'desktop_logo_dark' => '/images/desktop_dark.svg',
+        'mobile_logo_light' => '/images/mobile_light.svg',
+        'mobile_logo_dark' => '/images/mobile_dark.svg',
+        'auth_background_image' => '/images/auth_background.jpg'
+    ],
+
+    'openai' => [
+        'api_token' => 'REMOVED_OPENAI_KEY',
+        'organization' => '',
+        'timeout' => 60,
+        'text_model' => 'gpt-4',
+        'chat_model' => 'gpt-3.5-turbo',
+        'image_model' => 'dall-e',
+        'image_token_256x256' => 7000,
+        'image_token_512x512' => 12000,
+        'image_token_1024x1024' => 17000
     ]
 ];

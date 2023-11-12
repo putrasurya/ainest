@@ -28,7 +28,7 @@
                 </x-slot:header>
 
                 @foreach($plans as $plan)
-                    <x-table-row cols="12" href="{{ route('admin.pricing.edit', ['plan_id' => $plan->id]) }}">
+                    <x-table-row wire:key="pricing-plan-{{ $plan->id }}" cols="12" href="{{ route('admin.pricing.edit', ['plan_id' => $plan->id]) }}">
                         <div class="px-2 col-span-2 truncate group-hover:text-accent-500">
                             <p class="text-accent-500">{{ $plan->name }}</p>
                         </div>

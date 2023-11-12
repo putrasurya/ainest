@@ -4,7 +4,9 @@ namespace App\Models;
 
 use App\Actions\CanPurchasePlan;
 use App\Enums\DurationMetricEnum;
+use App\Enums\WebConfigEnum;
 use App\Helpers\Helper;
+use App\Helpers\WebConfig;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -54,13 +56,13 @@ class MembershipPlan extends Model
 
     public function priceOriginFormatted(): Attribute
     {
-        $decimal_separator = Config::get('promptforge.number_and_currency.decimal_separator');
+        $decimal_separator = WebConfig::String(WebConfigEnum::NumberDecimalSeparator);
         return Attribute::get(fn () => $this->currency_symbol.Helper::NumberFormat($this->price).$decimal_separator.$this->price_decimal);
     }
 
     public function priceDiscountFormatted(): Attribute
     {
-        $decimal_separator = Config::get('promptforge.number_and_currency.decimal_separator');
+        $decimal_separator = WebConfig::String(WebConfigEnum::NumberDecimalSeparator);
         return Attribute::get(fn () => $this->currency_symbol.Helper::NumberFormat($this->discount_price).$decimal_separator.($this->discount_price_decimal ?? 0));
     }
 

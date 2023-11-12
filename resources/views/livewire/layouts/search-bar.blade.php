@@ -12,7 +12,7 @@
 
                     <nav class="flex flex-col gap-2 text-main-500">
                         @foreach ($search_tags as $tag)
-                            <a wire:navigate href="{{ route('lists.explore.tags', ['tag' => $tag->tag]) }}" class="flex gap-1 items-center hover:text-accent-500 hover:font-medium">
+                            <a wire:key="search-tag-{{ $tag->tag }}" wire:navigate href="{{ route('lists.explore.tags', ['tag' => $tag->tag]) }}" class="flex gap-1 items-center hover:text-accent-500 hover:font-medium">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 24 24" width="24" fill="currentColor"><path d="M6 6v2h2V6H6zm0-2h2V1a1 1 0 1 1 2 0v3h3a1 1 0 0 1 0 2h-3v2h3a1 1 0 0 1 0 2h-3v3a1 1 0 0 1-2 0v-3H6v3a1 1 0 0 1-2 0v-3H1a1 1 0 1 1 0-2h3V6H1a1 1 0 1 1 0-2h3V1a1 1 0 1 1 2 0v3z"></path></svg>
                                 {{ $tag->tag }}
                             </a>
@@ -31,7 +31,7 @@
 
                     <nav class="flex flex-col gap-2 text-main-500">
                         @foreach ($search_prompts as $prompt)
-                            <a wire:navigate href="{{ route('prompt.page', ['id' => $prompt->id]) }}" class="flex gap-1 items-center hover:text-accent-500 hover:font-medium">
+                            <a wire:key="search-prompt-{{ $prompt->id }}" wire:navigate href="{{ route('prompt.page', ['id' => $prompt->id]) }}" class="flex gap-1 items-center hover:text-accent-500 hover:font-medium">
                                 {{ $prompt->title }}
                             </a>
                         @endforeach

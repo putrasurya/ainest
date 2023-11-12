@@ -3,12 +3,12 @@
         <div class="flex items-end justify-between">
             <div class="hidden sm:block">
                 <x-mixed.page-title>
-                    {{ __('Using Prompt') }}
+                    {{ __('Using AI') }}
                 </x-mixed.page-title>
             </div>
 
             <nav class="flex justify-between sm:justify-start w-full sm:w-auto sm:gap-8">
-                <a wire:navigate href="{{ route('prompt.page', ['id' => $prompt->id]) }}" class="{{ $is_page_index ? 'border-b-4 border-accent-500' : 'text-main-500' }} truncate">Use Prompt</a>
+                <a wire:navigate href="{{ route('prompt.page', ['id' => $prompt->id]) }}" class="{{ $is_page_index ? 'border-b-4 border-accent-500' : 'text-main-500' }} truncate">Use AI</a>
                 <a wire:navigate href="{{ route('prompt.page.history', ['id' => $prompt->id]) }}" class="{{ $is_page_history || $is_page_result ? 'border-b-4 border-accent-500' : 'text-main-500' }} truncate">History</a>
                 <a wire:navigate href="{{ route('prompt.page.discussion', ['id' => $prompt->id]) }}" class="{{ $is_page_discussion ? 'border-b-4 border-accent-500' : 'text-main-500' }} truncate">Discussion</a>
             </nav>

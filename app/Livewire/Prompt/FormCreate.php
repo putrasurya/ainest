@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Prompt;
 
+use App\Enums\AiTypeEnum;
 use App\Livewire\Forms\PromptEditorForm;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Rule;
@@ -11,6 +12,12 @@ class FormCreate extends Component
 {
     public PromptEditorForm $form;
     public string $title = 'Create AI';
+    public AiTypeEnum $ai_type = AiTypeEnum::Text;
+
+    public function set_ai_type(string $ai_type)
+    {
+        $this->ai_type = AiTypeEnum::from($ai_type);
+    }
 
     public function add_input(): void
     {
@@ -24,7 +31,10 @@ class FormCreate extends Component
 
     public function save(): void
     {
+        $this->form->ai_type = $this->ai_type;
         $prompt = $this->form->store();
+        session()->flash('flash.bannerStyle', 'success');
+        session()->flash('flash.banner', 'AI has been created and published successfully');
         $this->redirect(route('prompt.update', ['id' => $prompt->id]), navigate: true);
     }
 
