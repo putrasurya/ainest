@@ -1,5 +1,11 @@
 <div class="flex overflow-hidden flex-col flex-wrap rounded-2xl relative bg-white dark:bg-main-900 {{ $detail ? 'p-3' : 'hover:ring-accent-500 hover:ring-2' }} {{ $class }}">
     <div class="flex gap-2">
+        @if (true === $prompt->is_private)
+            <span class="uppercase mt-2 py-1 px-3 top-0 left-2 text-xs relative inline text-center text-accent-500 bg-main-100 dark:bg-main-950 rounded-xl">
+                private
+            </span>
+        @endif
+
         @if (true === $prompt->is_featured)
             <span class="uppercase mt-2 py-1 px-3 top-0 left-2 text-xs relative inline text-center text-accent-500 bg-main-100 dark:bg-main-950 rounded-xl">
                 featured
