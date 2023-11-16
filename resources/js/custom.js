@@ -133,7 +133,7 @@ window.getWindowWidth = function () {
 
 window.sideNavigationInit = function () {
     const body = document.querySelector('body');
-    const maximizeButton = document.querySelector("#promptforge-side-navigation .control-button");
+    const maximizeButton = document.querySelector("#ainest-side-navigation .control-button");
 
     // Add click event listener to the button
     maximizeButton.addEventListener("click", function () {

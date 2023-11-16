@@ -44,7 +44,7 @@ test("user favorite prompts page should show placeholder when there is no prompt
     $user = User::factory()->create();
 
     // assert
-    $this->actingAs($user)->get('/explore/tags/promptforge')->assertSeeText('No Data');
+    $this->actingAs($user)->get('/explore/tags/ainest')->assertSeeText('No Data');
 });
 
 
@@ -120,7 +120,7 @@ test("user favorite prompts page should show prompts list when there prompts ava
 test("by default it is sorted by the newest", function () {
     // assign
     $user = User::factory()->create();
-    $tag = Tags::create(['tag' => 'promptforge']);
+    $tag = Tags::create(['tag' => 'ainest']);
     $prompt1 = Prompt::factory()->create(['user_id' => $user->id]);
     $prompt2 = Prompt::factory()->create(['user_id' => $user->id]);
     $prompt3 = Prompt::factory()->create(['user_id' => $user->id]);
@@ -150,13 +150,13 @@ test("by default it is sorted by the newest", function () {
     $this->actingAs($user)->get('/my')->assertSeeTextInOrder($should_see_in_order);
     $this->actingAs($user)->get('/favorite')->assertSeeTextInOrder($should_see_in_order);
     $this->actingAs($user)->get('/explore')->assertSeeTextInOrder($should_see_in_order);
-    $this->actingAs($user)->get('/explore/tags/promptforge')->assertSeeTextInOrder($should_see_in_order);
+    $this->actingAs($user)->get('/explore/tags/ainest')->assertSeeTextInOrder($should_see_in_order);
 });
 
 test("sorting by the latest used", function () {
     // assign
     $user = User::factory()->create();
-    $tag = Tags::create(['tag' => 'promptforge']);
+    $tag = Tags::create(['tag' => 'ainest']);
     $prompt1 = Prompt::factory()->create(['user_id' => $user->id]);
     $prompt2 = Prompt::factory()->create(['user_id' => $user->id]);
     $prompt3 = Prompt::factory()->create(['user_id' => $user->id]);
@@ -191,13 +191,13 @@ test("sorting by the latest used", function () {
     Livewire::actingAs($user)->test(Lists::class, ['route_name' => 'lists.my', 'filter' => 'latest_used'])->assertSeeTextInOrder($should_see_in_order);
     Livewire::actingAs($user)->test(Lists::class, ['route_name' => 'lists.explore', 'filter' => 'latest_used'])->assertSeeTextInOrder($should_see_in_order);
     Livewire::actingAs($user)->test(Lists::class, ['route_name' => 'lists.favorite', 'filter' => 'latest_used'])->assertSeeTextInOrder($should_see_in_order);
-    Livewire::actingAs($user)->test(Lists::class, ['route_name' => 'lists.explore.tags', 'filter' => 'latest_used', 'tag' => 'promptforge'])->assertSeeTextInOrder($should_see_in_order);
+    Livewire::actingAs($user)->test(Lists::class, ['route_name' => 'lists.explore.tags', 'filter' => 'latest_used', 'tag' => 'ainest'])->assertSeeTextInOrder($should_see_in_order);
 });
 
 test("sorting by the most favorite", function () {
     // assign
     $user = User::factory()->create();
-    $tag = Tags::create(['tag' => 'promptforge']);
+    $tag = Tags::create(['tag' => 'ainest']);
     $prompt1 = Prompt::factory()->create(['user_id' => $user->id]);
     $prompt2 = Prompt::factory()->create(['user_id' => $user->id]);
     $prompt3 = Prompt::factory()->create(['user_id' => $user->id]);
@@ -232,7 +232,7 @@ test("sorting by the most favorite", function () {
     Livewire::actingAs($user)->test(Lists::class, ['route_name' => 'lists.my', 'filter' => 'most_favorite'])->assertSeeTextInOrder($should_see_in_order);
     Livewire::actingAs($user)->test(Lists::class, ['route_name' => 'lists.explore', 'filter' => 'most_favorite'])->assertSeeTextInOrder($should_see_in_order);
     Livewire::actingAs($user)->test(Lists::class, ['route_name' => 'lists.favorite', 'filter' => 'most_favorite'])->assertSeeTextInOrder($should_see_in_order);
-    Livewire::actingAs($user)->test(Lists::class, ['route_name' => 'lists.explore.tags', 'filter' => 'most_favorite', 'tag' => 'promptforge'])->assertSeeTextInOrder($should_see_in_order);
+    Livewire::actingAs($user)->test(Lists::class, ['route_name' => 'lists.explore.tags', 'filter' => 'most_favorite', 'tag' => 'ainest'])->assertSeeTextInOrder($should_see_in_order);
 });
 
 /**
