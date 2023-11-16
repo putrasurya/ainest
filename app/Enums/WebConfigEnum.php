@@ -32,6 +32,8 @@ enum WebConfigEnum {
     #[ConfigRetrieval(path: 'promptforge.number_and_currency.thousands_separator')]
     case NumberThousandSeparator;
 
+    #[ConfigRetrieval(path: 'promptforge.app.prefix')]
+    case AppPrefix;
     #[ConfigRetrieval(path: 'promptforge.app.main_color')]
     case AppMainColor;
     #[ConfigRetrieval(path: 'promptforge.app.accent_color')]
@@ -46,6 +48,10 @@ enum WebConfigEnum {
     case AppMobileLogoDark;
     #[ConfigRetrieval(path: 'promptforge.app.auth_background_image')]
     case AppAuthBackgroundImage;
+    #[ConfigRetrieval(path: 'promptforge.app.landing_page.use_login_page')]
+    case AppLandingPageIsLoginPage;
+    #[ConfigRetrieval(path: 'promptforge.app.landing_page.custom_landing_page_path')]
+    case AppLandingPageCustomFilePath;
 
     #[ConfigRetrieval(path: 'promptforge.openai.api_token')]
     case OpenAiApiToken;

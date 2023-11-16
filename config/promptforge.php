@@ -23,13 +23,18 @@ return [
     ],
 
     'app' => [
+        'prefix' => '',
         'main_color' => 'slate',
         'accent_color' => 'cyan',
         'desktop_logo_light' => '/images/desktop_light.svg',
         'desktop_logo_dark' => '/images/desktop_dark.svg',
         'mobile_logo_light' => '/images/mobile_light.svg',
         'mobile_logo_dark' => '/images/mobile_dark.svg',
-        'auth_background_image' => '/images/auth_background.jpg'
+        'auth_background_image' => '/images/auth_background.jpg',
+        'landing_page' => [
+            'use_login_page' => true,
+            'custom_landing_page_path' => 'frontpage.welcome'
+        ]
     ],
 
     'openai' => [
