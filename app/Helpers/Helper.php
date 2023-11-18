@@ -6,7 +6,9 @@ use App\Enums\DurationMetricEnum;
 use App\Enums\WebConfigEnum;
 use Carbon\Carbon;
 use Carbon\CarbonInterval;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\DB;
 
 class Helper
 {
@@ -47,5 +49,64 @@ class Helper
             WebConfig::String(WebConfigEnum::NumberDecimalSeparator),
             WebConfig::String(WebConfigEnum::NumberThousandSeparator)
         );
+    }
+
+    /**
+     * @throws \Exception
+     */
+    public static function TestDBConnection(string $host, string $port, string $schema, string $user, string $pass): string
+    {
+        try {
+            // Temporarily set the database configuration
+            config([
+                'database.connections.temp' => [
+                    'driver' => 'mysql',
+                    'host' => $host,
+                    'port' => $port,
+                    'database' => $schema,
+                    'username' => $user,
+                    'password' => $pass,
+                    'charset' => 'utf8mb4',
+                    'collation' => 'utf8mb4_unicode_ci',
+                    'prefix' => '',
+                    'strict' => true,
+                ],
+            ]);
+
+            // Use the temporary configuration to test the connection
+            DB::connection('temp')->getPdo();
+
+            return "The database connection was successful";
+        } catch (\Exception $e) {
+            throw new \Exception("Could not connect to the database. Error: " . $e->getMessage());
+        } finally {
+            // Reset the configuration to the original state
+            config([
+                'database.connections.temp' => null,
+            ]);
+        }
+    }
+
+    public static function ModifyEnvFile($key, $value): void
+    {
+        if (str_contains($value, ' ')) {
+            $value = '"'.addslashes($value).'"';
+        }
+
+        $envPath = base_path('.env');
+
+        // Read the content of the .env file
+        $content = file_get_contents($envPath);
+
+        if (str_contains($content, "{$key}=")) {
+            // If the key exists, replace its value
+            $content = preg_replace("/{$key}=.*/", "{$key}={$value}", $content);
+        } else {
+            // If the key doesn't exist, add a new key-value pair
+            $content .= "\n{$key}={$value}\n";
+        }
+
+        // Write the modified content back to the .env file
+        file_put_contents($envPath, $content);
     }
 }

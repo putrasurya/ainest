@@ -23,9 +23,9 @@ use App\Livewire\User\Profile;
 use App\Livewire\Workbook\Workbook;
 use Illuminate\Support\Facades\Route;
 
-class DefineRoutes
+class AiNest
 {
-    public static function Apply(): void
+    public static function DefineRoutes(): void
     {
         $prefix = WebConfig::String(WebConfigEnum::AppPrefix);
         $landing_page_is_login_page = WebConfig::Boolean(WebConfigEnum::AppLandingPageIsLoginPage);
@@ -33,7 +33,7 @@ class DefineRoutes
 
         if ($prefix !== '') $prefix = "/$prefix";
 
-        Route::get($prefix.'/', function () use ($prefix, $landing_page_is_login_page, $landing_page_custom_path) {
+        Route::get($prefix . '/', function () use ($prefix, $landing_page_is_login_page, $landing_page_custom_path) {
             if ($landing_page_is_login_page) return redirect("$prefix/login");
             return view($landing_page_custom_path);
         })->name('root');

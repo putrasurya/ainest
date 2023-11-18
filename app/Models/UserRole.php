@@ -11,7 +11,7 @@ class UserRole extends Model
     use SoftDeletes, HasFactory;
 
     protected $fillable = [
-        'role',
+        'role_id',
         'user_id'
     ];
 }
