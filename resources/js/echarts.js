@@ -2,7 +2,7 @@ import * as echarts from 'echarts/core';
 import { LineChart } from 'echarts/charts';
 import { BarChart } from 'echarts/charts';
 import { SVGRenderer } from 'echarts/renderers';
-import { GridComponent } from "echarts/components";
+import { GridComponent, TooltipComponent } from "echarts/components";
 import { UniversalTransition } from "echarts/features";
 
 echarts.use([
@@ -10,7 +10,8 @@ echarts.use([
     BarChart,
     SVGRenderer,
     GridComponent,
-    UniversalTransition
+    TooltipComponent,
+    UniversalTransition,
 ]);
 
 window.GenericEcharts = function (target, options) {
@@ -26,6 +27,9 @@ window.GenericEcharts = function (target, options) {
             backgroundColor: '#ff0000',
             borderColor: '#ff0000',
             borderWidth: 5
+        },
+        tooltip: {
+            show: true
         },
         ...(JSON.parse(window.atob(options)))
     };
