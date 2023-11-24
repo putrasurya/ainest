@@ -1,5 +1,11 @@
 <div class="flex overflow-hidden flex-col flex-wrap rounded-2xl relative bg-white dark:bg-main-900 {{ $detail ? 'p-3' : 'hover:ring-accent-500 hover:ring-2' }} {{ $class }}">
     <div class="flex gap-2">
+        @if (true === $prompt->is_private)
+            <span class="uppercase mt-2 py-1 px-3 top-0 left-2 text-xs relative inline text-center text-accent-500 bg-main-100 dark:bg-main-950 rounded-xl">
+                private
+            </span>
+        @endif
+
         @if (true === $prompt->is_featured)
             <span class="uppercase mt-2 py-1 px-3 top-0 left-2 text-xs relative inline text-center text-accent-500 bg-main-100 dark:bg-main-950 rounded-xl">
                 featured
@@ -30,7 +36,7 @@
             @if (!$detail)
                 <div class="flex justify-between w-full items-start">
                     <a wire:navigate href="{{ route('user.profile', ['username' => $prompt->author->username]) }}" class="flex gap-2 items-center group flex-grow">
-                        <figure class="rounded-full overflow-hidden inline-block h-7 w-7"><img alt="profile photo" class="w-full" src="{{ $prompt->author->profile_photo_url }}" /></figure>
+                        <figure class="rounded-full overflow-hidden inline-block h-7 w-7"><img alt="profile photo" class="w-full h-full object-cover" src="{{ $prompt->author->profile_photo_url }}" /></figure>
                         <span class="text-sm text-main-400 dark:text-main-600 group-hover:text-accent-400 dark:group-hover:text-accent-600 group-hover:font-medium">{{ $prompt->author->username }}</span>
                     </a>
 
@@ -58,7 +64,7 @@
 
     @if (!$detail)
         <a wire:navigate href="{{ route('prompt.page', ['id' => $prompt->id]) }}" class="px-3 py-2 w-full group grow flex flex-col justify-between sm:h-[8rem]">
-            <h4 class="mt-1 leading-5 text-main-600 dark:text-main-400 font-medium group-hover:text-accent-400 dark:group-hover:text-accent-600">
+            <h4 class="mt-1 leading-5 text-main-600 dark:text-main-400 font-medium group-hover:text-accent-600 dark:group-hover:text-accent-500">
                 <p class="line-clamp-3">{{ $prompt->title }}</p>
             </h4>
 

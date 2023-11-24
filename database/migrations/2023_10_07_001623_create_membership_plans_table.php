@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration {
@@ -38,20 +39,6 @@ return new class extends Migration {
             'currency' => 'USD',
             'currency_symbol' => '$',
             'can_repeat_order' => false
-        ]);
-
-        DB::table('membership_plans')->insert([
-            'name' => 'Pro',
-            'description' => 'Professional',
-            'duration_count' => 1,
-            'duration_metric' => 'month',
-            'words_quota' => 1000000,
-            'tokens_quota' => 1000000,
-            'price' => 5,
-            'currency' => 'USD',
-            'currency_symbol' => '$',
-            'can_repeat_order' => true,
-            'highlight' => true
         ]);
     }
 

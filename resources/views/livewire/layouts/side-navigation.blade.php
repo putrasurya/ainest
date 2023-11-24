@@ -1,4 +1,4 @@
-<aside id="promptforge-side-navigation" x-init="window.sideNavigationInit()">
+<aside id="ainest-side-navigation" x-init="window.sideNavigationInit()">
     <div class="wrapper">
 
         <button class="control-button" @click.throttle.150ms="$wire.toggle_navigation_state()">

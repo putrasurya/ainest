@@ -1,0 +1,275 @@
+<div>
+    <header class="flex items-center justify-between mb-9">
+        <figure>
+            <img class="h-10" src="{{ url('images/desktop_light.svg') }}" alt="AiNest Installer">
+        </figure>
+        <div class="flex gap-3">
+            @foreach ($steps as $key => $step)
+                @if ($key === $index)
+                    <a class="text-xl text-main-500 bg-main-100 rounded-full text-center w-auto px-2 pr-5 h-9 relative whitespace-nowrap flex gap-3 items-center">
+                        <span class="text-2xl text-white font-bold rounded-full w-6 h-6 bg-accent-500">{{ $key }}</span>
+                        <small>{{ $step }}</small>
+                    </a>
+                @else
+                    <a class="text-xl text-main-500 bg-main-100 rounded-full w-9 h-9 relative whitespace-nowrap flex gap-3 items-center justify-center">{{ $key }}</a>
+                @endif
+            @endforeach
+        </div>
+    </header>
+
+    <div class="p-10 bg-white rounded-2xl">
+        @if (1 === $index)
+            <header class="mb-10 -mt-2 text-xl text-main-500 flex gap-4 items-center">
+                <span class="w-4 h-4 bg-accent-500 rounded-full"></span>
+                Database
+            </header>
+            <div class="grid grid-cols-6 gap-5">
+                <div class="col-span-2">
+                    <x-label>Host</x-label>
+                    <x-input-secondary wire:model="db_host" class="w-full mt-1" />
+                    <x-input-error for="db_host" class="mt-1" />
+                </div>
+                <div class="col-span-1">
+                    <x-label>Port</x-label>
+                    <x-input-secondary wire:model="db_port" class="w-full mt-1" />
+                    <x-input-error for="db_port" class="mt-1" />
+                </div>
+                <div class="col-span-3">
+                    <x-label>Schema</x-label>
+                    <x-input-secondary wire:model="db_schema" class="w-full mt-1" />
+                    <x-input-error for="db_schema" class="mt-1" />
+                </div>
+                <div class="col-span-2">
+                    <x-label>Username</x-label>
+                    <x-input-secondary wire:model="db_username" class="w-full mt-1" />
+                    <x-input-error for="db_username" class="mt-1" />
+                </div>
+                <div class="col-span-2">
+                    <x-label>Password</x-label>
+                    <x-input-secondary wire:model="db_password" class="w-full mt-1" type="password" />
+                    <x-input-error for="db_password" class="mt-1" />
+                </div>
+                <div class="col-span-2 justify-self-start">
+                    <x-button wire:click="validate_and_test_connection" class="mt-7">Test Connection</x-button>
+                </div>
+            </div>
+        @endif
+
+        @if (2 === $index)
+            <header class="mb-10 -mt-2 text-xl text-main-500 flex gap-4 items-center">
+                <span class="w-4 h-4 bg-accent-500 rounded-full"></span>
+                Admin Account
+            </header>
+            <div class="col-span-6 grid grid-cols-2 gap-5">
+                <div class="col-span-2">
+                    <x-label>Admin Email</x-label>
+                    <x-input-secondary class="w-full mt-2" type="email" wire:model="admin_email" />
+                    <x-input-error class="mt-1" for="admin_email" />
+                </div>
+                <div class="col-span-1">
+                    <x-label>Username</x-label>
+                    <x-input-secondary class="w-full mt-2" wire:model="admin_username" />
+                    <x-input-error class="mt-1" for="admin_username" />
+                </div>
+                <div class="col-span-1">
+                    <x-label>Full Name</x-label>
+                    <x-input-secondary class="w-full mt-2" wire:model="admin_name" />
+                    <x-input-error class="mt-1" for="admin_name" />
+                </div>
+                <div class="col-span-1 sm:col-span-1">
+                    <x-label>Password</x-label>
+                    <x-input-secondary type="password" class="w-full mt-2" type="password" wire:model="password" />
+                    <x-input-error class="mt-1" for="password" />
+                </div>
+                <div class="col-span-1 sm:col-span-1">
+                    <x-label>Confirm Password</x-label>
+                    <x-input-secondary type="password" class="w-full mt-2" type="password" wire:model="password_confirmation" />
+                    <x-input-error class="mt-1" for="password_confirmation" />
+                </div>
+            </div>
+        @endif
+
+        @if (3 === $index)
+            <section>
+                <header class="mb-10 -mt-2 text-xl text-main-500 flex gap-4 items-center">
+                    <span class="w-4 h-4 bg-accent-500 rounded-full"></span>
+                    OpenAI Setup
+                </header>
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-1">
+                        <x-label>API Token</x-label>
+                        <x-input-secondary class="w-full mt-2" type="password" wire:model="openai_api_token" />
+                        <x-input-error class="mt-1" for="openai_api_token" />
+                    </div>
+                    <div class="col-span-1">
+                        <x-label>Organization</x-label>
+                        <x-input-secondary class="w-full mt-2" wire:model="openai_organization" />
+                        <x-input-error class="mt-1" for="openai_organization" />
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>Timeout</x-label>
+                        <x-input-secondary class="w-full mt-2" type="number" wire:model="openai_timeout" />
+                        <x-input-error class="mt-1" for="openai_timeout" />
+                    </div>
+                </div>
+
+                <hr class="my-10" />
+
+                <header class="mb-10 text-xl text-main-500 flex gap-4 items-center">
+                    <span class="w-4 h-4 bg-accent-500 rounded-full"></span>
+                    Model & Image Token Cost
+                </header>
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>Text Model (Content Generator)</x-label>
+                        <x-select wire:model="gpt_text_model" class="w-full mt-2">
+                            <option value="gpt-4">GPT 4</option>
+                            <option value="gpt-3.5-turbo">GPT 3.5 Turbo</option>
+                        </x-select>
+                        <x-input-error class="mt-1" for="gpt_text_model" />
+                    </div>
+                    {{--                    reserved for next version--}}
+                    {{--                    <div class="col-span-2 sm:col-span-1">--}}
+                    {{--                        <x-label>Chat Model (AI Assistant)</x-label>--}}
+                    {{--                        <x-select wire:model="gpt_chat_model" class="w-full mt-2">--}}
+                    {{--                            <option value="gpt-4">GPT 4</option>--}}
+                    {{--                            <option value="gpt-3.5-turbo">GPT 3.5 Turbo</option>--}}
+                    {{--                        </x-select>--}}
+                    {{--                        <x-input-error class="mt-1" for="gpt_chat_model" />--}}
+                    {{--                    </div>--}}
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>Token cost for image 256x256</x-label>
+                        <x-input-secondary type="number" wire:model="token_image_256x256" class="w-full mt-2" />
+                        <x-input-error class="mt-1" for="token_image_256x256" />
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>Token cost for image 512x512</x-label>
+                        <x-input-secondary type="number" wire:model="token_image_512x512" class="w-full mt-2" />
+                        <x-input-error class="mt-1" for="token_image_512x512" />
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>Token cost for image 1024x1024</x-label>
+                        <x-input-secondary type="number" wire:model="token_image_1024x1024" class="w-full mt-2" />
+                        <x-input-error class="mt-1" for="token_image_1024x1024" />
+                    </div>
+                </div>
+            </section>
+        @endif
+
+        @if (4 === $index)
+            <header class="mb-10 -mt-2 text-xl text-main-500 flex gap-4 items-center">
+                <span class="w-4 h-4 bg-accent-500 rounded-full"></span>
+                App Name & Color Schema
+            </header>
+            <div class="grid grid-cols-2 gap-5">
+                <div class="col-span-1">
+                    <x-label>App Name</x-label>
+                    <x-input-secondary wire:model="app_name" class="w-full mt-2" />
+                    <x-input-error class="mt-1" for="app_name" />
+                </div>
+                <div class="col-span-2 grid grid-cols-2 gap-5">
+                    <div class="col-span-1">
+                        <x-label for="main_color">Main Color</x-label>
+                        <x-select wire:model="main_color" class="w-full mt-2">
+                            <option value="slate">Slate</option>
+                            <option value="gray">Gray</option>
+                            <option value="zinc">Zinc</option>
+                            <option value="neutral">Neutral</option>
+                            <option value="stone">Stone</option>
+                        </x-select>
+                        <x-input-error class="mt-1" for="main_color" />
+                    </div>
+                    <div class="col-span-1">
+                        <x-label for="accent_color">Accent Color</x-label>
+                        <x-select wire:model="accent_color" class="w-full mt-2">
+                            <option value="red">Slate</option>
+                            <option value="orange">Orange</option>
+                            <option value="amber">Amber</option>
+                            <option value="yellow">Yellow</option>
+                            <option value="lime">Lime</option>
+                            <option value="green">Green</option>
+                            <option value="emerald">Emerald</option>
+                            <option value="teal">Teal</option>
+                            <option value="cyan">Cyan</option>
+                            <option value="sky">Sky</option>
+                            <option value="blue">Blue</option>
+                            <option value="indigo">Indigo</option>
+                            <option value="violet">Violet</option>
+                            <option value="purple">Purple</option>
+                            <option value="fuchsia">Fuchsia</option>
+                            <option value="pink">Pink</option>
+                            <option value="rose">Rose</option>
+                        </x-select>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-10" />
+
+            <header class="mb-10 -mt-2 text-xl text-main-500 flex gap-4 items-center">
+                <span class="w-4 h-4 bg-accent-500 rounded-full"></span>
+                Number & Currency
+            </header>
+            <div class="col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="col-span-1">
+                    <x-label>Currency Code</x-label>
+                    <x-input-secondary wire:model="currency_code" class="w-full mt-2" />
+                    <x-input-error class="mt-1" for="currency_code" />
+                </div>
+                <div class="col-span-1">
+                    <x-label>Currency Symbol</x-label>
+                    <x-input-secondary wire:model="currency_symbol" class="w-full mt-2" />
+                    <x-input-error class="mt-1" for="currency_symbol" />
+                </div>
+                <div class="col-span-1">
+                    <x-label>Thousands Separator</x-label>
+                    <x-input-secondary wire:model="thousands_separator" class="w-full mt-2" />
+                    <x-input-error class="mt-1" for="thousands_separator" />
+                </div>
+                <div class="col-span-1">
+                    <x-label>Decimal Separator</x-label>
+                    <x-input-secondary wire:model="decimal_separator" class="w-full mt-2" />
+                    <x-input-error class="mt-1" for="decimal_separator" />
+                </div>
+            </div>
+        @endif
+    </div>
+
+    @if ($box_show)
+        @if ($box_error)
+            <div class="my-8 py-3 px-5 bg-red-50 border border-red-400 text-red-800 rounded-lg">
+                {{ $box_text }}
+            </div>
+        @else
+            <div class="my-8 py-3 px-5 bg-green-50 border border-green-400 text-green-800 rounded-lg">
+                {{ $box_text }}
+            </div>
+        @endif
+    @endif
+
+    @if ($installing)
+        <div class="my-8 py-3 px-5 bg-orange-50 border border-orange-400 text-orange-800 rounded-lg">
+            <header class="w-full grow font-bold text-red-500">Do not close or refresh the browser. Installation is in progress.</header>
+            <div class="flex gap-3 mt-5">
+                <svg class="animate-spin" xmlns="http://www.w3.org/2000/svg" viewBox="-1.5 -2.5 24 24" width="18" fill="currentColor"><path d="M17.83 4.194l.42-1.377a1 1 0 1 1 1.913.585l-1.17 3.825a1 1 0 0 1-1.248.664l-3.825-1.17a1 1 0 1 1 .585-1.912l1.672.511A7.381 7.381 0 0 0 3.185 6.584l-.26.633a1 1 0 1 1-1.85-.758l.26-.633A9.381 9.381 0 0 1 17.83 4.194zM2.308 14.807l-.327 1.311a1 1 0 1 1-1.94-.484l.967-3.88a1 1 0 0 1 1.265-.716l3.828.954a1 1 0 0 1-.484 1.941l-1.786-.445a7.384 7.384 0 0 0 13.216-1.792 1 1 0 1 1 1.906.608 9.381 9.381 0 0 1-5.38 5.831 9.386 9.386 0 0 1-11.265-3.328z"></path></svg>
+                <span>{{ $installing_status }}</span>
+            </div>
+        </div>
+    @endif
+
+    @if (!$installing)
+        <footer class="flex justify-between items-center mt-8">
+            <x-button-secondary wire:click="prev" type="button" class="pr-7">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 24 24" width="24" fill="currentColor"><path d="M3.414 7.657l3.95 3.95A1 1 0 0 1 5.95 13.02L.293 7.364a.997.997 0 0 1 0-1.414L5.95.293a1 1 0 1 1 1.414 1.414l-3.95 3.95H13a1 1 0 0 1 0 2H3.414z"></path></svg>
+                Previous
+            </x-button-secondary>
+            <span wire:loading class="animate-spin">
+                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.5 -2.5 24 24" width="24" fill="currentColor"><path d="M17.83 4.194l.42-1.377a1 1 0 1 1 1.913.585l-1.17 3.825a1 1 0 0 1-1.248.664l-3.825-1.17a1 1 0 1 1 .585-1.912l1.672.511A7.381 7.381 0 0 0 3.185 6.584l-.26.633a1 1 0 1 1-1.85-.758l.26-.633A9.381 9.381 0 0 1 17.83 4.194zM2.308 14.807l-.327 1.311a1 1 0 1 1-1.94-.484l.967-3.88a1 1 0 0 1 1.265-.716l3.828.954a1 1 0 0 1-.484 1.941l-1.786-.445a7.384 7.384 0 0 0 13.216-1.792 1 1 0 1 1 1.906.608 9.381 9.381 0 0 1-5.38 5.831 9.386 9.386 0 0 1-11.265-3.328z"></path></svg>
+                </span>
+            <x-button-primary wire:click="next" type="button" class="pl-7">
+                {{ 4 === $index ? 'Start Installation' : 'Next' }}
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 24 24" width="24" fill="currentColor"><path d="M10.586 5.657l-3.95-3.95A1 1 0 0 1 8.05.293l5.657 5.657a.997.997 0 0 1 0 1.414L8.05 13.021a1 1 0 1 1-1.414-1.414l3.95-3.95H1a1 1 0 1 1 0-2h9.586z"></path></svg>
+            </x-button-primary>
+        </footer>
+    @endif
+</div>

@@ -25,6 +25,9 @@ class Settings extends Component
     public string $url_mobile_logo_dark;
     public string $url_authentication_background;
 
+    public bool $landing_page_is_login_page;
+    public string $landing_page_custom_path;
+
     #[Rule('image')]
     public $file_desktop_logo_light;
     #[Rule('image')]
@@ -62,6 +65,7 @@ class Settings extends Component
     public array $saved_states = [
         'number_and_currency' => false,
         'payment_setting' => false,
+        'landing_page' => false,
         'membership_setting' => false,
         'troubleshoot_link_storage' => false,
         'openai_setting' => false,
@@ -78,6 +82,9 @@ class Settings extends Component
         $this->url_mobile_logo_light = url(WebConfig::String(WebConfigEnum::AppMobileLogoLight));
         $this->url_mobile_logo_dark = url(WebConfig::String(WebConfigEnum::AppMobileLogoDark));
         $this->url_authentication_background = url(WebConfig::String(WebConfigEnum::AppAuthBackgroundImage));
+
+        $this->landing_page_is_login_page = WebConfig::Boolean(WebConfigEnum::AppLandingPageIsLoginPage);
+        $this->landing_page_custom_path = WebConfig::String(WebConfigEnum::AppLandingPageCustomFilePath);
 
         $this->currency_code = WebConfig::String(WebConfigEnum::CurrencyCode);
         $this->currency_symbol = WebConfig::String(WebConfigEnum::CurrencySymbol);
@@ -129,6 +136,13 @@ class Settings extends Component
             WebConfig::UpdateConfig(WebConfigEnum::AppAuthBackgroundImage, str_replace('public', 'storage', $filepath));
         }
         $this->js('window.location.reload(false)');
+    }
+
+    public function save_landing_page(): void
+    {
+        WebConfig::UpdateConfig(WebConfigEnum::AppLandingPageIsLoginPage, $this->landing_page_is_login_page);
+        WebConfig::UpdateConfig(WebConfigEnum::AppLandingPageCustomFilePath, $this->landing_page_custom_path);
+        $this->saved_states['landing_page'] = true;
     }
 
     public function save_number_and_format(): void

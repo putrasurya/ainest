@@ -60,6 +60,9 @@ class PromptEditorForm extends Form
 
     public AiTypeEnum $ai_type = AiTypeEnum::Text;
 
+    #[Rule('sometimes')]
+    public bool $is_private = false;
+
     public function add_input(): void
     {
         $this->input_name[] = '';
@@ -141,6 +144,7 @@ class PromptEditorForm extends Form
         $this->input_type = $prompt->input_type;
         $this->input_options = $prompt->input_options;
         $this->prompt_tags = $prompt->tags_string_comma;
+        $this->is_private = $prompt->is_private;
     }
 
     protected function refine_tags(): array

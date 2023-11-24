@@ -151,6 +151,36 @@
 
     <x-section-border />
 
+    <form wire:submit="save_landing_page">
+        <x-section class="mt-7 sm:mt-0" card>
+            <x-slot:title>Landing Page</x-slot:title>
+            <x-slot:description>Settings for Landing Page</x-slot:description>
+            <x-slot:form>
+                <div class="col-span-6 flex flex-col gap-5">
+                    <div>
+                        <label class="flex gap-3 items-center">
+                            <input type="checkbox" wire:model="landing_page_is_login_page">
+                            <span>Use login page as Landing page</span>
+                        </label>
+                    </div>
+                    <div>
+                        <x-label>Custom landing page blade path file</x-label>
+                        <x-input-secondary wire:model="landing_page_custom_path" class="w-full mt-2" />
+                        <x-input-error for="landing_page_custom_path" />
+                    </div>
+                </div>
+            </x-slot:form>
+            <x-slot:actions>
+                @if ($saved_states['landing_page'])
+                    <span class="text-main-500 mr-5">Saved.</span>
+                @endif
+                <x-button type="submit">Save Changes</x-button>
+            </x-slot:actions>
+        </x-section>
+    </form>
+
+    <x-section-border />
+
     <form wire:submit="save_number_and_format">
         <x-section class="mt-7 sm:mt-0" card>
             <x-slot:title>Number & Currency</x-slot:title>

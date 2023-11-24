@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\AiTypeEnum;
+use App\Models\Scopes\DoNotShowPrivateAiExceptForAdminOrCurrentUserOwnScope;
 use App\Models\Scopes\OrderByLatestScope;
 use App\Models\Traits\HasDateFormat;
 use Illuminate\Database\Eloquent\Builder;
@@ -29,7 +30,8 @@ class Prompt extends Model
         'input_label',
         'input_type',
         'input_options',
-        'is_featured'
+        'is_featured',
+        'is_private'
     ];
 
     protected $casts = [
@@ -38,7 +40,8 @@ class Prompt extends Model
         'input_label' => 'array',
         'input_type' => 'array',
         'input_options' => 'array',
-        'is_featured' => 'bool'
+        'is_featured' => 'bool',
+        'is_private' => 'bool'
     ];
 
     protected $with = [
@@ -49,6 +52,7 @@ class Prompt extends Model
 
     protected static function booted(): void
     {
+        static::addGlobalScope(new DoNotShowPrivateAiExceptForAdminOrCurrentUserOwnScope());
         static::addGlobalScope(new OrderByLatestScope());
     }
 

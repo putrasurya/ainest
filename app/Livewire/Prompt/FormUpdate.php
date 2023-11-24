@@ -5,6 +5,7 @@ namespace App\Livewire\Prompt;
 use App\Enums\AiTypeEnum;
 use App\Livewire\Forms\PromptEditorForm;
 use App\Models\Prompt;
+use App\Models\Scopes\DoNotShowPrivateAiExceptForAdminOrCurrentUserOwnScope;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Rule;
 use Livewire\Component;
