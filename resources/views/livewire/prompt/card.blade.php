@@ -22,7 +22,7 @@
             @if ($detail)
                 <div href="{{ route('user.profile', ['username' => $prompt->author->username]) }}" class="flex gap-3.5 items-center flex-grow">
                     <a wire:navigate href="{{ route('user.profile', ['username' => $prompt->author->username]) }}" class="flex gap-2 items-centerß group">
-                        <figure class="rounded-full overflow-hidden inline-block h-14 w-14"><img alt="profile photo" class="w-full" src="{{ $prompt->author->profile_photo_url }}" /></figure>
+                        <figure class="rounded-full overflow-hidden inline-block h-14 w-14"><img alt="profile photo" class="w-full h-full object-cover" src="{{ $prompt->author->profile_photo_url }}" /></figure>
                     </a>
                     <div class="flex flex-col gap-2 flex-grow">
                         <a wire:navigate href="{{ route('user.profile', ['username' => $prompt->author->username]) }}" class="flex gap-2 items-center group">
