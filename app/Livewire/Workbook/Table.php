@@ -36,7 +36,7 @@ class Table extends Component
     public function render()
     {
         return view('livewire.workbook.table', [
-            'workbooks' => Models\Workbook::where('user_id', auth()->id())->paginate(25),
+            'workbooks' => Models\Workbook::where('user_id', auth()->id())->latest()->paginate(25),
         ]);
     }
 }
