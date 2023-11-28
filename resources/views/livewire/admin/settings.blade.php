@@ -82,9 +82,9 @@
 
                     <div class="col-span-1 bg-main-100 dark:bg-main-950 py-4 px-4 rounded-xl">
                         @if ($file_desktop_logo_dark)
-                            <img class="h-14 w-full object-contain rounded-md" src="{{ $file_desktop_logo_dark->temporaryUrl() }}" alt="App desktop logo light theme">
+                            <img class="h-14 w-full object-contain rounded-md" src="{{ $file_desktop_logo_dark->temporaryUrl() }}" alt="App desktop logo dark theme">
                         @else
-                            <img class="h-14 w-full object-contain rounded-md" src="{{ $url_desktop_logo_dark }}" alt="App desktop logo light theme">
+                            <img class="h-14 w-full object-contain rounded-md" src="{{ $url_desktop_logo_dark }}" alt="App desktop logo dark theme">
                         @endif
                     </div>
 
@@ -100,9 +100,9 @@
 
                     <div class="col-span-1 bg-main-100 dark:bg-main-950 py-4 px-4 rounded-xl">
                         @if ($file_mobile_logo_light)
-                            <img class="h-14 w-full object-contain rounded-md" src="{{ $file_mobile_logo_light->temporaryUrl() }}" alt="App desktop logo light theme">
+                            <img class="h-14 w-full object-contain rounded-md" src="{{ $file_mobile_logo_light->temporaryUrl() }}" alt="App mobile logo light theme">
                         @else
-                            <img class="h-14 w-full object-contain rounded-md" src="{{ $url_mobile_logo_light }}" alt="App desktop logo light theme">
+                            <img class="h-14 w-full object-contain rounded-md" src="{{ $url_mobile_logo_light }}" alt="App mobile logo light theme">
                         @endif
                     </div>
 
@@ -118,9 +118,9 @@
 
                     <div class="col-span-1 bg-main-100 dark:bg-main-950 py-4 px-4 rounded-xl">
                         @if ($file_mobile_logo_dark)
-                            <img class="h-14 w-full object-contain rounded-md" src="{{ $file_mobile_logo_dark->temporaryUrl() }}" alt="App desktop logo light theme">
+                            <img class="h-14 w-full object-contain rounded-md" src="{{ $file_mobile_logo_dark->temporaryUrl() }}" alt="App mobile logo dark theme">
                         @else
-                            <img class="h-14 w-full object-contain rounded-md" src="{{ $url_mobile_logo_dark }}" alt="App desktop logo light theme">
+                            <img class="h-14 w-full object-contain rounded-md" src="{{ $url_mobile_logo_dark }}" alt="App mobile logo dark theme">
                         @endif
                     </div>
 
@@ -136,9 +136,9 @@
 
                     <div class="col-span-1 bg-main-100 dark:bg-main-950 py-4 px-4 rounded-xl">
                         @if ($file_authentication_background)
-                            <img class="h-52 w-full object-contain rounded-md" src="{{ $file_authentication_background->temporaryUrl() }}" alt="App desktop logo light theme">
+                            <img class="h-52 w-full object-contain rounded-md" src="{{ $file_authentication_background->temporaryUrl() }}" alt="Auth background image">
                         @else
-                            <img class="h-52 w-full object-contain rounded-md" src="{{ $url_authentication_background }}" alt="App desktop logo light theme">
+                            <img class="h-52 w-full object-contain rounded-md" src="{{ $url_authentication_background }}" alt="Auth background image">
                         @endif
                     </div>
                 </div>

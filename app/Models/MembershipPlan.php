@@ -75,12 +75,12 @@ class MembershipPlan extends Model
         return Helper::MergeNumberToFloat($this->price, $this->price_decimal);
     }
 
-    public function is_free_plan()
+    public function is_free_plan(): bool
     {
-        return $this->price === 0 && $this->price_decimal === 0;
+        return (int)$this->price === 0 && (int)$this->price_decimal === 0;
     }
 
-    public function has_discount_price()
+    public function has_discount_price(): bool
     {
         return !is_null($this->discount_price) && !is_null($this->discount_price_decimal);
     }
