@@ -45,7 +45,10 @@ class MembershipUserInvoice extends Model
 
     public function paymentDateFormatted(): Attribute
     {
-        return Attribute::get(fn () => date_format($this->payment_date, 'Y/m/d H:m'));
+        return Attribute::get(function () {
+            if (null == $this->payment_date) return '';
+            return date_format($this->payment_date, 'Y/m/d H:m');
+        });
     }
 
     public function scopePaid(): void
