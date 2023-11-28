@@ -1,7 +1,7 @@
 @props(['ai_type', 'is_update' => false])
 
 <div>
-    <x-section>
+    <x-section class="mt-7 sm:mt-0">
         <x-slot name="title">
             {{ __('AI Type') }}
         </x-slot>
