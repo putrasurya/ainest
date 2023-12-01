@@ -51,6 +51,7 @@ class Setup extends Component
     public string $token_image_1024x1024 = '17000';
 
     public string $app_name = 'AI Nest';
+    public string $app_url = '';
     public string $main_color = 'slate';
     public string $accent_color = 'cyan';
     public string $currency_code = 'USD';
@@ -113,6 +114,7 @@ class Setup extends Component
         if (4 === $this->index) {
             $validate = $this->validate([
                 'app_name' => 'required',
+                'app_url' => 'required|url',
                 'main_color' => 'required',
                 'accent_color' => 'required',
                 'currency_code' => 'required',
@@ -161,6 +163,7 @@ class Setup extends Component
     protected function saving_configuration_to_env_file(): void
     {
         Helper::ModifyEnvFile('APP_NAME', $this->app_name);
+        Helper::ModifyEnvFile('APP_URL', $this->app_url);
         Helper::ModifyEnvFile('APP_DEBUG', 'false');
         Helper::ModifyEnvFile('DB_CONNECTION', 'mysql');
         Helper::ModifyEnvFile('DB_HOST', $this->db_host);
