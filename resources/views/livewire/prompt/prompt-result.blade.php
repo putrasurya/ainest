@@ -47,14 +47,25 @@
     </header>
 
     @if ($prompt->ai_type === \App\Enums\AiTypeEnum::Text)
-        <x-editor-large wire:model="result_content" class="mt-5" id="result-editor">
-            <x-slot name="buttons">
-                <span class="hidden md:text-xs lg:text-base md:flex text-main-400 dark:text-main-600 flex items-center gap-1">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M11 9h4a1 1 0 0 1 0 2h-5a1 1 0 0 1-1-1V4a1 1 0 1 1 2 0v5zm-1 11C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path></svg>
-                    <span>{{ $result->created_at_long }}</span>
-                </span>
-            </x-slot>
-        </x-editor-large>
+        <div>
+            <x-editor-large wire:model="result_content" class="mt-5" id="result-editor">
+                <x-slot name="buttons">
+                    <span class="hidden md:text-xs lg:text-base md:flex text-main-400 dark:text-main-600 flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M11 9h4a1 1 0 0 1 0 2h-5a1 1 0 0 1-1-1V4a1 1 0 1 1 2 0v5zm-1 11C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path></svg>
+                        <span>{{ $result->created_at_long }}</span>
+                    </span>
+                </x-slot>
+            </x-editor-large>
+
+            <div class="mt-5 text-main-500 flex gap-3">
+                <figure class="text-main-400 dark:text-main-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="24" fill="currentColor"><path d="M10 20C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm0-10a1 1 0 0 1 1 1v5a1 1 0 0 1-2 0V9a1 1 0 0 1 1-1zm0-1a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"></path></svg>
+                </figure>
+                <p class="text-sm grow">
+                    Use the editor above if you wish to make a note or modify some text. Then, click 'Save to Workbook' to store the changes. Your alterations do not affect the original result, and you can revert to the history page to view the initial outcome.
+                </p>
+            </div>
+        </div>
     @endif
 
     @if ($prompt->ai_type === \App\Enums\AiTypeEnum::Image)

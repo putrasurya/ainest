@@ -33,6 +33,7 @@
                                             x-show="text.trim() !== ''"
                                             x-on:click="copyText('&lcub;&lcub; '+text+' &rcub;&rcub;'); copied=true;"
                                             x-on:blur="copied=false"
+                                            x-on:focusout="copied=false"
                                             class="flex items-center gap-2 cursor-pointer whitespace-nowrap">
                                                 <span>
                                                     &lcub;&lcub;

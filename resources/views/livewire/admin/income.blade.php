@@ -30,7 +30,7 @@
             <div x-ref="chart1" class="w-full h-64"></div>
         </div>
 
-        <div class="col-span-1 flex flex-col gap-5">
+        <div class="col-span-1 flex flex-col gap-0">
             <x-mixed.page-title>Newest Purchases</x-mixed.page-title>
 
             @if ($purchases->isEmpty())
@@ -39,32 +39,34 @@
                     <h3 class="md:text-xl mt-5 mb-8">No Data</h3>
                 </div>
             @else
-                <x-table cols="5">
-                    <x-slot:header>
-                        <span class="px-2 col-span-1">User</span>
-                        <span class="px-2 col-span-1">Token</span>
-                        <span class="px-2 col-span-1">Amount</span>
-                        <span class="px-2 col-span-1">Channel</span>
-                        <span class="px-2 col-span-1">Payment Date</span>
-                    </x-slot:header>
+                <x-scrollable>
+                    <x-table cols="5">
+                        <x-slot:header>
+                            <span class="px-2 col-span-1">User</span>
+                            <span class="px-2 col-span-1">Token</span>
+                            <span class="px-2 col-span-1">Amount</span>
+                            <span class="px-2 col-span-1">Channel</span>
+                            <span class="px-2 col-span-1">Payment Date</span>
+                        </x-slot:header>
 
-                    <x-slot:pagination>
-                        {{ $purchases->links() }}
-                    </x-slot:pagination>
+                        <x-slot:pagination>
+                            {{ $purchases->links() }}
+                        </x-slot:pagination>
 
-                    @foreach($purchases as $purchase)
-                        <x-table-row wire:key="purchase-{{ $purchase->created_at }}" cols="5">
-                            <div class="px-2 col-span-1 flex gap-3 items-center whitespace-nowrap overflow-hidden text-main-500  group-hover:text-accent-500">
-                                <figure class="rounded-full overflow-hidden w-6 h-6"><img class="w-fit" src="{{ $purchase->user->profile_photo_url }}" alt="{{ $purchase->user->name }}"></figure>
-                                {{ $purchase->user->name }}
-                            </div>
-                            <div class="px-2 col-span-1 truncate">{{ $purchase->token }} tokens</div>
-                            <div class="px-2 col-span-1 truncate">{{ $purchase->currency_symbol.\App\Helpers\Helper::NumberFormat($purchase->total_amount, 2) }}</div>
-                            <div class="px-2 col-span-1 truncate">{{ $purchase->payment_gateway }}</div>
-                            <div class="px-2 col-span-1 truncate">{{ $purchase->payment_date_formatted }}</div>
-                        </x-table-row>
-                    @endforeach
-                </x-table>
+                        @foreach($purchases as $purchase)
+                            <x-table-row wire:key="purchase-{{ $purchase->created_at }}" cols="5">
+                                <div class="px-2 col-span-1 flex gap-3 items-center whitespace-nowrap overflow-hidden text-main-500  group-hover:text-accent-500">
+                                    <figure class="rounded-full overflow-hidden w-6 h-6"><img class="w-fit" src="{{ $purchase->user->profile_photo_url }}" alt="{{ $purchase->user->name }}"></figure>
+                                    {{ $purchase->user->name }}
+                                </div>
+                                <div class="px-2 col-span-1 truncate">{{ $purchase->token }} tokens</div>
+                                <div class="px-2 col-span-1 truncate">{{ $purchase->currency_symbol.\App\Helpers\Helper::NumberFormat($purchase->total_amount, 2) }}</div>
+                                <div class="px-2 col-span-1 truncate">{{ $purchase->payment_gateway }}</div>
+                                <div class="px-2 col-span-1 truncate">{{ $purchase->payment_date_formatted }}</div>
+                            </x-table-row>
+                        @endforeach
+                    </x-table>
+                </x-scrollable>
             @endif
         </div>
     </section>

@@ -9,7 +9,7 @@
             <h3 class="text-lg sm:text-xl mt-5 mb-8">No Data</h3>
         </div>
     @else
-        <div class="flex flex-col gap-5">
+        <div class="flex flex-col gap-0">
             <section>
                 <form wire:submit="search_user">
                     <div class="inline-flex max-w-full items-center gap-3 bg-white dark:bg-main-950 pl-3 rounded-lg">
@@ -20,32 +20,36 @@
                 </form>
             </section>
 
-            <x-table cols="10">
-                <x-slot:header>
-                    <span class="px-2 col-span-2">Name</span>
-                    <span class="px-2 col-span-2">Username</span>
-                    <span class="px-2 col-span-2">Email</span>
-                    <span class="px-2 col-span-2 text-right">Role</span>
-                </x-slot:header>
+            <x-scrollable>
+                <x-table cols="10">
+                    <x-slot:header>
+                        <span class="px-2 col-span-2">Name</span>
+                        <span class="px-2 col-span-2">Username</span>
+                        <span class="px-2 col-span-2">Email</span>
+                        <span class="px-2 col-span-2 text-right">Role</span>
+                        <span class="px-2 col-span-2 text-right">Registered at</span>
+                    </x-slot:header>
 
-                <x-slot:pagination>
-                    {{ $users->links() }}
-                </x-slot:pagination>
+                    <x-slot:pagination>
+                        {{ $users->links() }}
+                    </x-slot:pagination>
 
-                @foreach($users as $user)
-                    <x-table-row wire:key="user-row-{{ $user->id }}" cols="10" href="{{ route('user.profile', ['username' => $user->username]) }}">
-                        <div class="px-2 col-span-2 flex gap-3 items-center whitespace-nowrap overflow-hidden text-main-500  group-hover:text-accent-500">
-                            <figure class="rounded-full overflow-hidden w-6 h-6"><img class="w-full h-full object-cover" src="{{ $user->profile_photo_url }}" alt="{{ $user->name }}"></figure>
-                            {{ $user->name }}
-                        </div>
-                        <div class="px-2 col-span-2 truncate group-hover:text-accent-500">{{ $user->username }}</div>
-                        <div class="px-2 col-span-2 truncate text-main-500  group-hover:text-accent-500">{{ $user->email }}</div>
-                        <div class="px-2 col-span-2 truncate text-main-500  group-hover:text-accent-500 text-right">
-                            {{ implode(',', $user->roles->map(fn ($role) => $role->role)->toArray()) }}
-                        </div>
-                    </x-table-row>
-                @endforeach
-            </x-table>
+                    @foreach($users as $user)
+                        <x-table-row wire:key="user-row-{{ $user->id }}" cols="10" href="{{ route('user.profile', ['username' => $user->username]) }}">
+                            <div class="px-2 col-span-2 flex gap-3 items-center whitespace-nowrap overflow-hidden text-main-500  group-hover:text-accent-500">
+                                <figure class="rounded-full overflow-hidden w-6 h-6"><img class="w-full h-full object-cover" src="{{ $user->profile_photo_url }}" alt="{{ $user->name }}"></figure>
+                                {{ $user->name }}
+                            </div>
+                            <div class="px-2 col-span-2 truncate group-hover:text-accent-500">{{ $user->username }}</div>
+                            <div class="px-2 col-span-2 truncate text-main-500  group-hover:text-accent-500">{{ $user->email }}</div>
+                            <div class="px-2 col-span-2 truncate text-main-500  group-hover:text-accent-500 text-right">
+                                {{ implode(',', $user->roles->map(fn ($role) => $role->role)->toArray()) }}
+                            </div>
+                            <div class="px-2 col-span-2 truncate text-main-500  group-hover:text-accent-500 text-right">{{ $user->created_at_long }}</div>
+                        </x-table-row>
+                    @endforeach
+                </x-table>
+            </x-scrollable>
         </div>
     @endif
 </div>
