@@ -389,22 +389,4 @@
             </x-slot:actions>
         </x-section>
     </form>
-
-    <x-section-border />
-
-    <x-section class="mt-7 sm:mt-0" card>
-        <x-slot:title>Link Storage</x-slot:title>
-        <x-slot:description>Troubleshoot Link Storage</x-slot:description>
-        <x-slot:form>
-            <div class="col-span-6">
-                Click the button below to troubleshoot if images are not appearing. This issue may be attributed to the storage not being linked to the public folder yet.
-                <div class="mt-3 flex gap-5 items-center">
-                    <x-button type="button" wire:click="troubleshoot_link_storage">Link Storage</x-button>
-                    @if ($saved_states['troubleshoot_link_storage'])
-                        <span class="text-main-500">Done.</span>
-                    @endif
-                </div>
-            </div>
-        </x-slot:form>
-    </x-section>
 </div>

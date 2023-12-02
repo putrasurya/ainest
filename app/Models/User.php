@@ -3,10 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use App\Actions\MembershipUsageHasReachLimit;
-use App\Models\Scopes\ActiveMembershipPlanScope;
 use App\Models\Traits\HasDateFormat;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -94,14 +91,14 @@ class User extends Authenticatable
         return $this->belongsToMany(User::class, 'user_follows', 'user_id', 'follower_id');
     }
 
-    public function membership(): HasOne
-    {
-        return $this->hasOne(MembershipUserPlan::class);
-    }
-
     public function invoices(): HasMany
     {
-        return $this->hasMany(MembershipUserInvoice::class)->orderBy('payment_date', 'desc');
+        return $this->hasMany(TokenInvoice::class)->orderBy('payment_date', 'desc');
+    }
+
+    public function token(): HasOne
+    {
+        return $this->hasOne(UserToken::class);
     }
 
     public function roles(): HasManyThrough
@@ -131,16 +128,6 @@ class User extends Authenticatable
             'user_id' => $this->id,
             'tag_id' => $tag->id
         ])->exists();
-    }
-
-    public function is_membership(): bool
-    {
-        return $this->membership()->exists();
-    }
-
-    public function is_fresh_user(): bool
-    {
-        return !$this->is_membership() && !$this->invoices()->exists();
     }
 
     public function is_admin(): bool

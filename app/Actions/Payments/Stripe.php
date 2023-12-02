@@ -5,8 +5,8 @@ namespace App\Actions\Payments;
 use App\Enums\PaymentStatusEnum;
 use App\Enums\WebConfigEnum;
 use App\Helpers\WebConfig;
-use App\Models\MembershipPlan;
-use App\Models\MembershipUserInvoice;
+use App\Models\TokenPricing;
+use App\Models\TokenInvoice;
 use App\Models\User;
 use Illuminate\Support\Facades\Config;
 use Stripe\Exception\ApiErrorException;
@@ -22,14 +22,18 @@ class Stripe implements PaymentInterface
         $this->stripe = new StripeClient(WebConfig::String(WebConfigEnum::PaymentChannelSK));
     }
 
-    public function CreateCheckoutLink(User $user, MembershipPlan $plan, MembershipUserInvoice $invoice): string
+    public function CreateCheckoutLink(User $user, TokenPricing $token, TokenInvoice $invoice): string
     {
-        if ($plan->has_discount_price()) {
-            $price = $plan->discount_price;
-            $price_decimal = $plan->discount_price_decimal;
+        if ($token->has_discount_price()) {
+            $price = $token->discount_price;
+            $price_decimal = $token->discount_price_decimal;
         } else {
-            $price = $plan->price;
-            $price_decimal = $plan->price_decimal;
+            $price = $token->price;
+            $price_decimal = $token->price_decimal;
+        }
+
+        if ($price_decimal < 10) {
+            $price_decimal = $price_decimal * 10;
         }
 
         $price_checkout = $price * 100 + $price_decimal;
@@ -42,11 +46,11 @@ class Stripe implements PaymentInterface
             'line_items' => [
                 [
                     'price_data' => [
-                        'currency' => $plan->currency,
+                        'currency' => $token->currency,
                         'unit_amount' => $price_checkout,
                         'product_data' => [
-                            'name' => $plan->name,
-                            'description' => $plan->description
+                            'name' => $token->token_formatted . ' tokens',
+                            'description' => 'id:'.$token->id
                         ]
                     ],
                     'quantity' => 1
@@ -66,7 +70,7 @@ class Stripe implements PaymentInterface
         return $response->url;
     }
 
-    public function GetPaymentStatus(MembershipUserInvoice $invoice): PaymentStatusEnum
+    public function GetPaymentStatus(TokenInvoice $invoice): PaymentStatusEnum
     {
         $response = $this->stripe->checkout->sessions->retrieve($invoice->payment_gateway_identifier);
 
@@ -76,7 +80,7 @@ class Stripe implements PaymentInterface
         };
     }
 
-    public function CancelingCheckout(MembershipUserInvoice $invoice): void
+    public function CancelingCheckout(TokenInvoice $invoice): void
     {
         try {
             $this->stripe->checkout->sessions->expire($invoice->payment_gateway_identifier);

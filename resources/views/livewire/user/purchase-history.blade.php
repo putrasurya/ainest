@@ -8,7 +8,7 @@
         <x-table cols="5">
             <x-slot:header>
                 <span class="px-2 col-span-1">Status</span>
-                <span class="px-2 col-span-1">Plan</span>
+                <span class="px-2 col-span-1">Token</span>
                 <span class="px-2 col-span-1">Amount</span>
                 <span class="px-2 col-span-1">Channel</span>
                 <span class="px-2 col-span-1">Payment Date</span>
@@ -26,7 +26,7 @@
                             <a href="{{ route('checkout.cancel', ['invoice_id' => $invoice->id]) }}" class="text-sm text-accent-500 hover:font-bold">(cancel payment)</a>
                         @endif
                     </div>
-                    <div class="px-2 col-span-1 truncate">{{ $invoice->plan->name }}</div>
+                    <div class="px-2 col-span-1 truncate">{{ \App\Helpers\Helper::NumberFormat($invoice->token) }} tokens</div>
                     <div class="px-2 col-span-1 truncate">{{ $invoice->currency_symbol.\App\Helpers\Helper::NumberFormat($invoice->total_amount, 2) }}</div>
                     <div class="px-2 col-span-1 truncate">{{ $invoice->payment_gateway }}</div>
                     <div class="px-2 col-span-1 truncate">{{ $invoice->payment_date_formatted }}</div>

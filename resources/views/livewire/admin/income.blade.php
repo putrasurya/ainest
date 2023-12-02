@@ -42,7 +42,7 @@
                 <x-table cols="5">
                     <x-slot:header>
                         <span class="px-2 col-span-1">User</span>
-                        <span class="px-2 col-span-1">Plan</span>
+                        <span class="px-2 col-span-1">Token</span>
                         <span class="px-2 col-span-1">Amount</span>
                         <span class="px-2 col-span-1">Channel</span>
                         <span class="px-2 col-span-1">Payment Date</span>
@@ -58,7 +58,7 @@
                                 <figure class="rounded-full overflow-hidden w-6 h-6"><img class="w-fit" src="{{ $purchase->user->profile_photo_url }}" alt="{{ $purchase->user->name }}"></figure>
                                 {{ $purchase->user->name }}
                             </div>
-                            <div class="px-2 col-span-1 truncate">{{ $purchase->plan->name }}</div>
+                            <div class="px-2 col-span-1 truncate">{{ $purchase->token }} tokens</div>
                             <div class="px-2 col-span-1 truncate">{{ $purchase->currency_symbol.\App\Helpers\Helper::NumberFormat($purchase->total_amount, 2) }}</div>
                             <div class="px-2 col-span-1 truncate">{{ $purchase->payment_gateway }}</div>
                             <div class="px-2 col-span-1 truncate">{{ $purchase->payment_date_formatted }}</div>

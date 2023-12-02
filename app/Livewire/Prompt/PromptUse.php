@@ -2,18 +2,15 @@
 
 namespace App\Livewire\Prompt;
 
-use App\Actions\GenerateOpenAiImage;
-use App\Actions\GenerateOpenAiText;
+use App\Actions\Ai\GenerateOpenAiImage;
+use App\Actions\Ai\GenerateOpenAiText;
 use App\Enums\AiTypeEnum;
 use App\Enums\ImageSizeEnum;
 use App\Models;
-use App\Policies\MembershipUsageLimitPolicy;
 use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Livewire\Component;
-use OpenAI\Exceptions\ErrorException;
-use OpenAI\Laravel\Facades\OpenAI;
 
 class PromptUse extends Component
 {
@@ -32,7 +29,7 @@ class PromptUse extends Component
 
     public function generate_result(): void
     {
-        if (!Gate::allows('use-prompt')) {
+        if (!Gate::allows('use-prompt', [$this->prompt, $this->image_size])) {
             $this->dispatch('show-paywall');
             return;
         }

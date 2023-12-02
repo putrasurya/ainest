@@ -4,7 +4,7 @@
     </figure>
 
     <h1 class="text-lg mt-2">Thank you!</h1>
-    <p class="mt-1">Your Membership Unlocks a World of Possibilities. Enjoy the Journey!</p>
+    <p class="mt-1">Your token purchase was successful. Enjoy the Journey!</p>
 
     <x-button-primary button-type="anchor" wire:navigate class="mt-5" href="{{ route('lists.explore') }}">Go To Explore</x-button-primary>
 </div>

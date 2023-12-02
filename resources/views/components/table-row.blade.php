@@ -25,5 +25,9 @@
         <div class="{{ $css_class }}">
             {{ $slot }}
         </div>
+
+        @isset($actions)
+            {{ $actions }}
+        @endisset
     </div>
 @endif

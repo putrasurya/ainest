@@ -2,8 +2,7 @@
 
 namespace App\Livewire\Layouts;
 
-use App\Models\MembershipPlan;
-use App\Models\MembershipUserPlan;
+use App\Models\TokenPricing;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
@@ -12,17 +11,16 @@ use Livewire\Component;
 class MembershipBar extends Component
 {
     public User $user;
-    public MembershipPlan $plan;
-    public MembershipUserPlan $membership;
 
     public function mount(): void
     {
         $this->user = Auth::user();
+    }
 
-        if ($this->user->is_membership()) {
-            $this->membership = $this->user->membership;
-            $this->plan = $this->membership->plan;
-        }
+    #[Computed]
+    private function pricing_exists(): bool
+    {
+        return TokenPricing::exists();
     }
 
     public function render()

@@ -2,7 +2,6 @@
 
 namespace Database\Factories;
 
-use App\Models\MembershipUserPlan;
 use App\Models\Prompt;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Carbon;

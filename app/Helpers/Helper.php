@@ -43,6 +43,8 @@ class Helper
 
     public static function NumberFormat($number, $decimal = 0): string
     {
+        if (null == $number) return 0;
+
         return number_format(
             $number,
             $decimal,

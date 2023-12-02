@@ -77,7 +77,7 @@ class AiNest
                 Route::get($prefix.'/admin/income', Income::class)->name('admin.income');
                 Route::get($prefix.'/admin/pricing', Pricing::class)->name('admin.pricing');
                 Route::get($prefix.'/admin/pricing/add', PricingForm::class)->name('admin.pricing.add');
-                Route::get($prefix.'/admin/pricing/edit/{plan_id}', PricingForm::class)->name('admin.pricing.edit');
+                Route::get($prefix.'/admin/pricing/edit/{token_id}', PricingForm::class)->name('admin.pricing.edit');
                 Route::get($prefix.'/admin/settings', Settings::class)->name('admin.settings');
             });
         });

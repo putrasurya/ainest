@@ -2,13 +2,10 @@
 
 namespace App\Livewire\Checkout;
 
-use App\Actions\ActivateMembership;
 use App\Actions\PaymentRepository;
 use App\Enums\PaymentStatusEnum;
-use App\Models\MembershipPlan;
-use App\Models\MembershipUserInvoice;
+use App\Models\TokenInvoice;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
@@ -16,20 +13,18 @@ class SuccessPage extends Component
 {
     public string $invoice_id;
     private PaymentStatusEnum $payment_status;
-    private MembershipUserInvoice $invoice;
-    private MembershipPlan $plan;
+    private TokenInvoice $invoice;
 
     public function mount(): void
     {
         $this->pulling_models();
         $this->check_payment_status();
-        $this->set_invoice_as_paid_and_activate_membership();
+        $this->set_invoice_as_paid();
     }
 
     protected function pulling_models(): void
     {
-        $this->invoice = MembershipUserInvoice::findOrFail($this->invoice_id);
-        $this->plan = MembershipPlan::findOrFail($this->invoice->membership_plan_id);
+        $this->invoice = TokenInvoice::findOrFail($this->invoice_id);
     }
 
     protected function check_payment_status(): void
@@ -37,7 +32,7 @@ class SuccessPage extends Component
         $this->payment_status = (new PaymentRepository())->GetPaymentStatus($this->invoice);
     }
 
-    protected function set_invoice_as_paid_and_activate_membership(): void
+    protected function set_invoice_as_paid(): void
     {
         if (PaymentStatusEnum::Paid !== $this->payment_status) return;
 
@@ -45,8 +40,6 @@ class SuccessPage extends Component
             'payment_status' => PaymentStatusEnum::Paid,
             'payment_date' => Carbon::now()
         ]);
-
-        (new ActivateMembership)(Auth::user(), $this->plan, $this->invoice);
     }
 
     #[Layout('layouts.app')]

@@ -25,7 +25,6 @@
                     <span class="px-2 col-span-2">Name</span>
                     <span class="px-2 col-span-2">Username</span>
                     <span class="px-2 col-span-2">Email</span>
-                    <span class="px-2 col-span-2">User Plan</span>
                     <span class="px-2 col-span-2 text-right">Role</span>
                 </x-slot:header>
 
@@ -41,11 +40,6 @@
                         </div>
                         <div class="px-2 col-span-2 truncate group-hover:text-accent-500">{{ $user->username }}</div>
                         <div class="px-2 col-span-2 truncate text-main-500  group-hover:text-accent-500">{{ $user->email }}</div>
-                        <div class="px-2 col-span-2 truncate text-main-500  group-hover:text-accent-500">
-                            @if (null != $user->membership)
-                            {{ $user->membership->plan->name }}
-                            @endif
-                        </div>
                         <div class="px-2 col-span-2 truncate text-main-500  group-hover:text-accent-500 text-right">
                             {{ implode(',', $user->roles->map(fn ($role) => $role->role)->toArray()) }}
                         </div>

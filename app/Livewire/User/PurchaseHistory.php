@@ -2,9 +2,8 @@
 
 namespace App\Livewire\User;
 
-use App\Models\MembershipUserInvoice;
+use App\Models\TokenInvoice;
 use App\Models\User;
-use Illuminate\Database\Eloquent\Collection;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -16,8 +15,7 @@ class PurchaseHistory extends Component
 
     public function render()
     {
-        $invoices = MembershipUserInvoice::with('plan')
-            ->where('user_id', $this->user->id)
+        $invoices = TokenInvoice::where('user_id', $this->user->id)
             ->orderBy('updated_at', 'desc')
             ->paginate(15);
 

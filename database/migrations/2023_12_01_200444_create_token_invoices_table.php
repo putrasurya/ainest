@@ -7,11 +7,12 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('membership_user_invoices', function (Blueprint $table) {
+        Schema::create('token_invoices', function (Blueprint $table) {
             $table->id();
+            $table->unsignedInteger('token');
+            $table->decimal('total_amount');
             $table->dateTime('payment_date')->nullable();
             $table->string('payment_status');
-            $table->decimal('total_amount');
             $table->string('currency');
             $table->string('currency_symbol');
             $table->string('payment_gateway')->nullable();
@@ -19,18 +20,18 @@ return new class extends Migration {
             $table->softDeletes();
             $table->timestamps();
 
-            $table->foreignId('membership_plan_id')
-                ->constrained();
-
             $table->foreignId('user_id')
                 ->constrained()
                 ->cascadeOnDelete()
                 ->cascadeOnUpdate();
+
+            $table->foreignId('token_pricing_id')
+                ->constrained();
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('membership_user_invoices');
+        Schema::dropIfExists('token_invoices');
     }
 };

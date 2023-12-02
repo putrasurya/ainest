@@ -1,11 +1,9 @@
 <?php
 
-namespace App\Actions;
+namespace App\Actions\Ai;
 
-use App\Enums\ImageSizeEnum;
 use App\Enums\WebConfigEnum;
 use App\Helpers\WebConfig;
-use App\Models\User;
 use OpenAI;
 
 trait GenerateOpenAi
@@ -53,15 +51,5 @@ trait GenerateOpenAi
             ['role' => 'system', 'content' => 'You are a helpful assistant.'],
             ['role' => 'user', 'content' => $this->prompt]
         ];
-    }
-
-    /**
-     * @throws \Exception
-     */
-    protected function checkIfUserHasTokenForNextAction(User $user, int $token): void
-    {
-        if (false === app(MembershipUsageAvailableForGivenToken::class)($user, $token)) {
-            throw new \Exception('Your current token allocation is insufficient to proceed with the process.');
-        }
     }
 }
