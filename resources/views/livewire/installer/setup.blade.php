@@ -159,13 +159,18 @@
         @if (4 === $index)
             <header class="mb-10 -mt-2 text-xl text-main-500 flex gap-4 items-center">
                 <span class="w-4 h-4 bg-accent-500 rounded-full"></span>
-                App Name & Color Schema
+                App Name, App Url & Color Schema
             </header>
             <div class="grid grid-cols-2 gap-5">
                 <div class="col-span-1">
                     <x-label>App Name</x-label>
                     <x-input-secondary wire:model="app_name" class="w-full mt-2" />
                     <x-input-error class="mt-1" for="app_name" />
+                </div>
+                <div class="col-span-1">
+                    <x-label>App Url</x-label>
+                    <x-input-secondary wire:model="app_url" class="w-full mt-2" />
+                    <x-input-error class="mt-1" for="app_url" />
                 </div>
                 <div class="col-span-2 grid grid-cols-2 gap-5">
                     <div class="col-span-1">

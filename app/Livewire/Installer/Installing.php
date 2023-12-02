@@ -91,7 +91,14 @@ class Installing extends Component
 
         Artisan::call('route:clear');
         Artisan::call('config:clear');
-        Artisan::call('storage:link');
+        Artisan::call('cache:clear');
+
+        try {
+            Artisan::call('storage:link');
+        } catch (\Exception $exception) {
+            // Some provider might not enable the symlink, and we want to prevent it from crashing.
+            // The documentation to solve this issue is included in documentation
+        }
 
         $this->redirect('/');
     }
