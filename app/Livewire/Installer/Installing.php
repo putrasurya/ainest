@@ -95,7 +95,7 @@ class Installing extends Component
 
         try {
             Artisan::call('storage:link');
-        } catch (\Exception $exception) {
+        } catch (\Throwable $exception) {
             // Some provider might not enable the symlink, and we want to prevent it from crashing.
             // The documentation to solve this issue is included in documentation
         }
