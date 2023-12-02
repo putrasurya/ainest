@@ -2,7 +2,7 @@
 
 namespace App\Livewire\Admin;
 
-use App\Models\MembershipPlan;
+use App\Models\TokenPricing;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
@@ -12,7 +12,7 @@ class Pricing extends Component
     public function render()
     {
         return view('livewire.admin.pricing', [
-            'plans' => MembershipPlan::orderBy('price', 'asc')->get()
+            'tokens' => TokenPricing::orderBy('price', 'asc')->get()
         ]);
     }
 }

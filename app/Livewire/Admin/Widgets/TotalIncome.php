@@ -3,7 +3,7 @@
 namespace App\Livewire\Admin\Widgets;
 
 use App\Enums\PaymentStatusEnum;
-use App\Models\MembershipUserInvoice;
+use App\Models\TokenInvoice;
 use Livewire\Component;
 
 class TotalIncome extends Component
@@ -13,7 +13,7 @@ class TotalIncome extends Component
 
     public function mount(): void
     {
-        $this->total = MembershipUserInvoice::where('payment_status', PaymentStatusEnum::Paid)->sum('total_amount');
+        $this->total = TokenInvoice::where('payment_status', PaymentStatusEnum::Paid)->sum('total_amount');
     }
 
     public function placeholder(): string

@@ -44,8 +44,8 @@
 
         </div>
 
-        @persist('membership-paywall')
-            <livewire:membership.paywall />
+        @persist('token-paywall')
+            <livewire:paywall />
         @endpersist
 
         @stack('modals')

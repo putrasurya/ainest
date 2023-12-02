@@ -1,13 +1,11 @@
 <?php
 
-namespace App\Actions;
+namespace App\Actions\Ai;
 
 use App\Enums\WebConfigEnum;
 use App\Helpers\WebConfig;
 use App\Models;
-use OpenAI;
 use OpenAI\Responses\Chat\CreateResponse;
-use OpenAI\Responses\Chat\CreateResponseChoice;
 
 class GenerateOpenAiText
 {

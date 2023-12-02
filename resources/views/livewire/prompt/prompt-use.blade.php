@@ -57,7 +57,7 @@
 
         <x-input-error for="openai" class="mt-3" />
 
-        <div class="flex items-center gap-4 pt-3">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 pt-3">
             <x-button-primary type="submit" class="max-w-[200px] w-full">Get Result</x-button-primary>
             <span wire:loading class="text-main-400 grow">Waiting for result...</span>
         </div>

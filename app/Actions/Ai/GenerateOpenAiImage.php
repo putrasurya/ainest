@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Actions;
+namespace App\Actions\Ai;
 
 use App\Enums\ImageSizeEnum;
 use App\Enums\WebConfigEnum;
@@ -28,7 +28,6 @@ class GenerateOpenAiImage
     {
         $this->user = $user;
         $this->size = $size;
-        $this->checkIfUserHasTokenForNextAction($user, ImageSizeEnum::GetTokenCost($size));
         $this->applyUserInputToPrompt($prompt->prompt, $user_input);
         $this->runDallE();
         $this->summarizeResult();

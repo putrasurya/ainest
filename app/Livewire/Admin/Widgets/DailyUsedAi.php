@@ -52,7 +52,6 @@ class DailyUsedAi extends Component
 
         while ($currentDate->lte($endOfMonth)) {
             $this->dates[] = $currentDate->format('j');
-            $currentDate->addDay();
 
             $has_value = false;
             foreach ($dailyNewUsers as $dailyUser) {
@@ -64,8 +63,10 @@ class DailyUsedAi extends Component
             }
 
             if (!$has_value) {
-                $this->values[] = 0;
+                $this->values[] = $currentDate->format('d') > date('d') ? null : 0;
             }
+
+            $currentDate->addDay();
         }
     }
 

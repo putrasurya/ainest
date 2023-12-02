@@ -5,8 +5,12 @@ namespace App\Providers;
 // use Illuminate\Support\Facades\Gate;
 use App\Models\Prompt;
 use App\Models\PromptResult;
+use App\Models\TokenInvoice;
+use App\Models\TokenPricing;
+use App\Models\UserToken;
+use App\Models\UserTokenLog;
 use App\Models\Workbook;
-use App\Policies\MembershipUsageLimitPolicy;
+use App\Policies\AiUsageLimitPolicy;
 use App\Policies\PromptHistoryPolicy;
 use App\Policies\PromptPolicy;
 use App\Policies\WorkbookPolicy;
@@ -32,6 +36,6 @@ class AuthServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Gate::define('use-prompt', [MembershipUsageLimitPolicy::class, 'HasNotReachUsageLimit']);
+        Gate::define('use-prompt', [AiUsageLimitPolicy::class, 'UserHasToken']);
     }
 }

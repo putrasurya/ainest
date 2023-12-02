@@ -67,7 +67,6 @@ class Settings extends Component
         'payment_setting' => false,
         'landing_page' => false,
         'membership_setting' => false,
-        'troubleshoot_link_storage' => false,
         'openai_setting' => false,
         'ai_model_and_token_setting' => false,
     ];
@@ -199,7 +198,7 @@ class Settings extends Component
     {
         $validate = $this->validate([
             'openai_api_token' => 'required',
-            'timeout' => 'required|numeric'
+            'openai_timeout' => 'required|numeric'
         ]);
         if (!$validate) return;
 
@@ -226,12 +225,6 @@ class Settings extends Component
         WebConfig::UpdateConfig(WebConfigEnum::OpenAiTokenImage512x512, $this->token_image_512x512);
         WebConfig::UpdateConfig(WebConfigEnum::OpenAiTokenImage1024x1024, $this->token_image_1024x1024);
         $this->saved_states['ai_model_and_token_setting'] = true;
-    }
-
-    public function troubleshoot_link_storage(): void
-    {
-        Artisan::call('storage:link');
-        $this->saved_states['troubleshoot_link_storage'] = true;
     }
 
     #[Layout('layouts.app')]

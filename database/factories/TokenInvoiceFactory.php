@@ -2,22 +2,23 @@
 
 namespace Database\Factories;
 
-use App\Models\MembershipUserInvoice;
+use App\Models\TokenInvoice;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Carbon;
 
-class MembershipUserInvoiceFactory extends Factory
+class TokenInvoiceFactory extends Factory
 {
-    protected $model = MembershipUserInvoice::class;
+    protected $model = TokenInvoice::class;
 
     public function definition(): array
     {
         return [
             'payment_date' => Carbon::now(),
             'payment_status' => $this->faker->word(),
-            'total_amount' => $this->faker->randomFloat(),
-            'currency' => 'USD',
-            'currency_symbol' => '$',
+            'currency' => $this->faker->word(),
+            'currency_symbol' => $this->faker->word(),
+            'payment_gateway' => $this->faker->word(),
+            'payment_gateway_identifier' => $this->faker->word(),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),
         ];

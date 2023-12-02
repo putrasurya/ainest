@@ -2,12 +2,10 @@
 
 namespace App\Livewire\Checkout;
 
-use App\Actions\ActivateMembership;
 use App\Actions\PaymentRepository;
 use App\Enums\PaymentStatusEnum;
-use App\Models\MembershipPlan;
-use App\Models\MembershipUserInvoice;
-use Illuminate\Support\Facades\Auth;
+use App\Models\TokenInvoice;
+use App\Models\TokenPricing;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
@@ -15,8 +13,8 @@ class CancelPage extends Component
 {
     public string $invoice_id;
     private PaymentStatusEnum $payment_status;
-    private MembershipUserInvoice $invoice;
-    private MembershipPlan $plan;
+    private TokenInvoice $invoice;
+    private TokenPricing $token;
 
     public function mount(): void
     {
@@ -28,8 +26,8 @@ class CancelPage extends Component
 
     protected function pulling_models(): void
     {
-        $this->invoice = MembershipUserInvoice::findOrFail($this->invoice_id);
-        $this->plan = MembershipPlan::findOrFail($this->invoice->membership_plan_id);
+        $this->invoice = TokenInvoice::findOrFail($this->invoice_id);
+        $this->token = TokenPricing::findOrFail($this->invoice->token_pricing_id);
     }
 
     protected function check_payment_status(): void

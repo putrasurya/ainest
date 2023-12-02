@@ -3,8 +3,12 @@
 namespace App\Providers;
 
 use App\Events\PromptUsedEvent;
-use App\Listeners\MembershipUsageUpdateListener;
+use App\Listeners\TokenUsageUpdateListener;
 use App\Listeners\PromptMetricsUsageUpdateListener;
+use App\Models\TokenInvoice;
+use App\Models\User;
+use App\Observers\TokenInvoiceObserver;
+use App\Observers\UserObserver;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
@@ -23,7 +27,7 @@ class EventServiceProvider extends ServiceProvider
         ],
         PromptUsedEvent::class => [
             PromptMetricsUsageUpdateListener::class,
-            MembershipUsageUpdateListener::class,
+            TokenUsageUpdateListener::class,
         ],
     ];
 
@@ -32,7 +36,8 @@ class EventServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        User::observe(UserObserver::class);
+        TokenInvoice::observe(TokenInvoiceObserver::class);
     }
 
     /**
