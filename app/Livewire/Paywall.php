@@ -34,6 +34,7 @@ class Paywall extends Component
     #[On('show-paywall')]
     public function showing_paywall(): void
     {
+        $this->tokens = TokenPricing::orderBy('price')->get();
         $this->show_paywall = true;
     }
 
