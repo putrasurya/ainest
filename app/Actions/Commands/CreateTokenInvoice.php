@@ -10,13 +10,13 @@ use Illuminate\Support\Facades\Auth;
 
 class CreateTokenInvoice
 {
-    public function __invoke(User $user, TokenPricing $token, PaymentStatusEnum $status = PaymentStatusEnum::Unpaid): TokenInvoice
+    public function __invoke(User $user, TokenPricing $token): TokenInvoice
     {
         return TokenInvoice::create([
             'user_id' => $user->id,
             'token_pricing_id' => $token->id,
             'token' => $token->token,
-            'payment_status' => $status,
+            'payment_status' => PaymentStatusEnum::Unpaid,
             'total_amount' => $token->total_price_topay(),
             'currency' => $token->currency,
             'currency_symbol' => $token->currency_symbol,
