@@ -90,11 +90,6 @@ class Settings extends Component
         $this->thousands_separator = WebConfig::String(WebConfigEnum::NumberThousandSeparator);
         $this->decimal_separator = WebConfig::String(WebConfigEnum::NumberDecimalSeparator);
 
-        $this->quota_words_active = WebConfig::String(WebConfigEnum::MembershipQuotaWordLimitEnabled);
-        $this->quota_words_visibility = WebConfig::String(WebConfigEnum::MembershipQuotaWordLimitVisible);
-        $this->quota_tokens_active = WebConfig::String(WebConfigEnum::MembershipQuotaTokenLimitEnabled);
-        $this->quota_tokens_visibility = WebConfig::String(WebConfigEnum::MembershipQuotaTokenLimitVisible);
-
         $this->openai_organization = WebConfig::String(WebConfigEnum::OpenAiOrganization);
         $this->openai_timeout = WebConfig::String(WebConfigEnum::OpenAiTimeout);
 
@@ -175,23 +170,6 @@ class Settings extends Component
         if ("__empty_placeholder__" !== $this->payment_channel_pk) WebConfig::UpdateConfig(WebConfigEnum::PaymentChannelPK, $this->payment_channel_pk);
         if ("__empty_placeholder__" !== $this->payment_channel_sk) WebConfig::UpdateConfig(WebConfigEnum::PaymentChannelSK, $this->payment_channel_sk);
         $this->saved_states['payment_setting'] = true;
-    }
-
-    public function save_membership_setting(): void
-    {
-        $validate = $this->validate([
-            'quota_words_active' => 'required',
-            'quota_words_visibility' => 'required',
-            'quota_tokens_active' => 'required',
-            'quota_tokens_visibility' => 'required',
-        ]);
-        if (!$validate) return;
-
-        WebConfig::UpdateConfig(WebConfigEnum::MembershipQuotaWordLimitEnabled, $this->quota_words_active);
-        WebConfig::UpdateConfig(WebConfigEnum::MembershipQuotaWordLimitVisible, $this->quota_words_visibility);
-        WebConfig::UpdateConfig(WebConfigEnum::MembershipQuotaTokenLimitEnabled, $this->quota_tokens_active);
-        WebConfig::UpdateConfig(WebConfigEnum::MembershipQuotaTokenLimitVisible, $this->quota_tokens_visibility);
-        $this->saved_states['membership_setting'] = true;
     }
 
     public function save_openai_setting(): void

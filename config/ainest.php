@@ -15,13 +15,6 @@ return [
         'thousands_separator' => env('AINEST_NUMBER_THOUSAND_SEPARATOR', ',')
     ],
 
-    'membership' => [
-        'quota_word_limit' => env('AINEST_MEMBERSHIP_QUOTA_WORD_ENABLED', false),
-        'quota_word_limit_visibility' => env('AINEST_MEMBERSHIP_QUOTA_WORD_VISIBLE', false),
-        'quota_token_limit' => env('AINEST_MEMBERSHIP_QUOTA_TOKEN_ENABLED', true),
-        'quota_token_limit_visibility' => env('AINEST_MEMBERSHIP_QUOTA_TOKEN_VISIBLE', true)
-    ],
-
     'app' => [
         'prefix' => env('AINEST_APP_PREFIX', ''),
         'main_color' => env('AINEST_APP_MAIN_COLOR', 'slate'),

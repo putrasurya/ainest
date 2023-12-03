@@ -15,10 +15,6 @@ return new class extends Migration
         DB::table('webconfigs')->insert(['key' => 'ainest.payment_channel.instance', 'value' => 'App\Actions\Payments\Stripe']);
         DB::table('webconfigs')->insert(['key' => 'ainest.payment_channel.public_key']);
         DB::table('webconfigs')->insert(['key' => 'ainest.payment_channel.secret_key']);
-        DB::table('webconfigs')->insert(['key' => 'ainest.membership.quota_word_limit', 'value' => 'false']);
-        DB::table('webconfigs')->insert(['key' => 'ainest.membership.quota_word_limit_visibility', 'value' => 'false']);
-        DB::table('webconfigs')->insert(['key' => 'ainest.membership.quota_token_limit', 'value' => 'true']);
-        DB::table('webconfigs')->insert(['key' => 'ainest.membership.quota_token_limit_visibility', 'value' => 'true']);
         DB::table('webconfigs')->insert(['key' => 'ainest.number_and_currency.currency_code', 'value' => 'USD']);
         DB::table('webconfigs')->insert(['key' => 'ainest.number_and_currency.currency_symbol', 'value' => '$']);
         DB::table('webconfigs')->insert(['key' => 'ainest.number_and_currency.decimal_separator', 'value' => '.']);
@@ -47,10 +43,6 @@ return new class extends Migration
         DB::table('webconfigs')->delete(['key' => 'ainest.payment_channel.instance']);
         DB::table('webconfigs')->delete(['key' => 'ainest.payment_channel.public_key']);
         DB::table('webconfigs')->delete(['key' => 'ainest.payment_channel.secret_key']);
-        DB::table('webconfigs')->delete(['key' => 'ainest.membership.quota_word_limit']);
-        DB::table('webconfigs')->delete(['key' => 'ainest.membership.quota_word_limit_visibility']);
-        DB::table('webconfigs')->delete(['key' => 'ainest.membership.quota_token_limit']);
-        DB::table('webconfigs')->delete(['key' => 'ainest.membership.quota_token_limit_visibility']);
         DB::table('webconfigs')->delete(['key' => 'ainest.number_and_currency.currency_code']);
         DB::table('webconfigs')->delete(['key' => 'ainest.number_and_currency.currency_symbol']);
         DB::table('webconfigs')->delete(['key' => 'ainest.number_and_currency.decimal_separator']);
