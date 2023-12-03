@@ -20,8 +20,8 @@
 
                     @foreach ($tokens as $token)
                         <x-table-row cols="6" wire:key="paywall-token-price-{{ $token->id }}">
-                            <div class="px-2 col-span-3 text-left">{{ $token->token_formatted }}</div>
-                            <div class="px-2 col-span-2 text-right">
+                            <div class="px-2 col-span-3 text-left {{ $token->highlight ? 'font-medium text-accent-500':'' }}">{{ $token->token_formatted }}</div>
+                            <div class="px-2 col-span-2 text-right {{ $token->highlight ? 'font-medium text-accent-500':'' }}">
                                 @if (!is_null($token->discount_price))
                                     <span class="line-through text-main-400 dark:text-main-600">{{ $token->price_origin_formatted }}</span>
                                     {{ $token->price_discount_formatted }}
@@ -30,7 +30,11 @@
                                 @endif
                             </div>
                             <div class="px-2 col-span-1 text-right">
-                                <x-button-primary wire:click="purchase({{ $token->id }})" size="xs" class="px-2">Buy</x-button-primary>
+                                @if ($token->highlight)
+                                    <x-button-primary wire:click="purchase({{ $token->id }})" size="xs" class="px-2">Buy</x-button-primary>
+                                @else
+                                    <x-button-secondary wire:click="purchase({{ $token->id }})" size="xs" class="px-2">Buy</x-button-secondary>
+                                @endif
                             </div>
                         </x-table-row>
                     @endforeach

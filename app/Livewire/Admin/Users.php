@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Admin;
 
+use App\Actions\Commands\CreateTokenGiftInvoice;
 use App\Actions\Commands\CreateTokenInvoice;
 use App\Enums\PaymentStatusEnum;
 use App\Models\TokenPricing;
@@ -62,10 +63,7 @@ class Users extends Component
         $token = TokenPricing::findOrFail($this->gift_token_id);
         $user = User::findOrFail($this->gift_user_id);
 
-        $invoice = app(CreateTokenInvoice::class)($user, $token, PaymentStatusEnum::Paid);
-        $invoice->payment_gateway = 'gift';
-        $invoice->payment_gateway_identifier = 'admin_id:'.Auth::id();
-        $invoice->save();
+        app(CreateTokenGiftInvoice::class)($user, $token);
 
         $this->gift_sent = true;
         $this->gift_sending = false;
