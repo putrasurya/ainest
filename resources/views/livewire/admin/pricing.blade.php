@@ -1,4 +1,4 @@
-<div class="py-7 max-w-2xl">
+<div class="py-3 pb-7 max-w-2xl">
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <x-mixed.page-title>Token Pricing</x-mixed.page-title>
