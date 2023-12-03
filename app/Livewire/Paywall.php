@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Actions\Commands\CreateTokenInvoice;
 use App\Actions\PaymentRepository;
 use App\Enums\PaymentStatusEnum;
 use App\Models\TokenInvoice;
@@ -34,6 +35,7 @@ class Paywall extends Component
     #[On('show-paywall')]
     public function showing_paywall(): void
     {
+        $this->tokens = TokenPricing::orderBy('price')->get();
         $this->show_paywall = true;
     }
 
@@ -50,16 +52,7 @@ class Paywall extends Component
 
     protected function processing_checkout(): void
     {
-        $invoice = TokenInvoice::create([
-            'user_id' => Auth::id(),
-            'token_pricing_id' => $this->token->id,
-            'token' => $this->token->token,
-            'payment_status' => PaymentStatusEnum::Unpaid,
-            'total_amount' => $this->token->total_price_topay(),
-            'currency' => $this->token->currency,
-            'currency_symbol' => $this->token->currency_symbol,
-        ]);
-
+        $invoice = app(CreateTokenInvoice::class)(Auth::user(), $this->token);
         Redirect::away((new PaymentRepository)->CreateCheckoutLink(Auth::user(), $this->token, $invoice));
     }
 

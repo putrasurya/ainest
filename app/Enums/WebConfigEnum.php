@@ -14,15 +14,6 @@ enum WebConfigEnum {
     #[ConfigRetrieval(path: 'ainest.payment_channel.secret_key')]
     case PaymentChannelSK;
 
-    #[ConfigRetrieval(path: 'ainest.membership.quota_word_limit')]
-    case MembershipQuotaWordLimitEnabled;
-    #[ConfigRetrieval(path: 'ainest.membership.quota_word_limit_visibility')]
-    case MembershipQuotaWordLimitVisible;
-    #[ConfigRetrieval(path: 'ainest.membership.quota_token_limit')]
-    case MembershipQuotaTokenLimitEnabled;
-    #[ConfigRetrieval(path: 'ainest.membership.quota_token_limit_visibility')]
-    case MembershipQuotaTokenLimitVisible;
-
     #[ConfigRetrieval(path: 'ainest.number_and_currency.currency_code')]
     case CurrencyCode;
     #[ConfigRetrieval(path: 'ainest.number_and_currency.currency_symbol')]
@@ -71,4 +62,7 @@ enum WebConfigEnum {
     case OpenAiTokenImage512x512;
     #[ConfigRetrieval(path: 'ainest.openai.image_token_1024x1024')]
     case OpenAiTokenImage1024x1024;
+
+    #[ConfigRetrieval(path: 'ainest.other.new_user_initial_token')]
+    case NewUserInitialToken;
 }

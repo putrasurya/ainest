@@ -213,6 +213,20 @@
 
             <header class="mb-10 -mt-2 text-xl text-main-500 flex gap-4 items-center">
                 <span class="w-4 h-4 bg-accent-500 rounded-full"></span>
+                New User Initial Token
+            </header>
+            <div class="grid grid-cols-2 gap-5">
+                <div class="col-span-1">
+                    <x-label>Token For New User</x-label>
+                    <x-input-secondary wire:model="new_user_initial_token" class="w-full mt-2" />
+                    <x-input-error class="mt-1" for="new_user_initial_token" />
+                </div>
+            </div>
+
+            <hr class="my-10" />
+
+            <header class="mb-10 -mt-2 text-xl text-main-500 flex gap-4 items-center">
+                <span class="w-4 h-4 bg-accent-500 rounded-full"></span>
                 Number & Currency
             </header>
             <div class="col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">

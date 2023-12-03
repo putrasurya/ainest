@@ -62,6 +62,8 @@ class Settings extends Component
     public string $token_image_512x512;
     public string $token_image_1024x1024;
 
+    public string $new_user_initial_token;
+
     public array $saved_states = [
         'number_and_currency' => false,
         'payment_setting' => false,
@@ -69,6 +71,7 @@ class Settings extends Component
         'membership_setting' => false,
         'openai_setting' => false,
         'ai_model_and_token_setting' => false,
+        'new_user_initial_token' => false,
     ];
 
     public function mount(): void
@@ -90,11 +93,6 @@ class Settings extends Component
         $this->thousands_separator = WebConfig::String(WebConfigEnum::NumberThousandSeparator);
         $this->decimal_separator = WebConfig::String(WebConfigEnum::NumberDecimalSeparator);
 
-        $this->quota_words_active = WebConfig::String(WebConfigEnum::MembershipQuotaWordLimitEnabled);
-        $this->quota_words_visibility = WebConfig::String(WebConfigEnum::MembershipQuotaWordLimitVisible);
-        $this->quota_tokens_active = WebConfig::String(WebConfigEnum::MembershipQuotaTokenLimitEnabled);
-        $this->quota_tokens_visibility = WebConfig::String(WebConfigEnum::MembershipQuotaTokenLimitVisible);
-
         $this->openai_organization = WebConfig::String(WebConfigEnum::OpenAiOrganization);
         $this->openai_timeout = WebConfig::String(WebConfigEnum::OpenAiTimeout);
 
@@ -103,6 +101,8 @@ class Settings extends Component
         $this->token_image_256x256 = WebConfig::String(WebConfigEnum::OpenAiTokenImage256x256);
         $this->token_image_512x512 = WebConfig::String(WebConfigEnum::OpenAiTokenImage512x512);
         $this->token_image_1024x1024 = WebConfig::String(WebConfigEnum::OpenAiTokenImage1024x1024);
+
+        $this->new_user_initial_token = WebConfig::String(WebConfigEnum::NewUserInitialToken);
     }
 
     public function save_theme(): void
@@ -177,23 +177,6 @@ class Settings extends Component
         $this->saved_states['payment_setting'] = true;
     }
 
-    public function save_membership_setting(): void
-    {
-        $validate = $this->validate([
-            'quota_words_active' => 'required',
-            'quota_words_visibility' => 'required',
-            'quota_tokens_active' => 'required',
-            'quota_tokens_visibility' => 'required',
-        ]);
-        if (!$validate) return;
-
-        WebConfig::UpdateConfig(WebConfigEnum::MembershipQuotaWordLimitEnabled, $this->quota_words_active);
-        WebConfig::UpdateConfig(WebConfigEnum::MembershipQuotaWordLimitVisible, $this->quota_words_visibility);
-        WebConfig::UpdateConfig(WebConfigEnum::MembershipQuotaTokenLimitEnabled, $this->quota_tokens_active);
-        WebConfig::UpdateConfig(WebConfigEnum::MembershipQuotaTokenLimitVisible, $this->quota_tokens_visibility);
-        $this->saved_states['membership_setting'] = true;
-    }
-
     public function save_openai_setting(): void
     {
         $validate = $this->validate([
@@ -225,6 +208,18 @@ class Settings extends Component
         WebConfig::UpdateConfig(WebConfigEnum::OpenAiTokenImage512x512, $this->token_image_512x512);
         WebConfig::UpdateConfig(WebConfigEnum::OpenAiTokenImage1024x1024, $this->token_image_1024x1024);
         $this->saved_states['ai_model_and_token_setting'] = true;
+    }
+
+    public function save_new_user_initial_token(): void
+    {
+        $validate = $this->validate([
+            'new_user_initial_token' => 'required|numeric',
+        ]);
+        if (!$validate) return;
+
+        WebConfig::UpdateConfig(WebConfigEnum::NewUserInitialToken, $this->new_user_initial_token);
+
+        $this->saved_states['new_user_initial_token'] = true;
     }
 
     #[Layout('layouts.app')]

@@ -1,4 +1,4 @@
-<div class="py-7">
+<div class="py-7 pb-12">
     <x-slot:header>
         <x-mixed.page-title>Settings</x-mixed.page-title>
     </x-slot:header>
@@ -255,56 +255,6 @@
         </x-section>
     </form>
 
-    <x-section-border />
-
-    <form wire:submit="save_membership_setting">
-        <x-section class="mt-7 sm:mt-0" card>
-            <x-slot:title>Membership Limit Meters</x-slot:title>
-            <x-slot:description>Set membership AI usage limit meters, allowing you to toggle user restrictions based on words, tokens, or both. Additionally, customize the visibility settings for these meters</x-slot:description>
-            <x-slot:form>
-                <div class="col-span-6 grid grid-cols-2 gap-5">
-                    <div class="col-span-2 sm:col-span-1">
-                        <x-label>AI usage limit by words</x-label>
-                        <x-select class="w-full mt-2" wire:model="quota_words_active">
-                            <option value="true">True</option>
-                            <option value="false">False</option>
-                        </x-select>
-                        <x-input-error for="quota_words_active" />
-                    </div>
-                    <div class="col-span-2 sm:col-span-1">
-                        <x-label>Words usage visibility</x-label>
-                        <x-select class="w-full mt-2" wire:model="quota_words_visibility">
-                            <option value="true">True</option>
-                            <option value="false">False</option>
-                        </x-select>
-                        <x-input-error for="quota_words_visibility" />
-                    </div>
-                    <div class="col-span-2 sm:col-span-1">
-                        <x-label>AI usage limit by tokens</x-label>
-                        <x-select class="w-full mt-2" wire:model="quota_tokens_active">
-                            <option value="true">True</option>
-                            <option value="false">False</option>
-                        </x-select>
-                        <x-input-error for="quota_tokens_active" />
-                    </div>
-                    <div class="col-span-2 sm:col-span-1">
-                        <x-label>Tokens usage visibility</x-label>
-                        <x-select class="w-full mt-2" wire:model="quota_tokens_visibility">
-                            <option value="true">True</option>
-                            <option value="false">False</option>
-                        </x-select>
-                        <x-input-error for="quota_tokens_visibility" />
-                    </div>
-                </div>
-            </x-slot:form>
-            <x-slot:actions>
-                @if ($saved_states['membership_setting'])
-                    <span class="text-main-500 mr-5">Saved.</span>
-                @endif
-                <x-button type="submit">Save Changes</x-button>
-            </x-slot:actions>
-        </x-section>
-    </form>
 
     <x-section-border />
 
@@ -383,6 +333,32 @@
             </x-slot:form>
             <x-slot:actions>
                 @if ($saved_states['ai_model_and_token_setting'])
+                    <span class="text-main-500 mr-5">Saved.</span>
+                @endif
+                <x-button type="submit">Save Changes</x-button>
+            </x-slot:actions>
+        </x-section>
+    </form>
+
+
+
+    <x-section-border />
+
+    <form wire:submit="save_new_user_initial_token">
+        <x-section class="mt-7 sm:mt-0" card>
+            <x-slot:title>New User Initial Token</x-slot:title>
+            <x-slot:description>Every time a new user joins, they will receive an initial token to access the AI based on this configuration.</x-slot:description>
+            <x-slot:form>
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>Initial Token for New User</x-label>
+                        <x-input-secondary type="number" wire:model="new_user_initial_token" class="w-full mt-2" />
+                        <x-input-error for="new_user_initial_token" />
+                    </div>
+                </div>
+            </x-slot:form>
+            <x-slot:actions>
+                @if ($saved_states['new_user_initial_token'])
                     <span class="text-main-500 mr-5">Saved.</span>
                 @endif
                 <x-button type="submit">Save Changes</x-button>
