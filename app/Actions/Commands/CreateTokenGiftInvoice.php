@@ -6,6 +6,7 @@ use App\Enums\PaymentStatusEnum;
 use App\Models\TokenInvoice;
 use App\Models\TokenPricing;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 
 class CreateTokenGiftInvoice
@@ -17,7 +18,8 @@ class CreateTokenGiftInvoice
             'token_pricing_id' => $token->id,
             'token' => $token->token,
             'payment_status' => PaymentStatusEnum::Paid,
-            'total_amount' => 90,
+            'payment_date' => Carbon::now(),
+            'total_amount' => 0,
             'currency' => $token->currency,
             'currency_symbol' => $token->currency_symbol,
             'payment_gateway' => 'gift',
