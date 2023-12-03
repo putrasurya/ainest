@@ -40,5 +40,9 @@ return [
         'image_token_256x256' => env('AINEST_OPENAI_IMAGE_TOKEN_256', 7000),
         'image_token_512x512' => env('AINEST_OPENAI_IMAGE_TOKEN_512', 12000),
         'image_token_1024x1024' => env('AINEST_OPENAI_IMAGE_TOKEN_1024', 17000)
+    ],
+
+    'other' => [
+        'new_user_initial_token' => env('AINEST_OTHER_NEW_USER_INITIAL_TOKEN', 10000)
     ]
 ];

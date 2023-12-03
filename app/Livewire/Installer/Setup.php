@@ -58,6 +58,7 @@ class Setup extends Component
     public string $currency_symbol = '$';
     public string $thousands_separator = ',';
     public string $decimal_separator = '.';
+    public string $new_user_initial_token = '10000';
 
 
     public function validate_and_test_connection(): void
@@ -121,6 +122,7 @@ class Setup extends Component
                 'currency_symbol' => 'required',
                 'thousands_separator' => 'required',
                 'decimal_separator' => 'required',
+                'new_user_initial_token' => 'required|numeric'
             ]);
             if (!$validate) return;
         }
@@ -185,6 +187,7 @@ class Setup extends Component
         Helper::ModifyEnvFile('AINEST_OPENAI_IMAGE_TOKEN_256', $this->token_image_256x256);
         Helper::ModifyEnvFile('AINEST_OPENAI_IMAGE_TOKEN_512', $this->token_image_512x512);
         Helper::ModifyEnvFile('AINEST_OPENAI_IMAGE_TOKEN_1024', $this->token_image_1024x1024);
+        Helper::ModifyEnvFile('AINEST_OTHER_NEW_USER_INITIAL_TOKEN', $this->new_user_initial_token);
 
         // Clear the configuration cache to apply the changes
         Artisan::call('config:clear');

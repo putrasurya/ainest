@@ -62,4 +62,7 @@ enum WebConfigEnum {
     case OpenAiTokenImage512x512;
     #[ConfigRetrieval(path: 'ainest.openai.image_token_1024x1024')]
     case OpenAiTokenImage1024x1024;
+
+    #[ConfigRetrieval(path: 'ainest.other.new_user_initial_token')]
+    case NewUserInitialToken;
 }
