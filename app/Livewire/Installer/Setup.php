@@ -20,7 +20,8 @@ class Setup extends Component
         1 => 'Database',
         2 => 'Admin Account',
         3 => 'OpenAI & Model',
-        4 => 'Others'
+        4 => 'SMTP Email Sender',
+        5 => 'Others'
     ];
     public bool $installing = false;
     public string $installing_status = '';
@@ -59,6 +60,11 @@ class Setup extends Component
     public string $thousands_separator = ',';
     public string $decimal_separator = '.';
     public string $new_user_initial_token = '10000';
+
+    public string $smtp_host = 'mydomain.com';
+    public string $smtp_port = '465';
+    public string $smtp_username = 'no-reply@mydomain.com';
+    public string $smtp_password = '';
 
 
     public function validate_and_test_connection(): void
@@ -112,7 +118,7 @@ class Setup extends Component
             if (!$validate) return;
         }
 
-        if (4 === $this->index) {
+        if (5 === $this->index) {
             $validate = $this->validate([
                 'app_name' => 'required',
                 'app_url' => 'required|url',
@@ -188,6 +194,11 @@ class Setup extends Component
         Helper::ModifyEnvFile('AINEST_OPENAI_IMAGE_TOKEN_512', $this->token_image_512x512);
         Helper::ModifyEnvFile('AINEST_OPENAI_IMAGE_TOKEN_1024', $this->token_image_1024x1024);
         Helper::ModifyEnvFile('AINEST_OTHER_NEW_USER_INITIAL_TOKEN', $this->new_user_initial_token);
+        Helper::ModifyEnvFile('MAIL_HOST', $this->smtp_host);
+        Helper::ModifyEnvFile('MAIL_PORT', $this->smtp_port);
+        Helper::ModifyEnvFile('MAIL_USERNAME', $this->smtp_username);
+        Helper::ModifyEnvFile('MAIL_PASSWORD', $this->smtp_password);
+        Helper::ModifyEnvFile('MAIL_FROM_ADDRESS', $this->smtp_username);
 
         // Clear the configuration cache to apply the changes
         Artisan::call('config:clear');

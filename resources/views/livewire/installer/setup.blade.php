@@ -157,6 +157,40 @@
         @endif
 
         @if (4 === $index)
+            <section>
+                <header class="mb-10 -mt-2 text-xl text-main-500 flex gap-4 items-center">
+                    <span class="w-4 h-4 bg-accent-500 rounded-full"></span>
+                    SMTP Email Sender Setup
+                </header>
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-1">
+                        <x-label>Host</x-label>
+                        <x-input-secondary class="w-full mt-2" wire:model="smtp_host" />
+                        <x-input-error class="mt-1" for="smtp_host" />
+                    </div>
+                    <div class="col-span-1">
+                        <x-label>Port</x-label>
+                        <x-input-secondary class="w-full mt-2" wire:model="smtp_port" />
+                        <x-input-error class="mt-1" for="smtp_port" />
+                    </div>
+                    <div class="col-span-1">
+                        <x-label>Username</x-label>
+                        <x-input-secondary class="w-full mt-2" wire:model="smtp_username" />
+                        <x-input-error class="mt-1" for="smtp_username" />
+                    </div>
+                    <div class="col-span-1">
+                        <x-label>Password</x-label>
+                        <x-input-secondary class="w-full mt-2" wire:model="smtp_password" />
+                        <x-input-error class="mt-1" for="smtp_password" />
+                    </div>
+                </div>
+                <div class="px-4 py-2 bg-yellow-50 border border-yellow-400 text-yellow-700 rounded-lg mt-7">
+                    While this step isn't essential and you have the option to bypass it, you can manually configure your SMTP account by simply editing the .ENV file found in your /laravel installation folder.
+                </div>
+            </section>
+        @endif
+
+        @if (5 === $index)
             <header class="mb-10 -mt-2 text-xl text-main-500 flex gap-4 items-center">
                 <span class="w-4 h-4 bg-accent-500 rounded-full"></span>
                 App Name, App Url & Color Schema
@@ -286,7 +320,7 @@
                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.5 -2.5 24 24" width="24" fill="currentColor"><path d="M17.83 4.194l.42-1.377a1 1 0 1 1 1.913.585l-1.17 3.825a1 1 0 0 1-1.248.664l-3.825-1.17a1 1 0 1 1 .585-1.912l1.672.511A7.381 7.381 0 0 0 3.185 6.584l-.26.633a1 1 0 1 1-1.85-.758l.26-.633A9.381 9.381 0 0 1 17.83 4.194zM2.308 14.807l-.327 1.311a1 1 0 1 1-1.94-.484l.967-3.88a1 1 0 0 1 1.265-.716l3.828.954a1 1 0 0 1-.484 1.941l-1.786-.445a7.384 7.384 0 0 0 13.216-1.792 1 1 0 1 1 1.906.608 9.381 9.381 0 0 1-5.38 5.831 9.386 9.386 0 0 1-11.265-3.328z"></path></svg>
                 </span>
             <x-button-primary wire:click="next" type="button" class="pl-7">
-                {{ 4 === $index ? 'Start Installation' : 'Next' }}
+                {{ 5 === $index ? 'Start Installation' : 'Next' }}
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 24 24" width="24" fill="currentColor"><path d="M10.586 5.657l-3.95-3.95A1 1 0 0 1 8.05.293l5.657 5.657a.997.997 0 0 1 0 1.414L8.05 13.021a1 1 0 1 1-1.414-1.414l3.95-3.95H1a1 1 0 1 1 0-2h9.586z"></path></svg>
             </x-button-primary>
         </footer>
