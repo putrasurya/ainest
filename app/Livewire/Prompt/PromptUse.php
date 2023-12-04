@@ -67,7 +67,7 @@ class PromptUse extends Component
 
         $result = new Models\PromptResult;
         $result->gpt_model = $response->model;
-        $result->result = $response->result;
+        $result->result = htmlspecialchars($response->result);
         $result->image_dimension = $response->generatedImageSize;
         $result->messages = $response->messages;
         $result->total_words = str()->wordCount($response->result);
