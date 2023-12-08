@@ -1,6 +1,9 @@
 <div class="py-7">
     <x-slot name="header">
-        <x-mixed.page-title>Dashboard</x-mixed.page-title>
+        <div class="flex items-center justify-between">
+            <x-mixed.page-title>Dashboard</x-mixed.page-title>
+            <span>v1.0</span>
+        </div>
     </x-slot>
 
     <section class="grid grid-cols-4 gap-7">
