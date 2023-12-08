@@ -11,7 +11,7 @@
         <link href="https://fonts.bunny.net/css?family=figtree:400,600&display=swap" rel="stylesheet" />
 
         <!-- Scripts -->
-        @vite(['resources/css/frontpage.scss', 'resources/css/app.scss'])
+        @vite(['resources/css/app.scss'])
     </head>
     <body class="antialiased bg-main-100 px-12 overflow-x-hidden">
 
