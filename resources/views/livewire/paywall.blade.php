@@ -1,7 +1,7 @@
 <div class="static">
     @if ($this->show_paywall && $this->pricing_exists)
         <div class="fixed w-screen h-screen inset-0 z-50 flex min-h-screen justify-center items-center px-10">
-            <section class="relative w-full sm:max-w-lg text-center z-50 text-main-700 dark:text-main-300 bg-main-200 dark:bg-main-900 rounded-2xl shadow-2xl py-7 px-10 pb-8">
+            <section class="relative w-full sm:max-w-xl text-center z-50 text-main-700 dark:text-main-300 bg-main-200 dark:bg-main-900 rounded-2xl shadow-2xl py-7 px-10 pb-8">
                 <button wire:click="closing_paywall" class="absolute top-3 right-3 hover:text-main-600 dark:hover:text-main-400">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 24 24" width="35" fill="currentColor"><path d="M7.314 5.9l3.535-3.536A1 1 0 1 0 9.435.95L5.899 4.485 2.364.95A1 1 0 1 0 .95 2.364l3.535 3.535L.95 9.435a1 1 0 1 0 1.414 1.414l3.535-3.535 3.536 3.535a1 1 0 1 0 1.414-1.414L7.314 5.899z"></path></svg>
                 </button>
@@ -11,7 +11,7 @@
                     Buy Token
                 </h1>
 
-                <x-table cols="6" extra-class-header="mt-8">
+                <x-table cols="6" extra-class-header="mt-5">
                     <x-slot:header>
                         <span class="px-2 col-span-3 text-left">Token</span>
                         <span class="px-2 col-span-2 text-right">Price</span>
@@ -39,6 +39,11 @@
                         </x-table-row>
                     @endforeach
                 </x-table>
+
+                <p class="mt-5 text-left text-sm text-main-400 dark:text-main-600 px-4 py-2 rounded-lg border border-main-300 dark:border-main-700">
+                    Just like we read word by word, AI reads token by token. It's the 'fuel' because the AI's operations like answering queries or generating text are charged based on the number of tokens used.
+                    <a class="underline" target="_blank" href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them">For More Information</a>
+                </p>
             </section>
 
             <div class="fixed inset-0 z-10 bg-main-500 opacity-50"></div>
