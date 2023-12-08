@@ -23,7 +23,13 @@ class TokenUsageUpdateListener
             DB::beginTransaction();
 
             $token = Auth::user()->token;
-            $token->decrement('token', $event->result->total_tokens);
+
+            if ($token->token <= $event->result->total_tokens) {
+                $token->token = 0;
+            } else {
+                $token->decrement('token', $event->result->total_tokens);
+            }
+
             $token->save();
 
             UserTokenLog::create([
