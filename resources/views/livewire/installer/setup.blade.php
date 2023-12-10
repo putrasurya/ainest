@@ -35,7 +35,7 @@
                     <x-input-error for="db_port" class="mt-1" />
                 </div>
                 <div class="col-span-3">
-                    <x-label>Schema</x-label>
+                    <x-label>Database Name</x-label>
                     <x-input-secondary wire:model="db_schema" class="w-full mt-1" />
                     <x-input-error for="db_schema" class="mt-1" />
                 </div>
