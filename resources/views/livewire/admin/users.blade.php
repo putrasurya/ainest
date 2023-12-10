@@ -1,12 +1,12 @@
 <div class="py-7">
     <x-slot name="header">
-        <x-mixed.page-title>All Users</x-mixed.page-title>
+        <x-mixed.page-title>{{ __('All Users') }}</x-mixed.page-title>
     </x-slot>
 
     @if ($users->isEmpty())
         <div class="flex flex-col py-10 sm:py-5 text-main-400 dark:text-main-600 items-center justify-center">
             <x-placeholder-data class="text-main-300 w-full sm:w-96" />
-            <h3 class="text-lg sm:text-xl mt-5 mb-8">No Data</h3>
+            <h3 class="text-lg sm:text-xl mt-5 mb-8">{{ __('No Data') }}</h3>
         </div>
     @else
         <div class="flex flex-col gap-0">
@@ -14,7 +14,7 @@
                 <form wire:submit="search_user">
                     <div class="inline-flex max-w-full items-center gap-3 bg-white dark:bg-main-950 pl-3 rounded-lg">
                         <svg class="text-main-500" xmlns="http://www.w3.org/2000/svg" viewBox="-2.5 -2.5 24 24" width="18" fill="currentColor"><path d="M8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12zm6.32-1.094l3.58 3.58a1 1 0 1 1-1.415 1.413l-3.58-3.58a8 8 0 1 1 1.414-1.414z"></path></svg>
-                        <span class="text-main-500">username:</span>
+                        <span class="text-main-500">{{ __('username:') }}</span>
                         <x-input wire:model="input_search" />
                     </div>
                 </form>
@@ -23,12 +23,12 @@
             <x-scrollable>
                 <x-table cols="11" extra-class-header="pr-[55px]">
                     <x-slot:header>
-                        <span class="px-2 col-span-2">Name</span>
-                        <span class="px-2 col-span-2">Username</span>
-                        <span class="px-2 col-span-2">Email</span>
-                        <span class="px-2 col-span-2 text-right">Token left</span>
-                        <span class="px-2 col-span-1 text-right">Role</span>
-                        <span class="px-2 col-span-2 text-right">Registered at</span>
+                        <span class="px-2 col-span-2">{{ __('Name') }}</span>
+                        <span class="px-2 col-span-2">{{ __('Username') }}</span>
+                        <span class="px-2 col-span-2">{{ __('Email') }}</span>
+                        <span class="px-2 col-span-2 text-right">{{ __('Token left') }}</span>
+                        <span class="px-2 col-span-1 text-right">{{ __('Role') }}</span>
+                        <span class="px-2 col-span-2 text-right">{{ __('Registered at') }}</span>
                     </x-slot:header>
 
                     <x-slot:pagination>
@@ -43,14 +43,14 @@
                             </div>
                             <div class="px-2 col-span-2 truncate group-hover:text-accent-500">{{ $user->username }}</div>
                             <div class="px-2 col-span-2 truncate text-main-500  group-hover:text-accent-500">{{ $user->email }}</div>
-                            <div class="px-2 col-span-2 truncate text-main-500 text-right">{{ $user->token->token_formatted }} tokens</div>
+                            <div class="px-2 col-span-2 truncate text-main-500 text-right">{{ $user->token->token_formatted }} {{ __('tokens') }}</div>
                             <div class="px-2 col-span-1 truncate text-main-500  text-right">
                                 {{ implode(',', $user->roles->map(fn ($role) => $role->role)->toArray()) }}
                             </div>
                             <div class="px-2 col-span-2 truncate text-main-500 text-right">{{ $user->created_at_long }}</div>
 
                             <x-slot:actions>
-                                <button wire:click="gift_token_for({{ $user->id }})" class="hover:text-accent-500 px-3" title="Gift token for user">
+                                <button wire:click="gift_token_for({{ $user->id }})" class="hover:text-accent-500 px-3" title="{{ __('Gift token for user') }}">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -2 24 24" width="23" fill="currentColor"><path d="M9 20v-8h6v6a2 2 0 0 1-2 2H9zM7 6v4H1a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h.535A4 4 0 0 1 8 1.354 4 4 0 0 1 14.465 6H15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9V6H7zm0 14H3a2 2 0 0 1-2-2v-6h6v8zM7 6V4a2 2 0 1 0-2 2h2zm2 0h2a2 2 0 1 0-2-2v2z"></path></svg>
                                 </button>
                             </x-slot:actions>
@@ -62,13 +62,13 @@
     @endif
 
     <x-dialog-modal wire:model="gift_token_dialog">
-        <x-slot name="title">Give Token to: {{ $gift_name }} ({{ $gift_username }})</x-slot>
+        <x-slot name="title">{{ __('Give Token to:') }} {{ $gift_name }} ({{ $gift_username }})</x-slot>
         <x-slot name="content">
             <x-table cols="8" class="text-base">
                 <x-slot:header>
-                    <span class="px-2 col-span-2 text-left">Name</span>
-                    <span class="px-2 col-span-3 text-left">Token</span>
-                    <span class="px-2 col-span-2 text-right">Price</span>
+                    <span class="px-2 col-span-2 text-left">{{ __('Name') }}</span>
+                    <span class="px-2 col-span-3 text-left">{{ __('Token') }}</span>
+                    <span class="px-2 col-span-2 text-right">{{ __('Price') }}</span>
                     <span class="px-2 col-span-1 text-right"></span>
                 </x-slot:header>
 
@@ -97,7 +97,7 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -7 24 24" width="24" fill="currentColor"><path d="M5.486 9.73a.997.997 0 0 1-.707-.292L.537 5.195A1 1 0 1 1 1.95 3.78l3.535 3.535L11.85.952a1 1 0 0 1 1.415 1.414L6.193 9.438a.997.997 0 0 1-.707.292z"></path></svg>
                             </span>
                             @else
-                            <x-button-primary wire:click="gift_token_send({{ $token->id }})" size="xs" class="px-2">Send</x-button-primary>
+                            <x-button-primary wire:click="gift_token_send({{ $token->id }})" size="xs" class="px-2">{{ __('Send') }}</x-button-primary>
                             @endif
                         </div>
                     </x-table-row>
@@ -106,7 +106,7 @@
         </x-slot>
         <x-slot name="footer">
             <div class="flex justify-between w-full items-center">
-                <span class="text-main-400 dark:text-main-600 hidden sm:block">Press <code>ESC</code> to cancel</span>
+                <span class="text-main-400 dark:text-main-600 hidden sm:block">{{ __('Press') }} <code>ESC</code> {{ __('to cancel') }}</span>
             </div>
         </x-slot>
     </x-dialog-modal>

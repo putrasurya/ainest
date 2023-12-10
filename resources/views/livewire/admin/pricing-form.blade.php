@@ -12,9 +12,9 @@
 
     <form wire:submit="submit">
         <x-section>
-            <x-slot:title>Pricing Name</x-slot:title>
+            <x-slot:title>{{ __('Pricing Name') }}</x-slot:title>
             <x-slot:description>
-                The pricing names are not visible to the user; they are exclusively utilized by the admin.
+                {{ __('The pricing names are not visible to the user; they are exclusively utilized by the admin.') }}
             </x-slot:description>
             <x-slot:form>
                 <div class="col-span-6 lg:col-span-3">
@@ -28,9 +28,9 @@
         <x-section-border />
 
         <x-section class="mt-8 sm:mt-0">
-            <x-slot:title>Token</x-slot:title>
+            <x-slot:title>{{ __('Token') }}</x-slot:title>
             <x-slot:description>
-                Please indicate the number of tokens a user will receive.
+                {{ __('Please indicate the number of tokens a user will receive.') }}
             </x-slot:description>
             <x-slot:form>
                 <div class="col-span-6 lg:col-span-3">
@@ -44,8 +44,8 @@
         <x-section-border />
 
         <x-section class="mt-8 sm:mt-0">
-            <x-slot:title>Price</x-slot:title>
-            <x-slot:description>Provide price and also discount price</x-slot:description>
+            <x-slot:title>{{ __('Price') }}</x-slot:title>
+            <x-slot:description>{{ __('Provide price and also discount price') }}</x-slot:description>
             <x-slot:form>
                 <div class="col-span-6 lg:col-span-3">
                     <x-label value="{{ __('Price') }}" />
@@ -75,7 +75,7 @@
                 <div class="col-span-6 lg:col-span-3 self-center sm:mt-5">
                     <div class="flex items-center gap-3 text-sm text-yellow-500">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="46" fill="currentColor"><path d="M10 20C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm0-10a1 1 0 0 1 1 1v5a1 1 0 0 1-2 0V9a1 1 0 0 1 1-1zm0-1a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"></path></svg>
-                        <span>Exclude the discounted price by leaving the field empty if you decide not to apply a discount.</span>
+                        <span>{{ __('Exclude the discounted price by leaving the field empty if you decide not to apply a discount.') }}</span>
                     </div>
                 </div>
             </x-slot:form>
@@ -85,12 +85,12 @@
 
         <x-section class="mt-8 sm:mt-0">
             <x-slot:title>Settings</x-slot:title>
-            <x-slot:description>Setup the pricing highlight</x-slot:description>
+            <x-slot:description>{{ __('Setup the pricing highlight') }}</x-slot:description>
             <x-slot:form>
                 <div class="w-full col-span-6">
                     <label class="flex items-start md:items-center gap-4">
                         <input type="checkbox" wire:model="form.highlight" class="rounded bg-white dark:bg-main-950">
-                        <span>Emphasize the pricing using the accent color</span>
+                        <span>{{ __('Emphasize the pricing using the accent color') }}</span>
                     </label>
                     <x-input-error for="form.highlight" class="mt-2" />
                 </div>
@@ -100,8 +100,8 @@
         <x-section-border />
 
         <x-section class="mt-8 sm:mt-0">
-            <x-slot:title>Submission</x-slot:title>
-            <x-slot:description>Perform Save & Publish</x-slot:description>
+            <x-slot:title>{{ __('Submission') }}</x-slot:title>
+            <x-slot:description>{{ __('Perform Save & Publish') }}</x-slot:description>
             <x-slot:form>
                 <div class="w-full col-span-6">
                     <x-button-primary type="submit">{{ $submit_text }}</x-button-primary>
@@ -114,12 +114,12 @@
         <x-section-border />
 
         <x-section class="mt-8 sm:mt-0">
-            <x-slot:title>Deactivation</x-slot:title>
-            <x-slot:description>Kindly ensure you are familiar with the required actions</x-slot:description>
+            <x-slot:title>{{ __('Deactivation') }}</x-slot:title>
+            <x-slot:description>{{ __('Kindly ensure you are familiar with the required actions') }}</x-slot:description>
             <x-slot:plain>
                 <div class="w-full col-span-6 py-5 px-5 border-2 border-red-500 rounded-lg bg-main-100 dark:bg-main-950">
-                    <p class="mb-5">Click the button below to deactivate the token pricing. This action performs a soft delete, preserving the data associated with the token pricing while removing it as an option for future purchases</p>
-                    <x-button-danger wire:click="deactivate" wire:confirm.prompt="Continue deactivate token pricing? Type pricing name to confirm|{{ $form->name }}" type="submit">Deactivate Token Pricing</x-button-danger>
+                    <p class="mb-5">{{ __('Click the button below to deactivate the token pricing. This action performs a soft delete, preserving the data associated with the token pricing while removing it as an option for future purchases') }}</p>
+                    <x-button-danger wire:click="deactivate" wire:confirm.prompt="{{ __('Continue deactivate token pricing? Type pricing name to confirm') }}|{{ $form->name }}" type="submit">{{ __('Deactivate Token Pricing') }}</x-button-danger>
                 </div>
             </x-slot:plain>
         </x-section>

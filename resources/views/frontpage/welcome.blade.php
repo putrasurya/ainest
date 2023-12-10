@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>Laravel</title>
+        <title>{{ config('app.name', 'Laravel') }}</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -23,10 +23,10 @@
 
                 <div class="my-8 py-3">
                     @auth
-                        <x-button-primary size="lg" button-type="anchor" href="{{ url('/explore') }}" class="font-medium">Explore AI</x-button-primary>
+                        <x-button-primary size="lg" button-type="anchor" href="{{ url('/explore') }}" class="font-medium">{{ __('Explore AI') }}</x-button-primary>
                     @else
-                        <x-button-primary size="lg" button-type="anchor" href="{{ route('login') }}" class="font-medium">Log in</x-button-primary>
-                        <x-button-secondary size="lg" button-type="anchor" href="{{ route('register') }}" class="ml-4 font-medium">Register</x-button-secondary>
+                        <x-button-primary size="lg" button-type="anchor" href="{{ route('login') }}" class="font-medium">{{ __('Log in') }}</x-button-primary>
+                        <x-button-secondary size="lg" button-type="anchor" href="{{ route('register') }}" class="ml-4 font-medium">{{ __('Register') }}</x-button-secondary>
                     @endauth
                 </div>
             </div>
@@ -35,20 +35,20 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
                     <div class="col-span-1 relative z-10 self-center text-main-600">
                         <div class="pb-10 md:pb-0 md:p-10 backdrop-blur-sm rounded-2xl md:w-[700px]">
-                            <h1 class="text-3xl md:text-4xl tracking-wide leading-tight">AI Generator <span class="font-bold text-accent-600">For Everyone</span></h1>
+                            <h1 class="text-3xl md:text-4xl tracking-wide leading-tight">{{ __('AI Generator') }} <span class="font-bold text-accent-600">{{ __('For Everyone') }}</span></h1>
 
                             <p class="my-5 block max-w-full w-[900px] text-xl leading-relaxed">
-                                Welcome to AI Nest, where the power of AI is at your fingertips. Whether you're a creator, thinker, or innovator, our app empowers you to use and create AI that fits your unique vision. Explore the limitless potential of artificial intelligence, tailored to your needs. Join us on the journey of endless possibilities.
+                                {{ __('Welcome to AI Nest, where the power of AI is at your fingertips. Whether you\'re a creator, thinker, or innovator, our app empowers you to use and create AI that fits your unique vision. Explore the limitless potential of artificial intelligence, tailored to your needs. Join us on the journey of endless possibilities.') }}
                             </p>
 
                             <div class="mt-8 w-full">
-                                <x-button-primary size="lg" button-type="anchor" href="{{ route('login') }}" class="font-medium text-xl">Get Started</x-button-primary>
+                                <x-button-primary size="lg" button-type="anchor" href="{{ route('login') }}" class="font-medium text-xl">{{ __('Get Started') }}</x-button-primary>
                             </div>
                         </div>
                     </div>
                     <div class="col-span-1 relative z-0 pb-12">
                         <figure class="h-[700px] overflow-hidden relative md:-ml-[250px] rounded-2xl border-4 border-main-300/40">
-                            <img class="w-full h-full object-cover object-left-top" src="{{ url('images/desktop-explore-light.png') }}" alt="hero image">
+                            <img class="w-full h-full object-cover object-left-top" src="{{ url('images/desktop-explore-light.png') }}" alt="{{ __('hero image') }}">
                         </figure>
                     </div>
                 </div>

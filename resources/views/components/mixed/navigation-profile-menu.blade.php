@@ -11,13 +11,13 @@
             <svg x-show="open" class="text-main-500" xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 24 24" width="32" fill="currentColor"><path d="M7.314 5.9l3.535-3.536A1 1 0 1 0 9.435.95L5.899 4.485 2.364.95A1 1 0 1 0 .95 2.364l3.535 3.535L.95 9.435a1 1 0 1 0 1.414 1.414l3.535-3.535 3.536 3.535a1 1 0 1 0 1.414-1.414L7.314 5.899z"></path></svg>
         </button>
         <nav class="flex md:gap-5 lg:gap-8 hidden md:flex">
-            <a wire:navigate href="{{ route('user.profile', ['username' => $user->username]) }}" class="{{ Route::is('user.profile') ? 'border-b-4 border-accent-500' : 'text-main-500' }}">Home</a>
-            <a wire:navigate href="{{ route('user.profile.follower', ['username' => $user->username]) }}" class="{{ Route::is('user.profile.follower') ? 'border-b-4 border-accent-500' : 'text-main-500' }}">Followers</a>
-            <a wire:navigate href="{{ route('user.profile.following', ['username' => $user->username]) }}" class="{{ Route::is('user.profile.following') ? 'border-b-4 border-accent-500' : 'text-main-500' }}">Following</a>
+            <a wire:navigate href="{{ route('user.profile', ['username' => $user->username]) }}" class="{{ Route::is('user.profile') ? 'border-b-4 border-accent-500' : 'text-main-500' }}">{{ __('Home') }}</a>
+            <a wire:navigate href="{{ route('user.profile.follower', ['username' => $user->username]) }}" class="{{ Route::is('user.profile.follower') ? 'border-b-4 border-accent-500' : 'text-main-500' }}">{{ __('Followers') }}</a>
+            <a wire:navigate href="{{ route('user.profile.following', ['username' => $user->username]) }}" class="{{ Route::is('user.profile.following') ? 'border-b-4 border-accent-500' : 'text-main-500' }}">{{ __('Following') }}</a>
 
             @if (auth()->user()->is($user))
-                <a wire:navigate href="{{ route('user.profile.purchase', ['username' => $user->username]) }}" class="{{ Route::is('user.profile.purchase') ? 'border-b-4 border-accent-500' : 'text-main-500' }}">Purchase</a>
-                <a wire:navigate href="{{ route('profile.show') }}" class="{{ Route::is('profile.show') ? 'border-b-4 border-accent-500' : 'text-main-500' }}">Settings</a>
+                <a wire:navigate href="{{ route('user.profile.purchase', ['username' => $user->username]) }}" class="{{ Route::is('user.profile.purchase') ? 'border-b-4 border-accent-500' : 'text-main-500' }}">{{ __('Purchase') }}</a>
+                <a wire:navigate href="{{ route('profile.show') }}" class="{{ Route::is('profile.show') ? 'border-b-4 border-accent-500' : 'text-main-500' }}">{{ __('Settings') }}</a>
             @endif
         </nav>
     </section>
@@ -25,13 +25,13 @@
     {{-- Responsive menu --}}
     <section x-show="open" class="basis-full">
         <nav class="md:hidden flex flex-col bg-main-50 dark:bg-main-950 rounded-xl overflow-hidden">
-            <a wire:navigate href="{{ route('user.profile', ['username' => $user->username]) }}" class="{{ Route::is('user.profile') ? 'bg-accent-500 text-white border-b-accent-500' : 'text-main-500' }} py-2 px-4 border-b border-b-main-200 dark:border-b-main-800 last:border-b-0">Home</a>
-            <a wire:navigate href="{{ route('user.profile.follower', ['username' => $user->username]) }}" class="{{ Route::is('user.profile.follower') ? 'bg-accent-500 text-white border-b-accent-500' : 'text-main-500' }} py-2 px-4 border-b border-b-main-200 dark:border-b-main-800 last:border-b-0">Followers</a>
-            <a wire:navigate href="{{ route('user.profile.following', ['username' => $user->username]) }}" class="{{ Route::is('user.profile.following') ? 'bg-accent-500 text-white border-b-accent-500' : 'text-main-500' }} py-2 px-4 border-b border-b-main-200 dark:border-b-main-800 last:border-b-0">Following</a>
+            <a wire:navigate href="{{ route('user.profile', ['username' => $user->username]) }}" class="{{ Route::is('user.profile') ? 'bg-accent-500 text-white border-b-accent-500' : 'text-main-500' }} py-2 px-4 border-b border-b-main-200 dark:border-b-main-800 last:border-b-0">{{ __('Home') }}</a>
+            <a wire:navigate href="{{ route('user.profile.follower', ['username' => $user->username]) }}" class="{{ Route::is('user.profile.follower') ? 'bg-accent-500 text-white border-b-accent-500' : 'text-main-500' }} py-2 px-4 border-b border-b-main-200 dark:border-b-main-800 last:border-b-0">{{ __('Followers') }}</a>
+            <a wire:navigate href="{{ route('user.profile.following', ['username' => $user->username]) }}" class="{{ Route::is('user.profile.following') ? 'bg-accent-500 text-white border-b-accent-500' : 'text-main-500' }} py-2 px-4 border-b border-b-main-200 dark:border-b-main-800 last:border-b-0">{{ __('Following') }}</a>
 
             @if (auth()->user()->is($user))
-                <a wire:navigate href="{{ route('user.profile.purchase', ['username' => $user->username]) }}" class="{{ Route::is('user.profile.purchase') ? 'bg-accent-500 text-white border-b-accent-500' : 'text-main-500' }} py-2 px-4 border-b border-b-main-200 dark:border-b-main-800 last:border-b-0">Purchase</a>
-                <a wire:navigate href="{{ route('profile.show') }}" class="{{ Route::is('profile.show') ? 'bg-accent-500 text-white border-b-accent-500' : 'text-main-500' }} py-2 px-4 border-b border-b-main-200 dark:border-b-main-800 last:border-b-0">Settings</a>
+                <a wire:navigate href="{{ route('user.profile.purchase', ['username' => $user->username]) }}" class="{{ Route::is('user.profile.purchase') ? 'bg-accent-500 text-white border-b-accent-500' : 'text-main-500' }} py-2 px-4 border-b border-b-main-200 dark:border-b-main-800 last:border-b-0">{{ __('Purchase') }}</a>
+                <a wire:navigate href="{{ route('profile.show') }}" class="{{ Route::is('profile.show') ? 'bg-accent-500 text-white border-b-accent-500' : 'text-main-500' }} py-2 px-4 border-b border-b-main-200 dark:border-b-main-800 last:border-b-0">{{ __('Settings') }}</a>
             @endif
         </nav>
     </section>

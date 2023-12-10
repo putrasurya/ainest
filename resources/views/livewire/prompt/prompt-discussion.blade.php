@@ -26,9 +26,9 @@
     @else
         <div class="flex flex-col text-center text-main-400 dark:text-main-600 items-center justify-center">
             <x-placeholder-discussion class="text-main-300 dark:text-main-700 w-full sm:w-96" />
-            <h3 class="hidden sm:block md:text-lg lg:text-xl mt-5">There is no ongoing discussion here to view</h3>
-            <h3 class="sm:hidden md:text-lg lg:text-xl mt-5">There is no ongoing discussion</h3>
-            <p class="text-sm sm:text-base mt-2">or you can initiate the discussion yourself</p>
+            <h3 class="hidden sm:block md:text-lg lg:text-xl mt-5">{{ __('There is no ongoing discussion here to view') }}</h3>
+            <h3 class="sm:hidden md:text-lg lg:text-xl mt-5">{{ __('There is no ongoing discussion') }}</h3>
+            <p class="text-sm sm:text-base mt-2">{{ __('or you can initiate the discussion yourself') }}</p>
         </div>
     @endif
 

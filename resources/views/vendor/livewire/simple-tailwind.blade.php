@@ -9,7 +9,6 @@
                     </span>
                 @else
                     @if(method_exists($paginator,'getCursorName'))
-                        {{-- // @todo: Remove `wire:key` once mutation observer has been fixed to detect parameter change for the `setPage()` method call --}}
                         <button type="button" dusk="previousPage" wire:key="cursor-{{ $paginator->getCursorName() }}-{{ $paginator->previousCursor()->encode() }}" wire:click="setPage('{{$paginator->previousCursor()->encode()}}','{{ $paginator->getCursorName() }}')" wire:loading.attr="disabled" class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-main-700 dark:text-main-300 bg-white dark:bg-main-900 border border-main-300 dark:border-main-700 leading-5 rounded-md hover:text-main-500 focus:outline-none focus:shadow-outline-accent focus:border-accent-300 dark:focus:border-accent-700 active:bg-main-100 dark:active:bg-main-950 active:text-main-700 dark:active:text-main-300 transition ease-in-out duration-150">
                                 {!! __('pagination.previous') !!}
                         </button>
@@ -25,7 +24,6 @@
                 {{-- Next Page Link --}}
                 @if ($paginator->hasMorePages())
                     @if(method_exists($paginator,'getCursorName'))
-                        {{-- // @todo: Remove `wire:key` once mutation observer has been fixed to detect parameter change for the `setPage()` method call --}}
                         <button type="button" dusk="nextPage" wire:key="cursor-{{ $paginator->getCursorName() }}-{{ $paginator->nextCursor()->encode() }}" wire:click="setPage('{{$paginator->nextCursor()->encode()}}','{{ $paginator->getCursorName() }}')" wire:loading.attr="disabled" class="relative inline-flex items-center px-4 py-2 ml-3 text-sm font-medium text-main-700 dark:text-main-300 bg-white dark:bg-main-900 border border-main-300 dark:border-main-700 leading-5 rounded-md hover:text-main-500 focus:outline-none focus:shadow-outline-accent focus:border-accent-300 dark:focus:border-accent-700 active:bg-main-100 dark:active:bg-main-950 active:text-main-700 dark:active:text-main-300 transition ease-in-out duration-150">
                                 {!! __('pagination.next') !!}
                         </button>

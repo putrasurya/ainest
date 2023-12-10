@@ -1,12 +1,12 @@
 <div class="py-7">
     <x-slot:header>
-        <x-mixed.page-title>My Gallery</x-mixed.page-title>
+        <x-mixed.page-title>{{ __('My Gallery') }}</x-mixed.page-title>
     </x-slot:header>
 
     @if ($galleries->isEmpty())
         <div class="flex flex-col py-10 sm:py-5 text-main-400 dark:text-main-600 items-center justify-center">
             <x-placeholder-data class="text-main-300 w-full sm:w-96" />
-            <h3 class="text-lg sm:text-xl mt-5 mb-8">No Data</h3>
+            <h3 class="text-lg sm:text-xl mt-5 mb-8">{{ __('No Data') }}</h3>
         </div>
     @else
         <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-7">
@@ -28,12 +28,12 @@
 
                             <a href="{{ $image->url }}" target="_blank" class="text-sm flex items-center hover:text-accent-600 dark:hover:text-accent-400">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 24 24" width="24" fill="currentColor"><path d="M8 6.641l1.121-1.12a1 1 0 0 1 1.415 1.413L7.707 9.763a.997.997 0 0 1-1.414 0L3.464 6.934A1 1 0 1 1 4.88 5.52L6 6.641V1a1 1 0 1 1 2 0v5.641zM1 12h12a1 1 0 0 1 0 2H1a1 1 0 0 1 0-2z"></path></svg>
-                                <span class="hidden sm:block">Download</span>
+                                <span class="hidden sm:block">{{ __('Download') }}</span>
                             </a>
                         </div>
 
                         <a wire:navigate href="{{ route('prompt.page', ['id' => $image->prompt_id]) }}" class="flex items-center text-main-500 hover:text-cyan-500">
-                            <span>AI</span>
+                            <span>{{ __('AI') }}</span>
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6.5 24 24" width="24" fill="currentColor"><path d="M7.828 2.414H2.243a1 1 0 1 1 0-2h8a.997.997 0 0 1 1 1v8a1 1 0 0 1-2 0V3.828l-6.779 6.779A1 1 0 0 1 1.05 9.192l6.778-6.778z"></path></svg>
                         </a>
                     </div>
