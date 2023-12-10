@@ -8,13 +8,13 @@
 
                 <h1 class="text-lg flex items-center gap-2 text-main-500">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="28" fill="currentColor"><path d="M9 13v-2a3 3 0 1 1 0-6V4a1 1 0 1 1 2 0v1h.022A2.978 2.978 0 0 1 14 7.978a1 1 0 0 1-2 0A.978.978 0 0 0 11.022 7H11v2a3 3 0 0 1 0 6v1a1 1 0 0 1-2 0v-1h-.051A2.949 2.949 0 0 1 6 12.051a1 1 0 1 1 2 0 .95.95 0 0 0 .949.949H9zm2 0a1 1 0 0 0 0-2v2zM9 7a1 1 0 1 0 0 2V7zm1 13C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path></svg>
-                    Buy Token
+                    {{ __('Buy Token') }}
                 </h1>
 
                 <x-table cols="6" extra-class-header="mt-5">
                     <x-slot:header>
-                        <span class="px-2 col-span-3 text-left">Token</span>
-                        <span class="px-2 col-span-2 text-right">Price</span>
+                        <span class="px-2 col-span-3 text-left">{{ __('Token') }}</span>
+                        <span class="px-2 col-span-2 text-right">{{ __('Price') }}</span>
                         <span class="px-2 col-span-1 text-right"></span>
                     </x-slot:header>
 
@@ -31,9 +31,9 @@
                             </div>
                             <div class="px-2 col-span-1 text-right">
                                 @if ($token->highlight)
-                                    <x-button-primary wire:click="purchase({{ $token->id }})" size="xs" class="px-2">Buy</x-button-primary>
+                                    <x-button-primary wire:click="purchase({{ $token->id }})" size="xs" class="px-2">{{ __('Buy') }}</x-button-primary>
                                 @else
-                                    <x-button-secondary wire:click="purchase({{ $token->id }})" size="xs" class="px-2">Buy</x-button-secondary>
+                                    <x-button-secondary wire:click="purchase({{ $token->id }})" size="xs" class="px-2">{{ __('Buy') }}</x-button-secondary>
                                 @endif
                             </div>
                         </x-table-row>
@@ -41,8 +41,8 @@
                 </x-table>
 
                 <p class="mt-5 text-left text-sm text-main-400 dark:text-main-600 px-4 py-2 rounded-lg border border-main-300 dark:border-main-700">
-                    Just like we read word by word, AI reads token by token. It's the 'fuel' because the AI's operations like answering queries or generating text are charged based on the number of tokens used.
-                    <a class="underline" target="_blank" href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them">For More Information</a>
+                    {{ __('Just like we read word by word, AI reads token by token. It\'s the \'fuel\' because the AI\'s operations like answering queries or generating text are charged based on the number of tokens used.') }}
+                    <a class="underline" target="_blank" href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them">{{ __('For More Information') }}</a>
                 </p>
             </section>
 

@@ -4,12 +4,12 @@
             @if ($this->pricing_exists)
             <x-button-primary wire:click="$dispatch('show-paywall')" size="sm"
                               class="w-full sm:w-auto rounded-xl px-3">
-                Buy
+                {{ __('Buy') }}
             </x-button-primary>
             @endif
 
             <span class="leading-tight">
-                <small class="text-main-500 block text-xs">Token left</small>
+                <small class="text-main-500 block text-xs">{{ __('Token left') }}</small>
                 {{ $user->token->token_formatted }}
             </span>
         </div>

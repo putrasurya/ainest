@@ -3,8 +3,8 @@
         <x-placeholder-happy-checked class="text-accent-500 w-96"/>
     </figure>
 
-    <h1 class="text-lg mt-2">Thank you!</h1>
-    <p class="mt-1">Your token purchase was successful. Enjoy the Journey!</p>
+    <h1 class="text-lg mt-2">{{ __('Thank you!') }}</h1>
+    <p class="mt-1">{{ __('Your token purchase was successful. Enjoy the Journey!') }}</p>
 
-    <x-button-primary button-type="anchor" wire:navigate class="mt-5" href="{{ route('lists.explore') }}">Go To Explore</x-button-primary>
+    <x-button-primary button-type="anchor" wire:navigate class="mt-5" href="{{ route('lists.explore') }}">{{ __('Go To Explore') }}</x-button-primary>
 </div>

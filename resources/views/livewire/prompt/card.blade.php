@@ -2,13 +2,13 @@
     <div class="flex gap-2">
         @if (true === $prompt->is_private)
             <span class="uppercase mt-2 py-1 px-3 top-0 left-2 text-xs relative inline text-center text-accent-500 bg-main-100 dark:bg-main-950 rounded-xl">
-                private
+                {{ __('private') }}
             </span>
         @endif
 
         @if (true === $prompt->is_featured)
             <span class="uppercase mt-2 py-1 px-3 top-0 left-2 text-xs relative inline text-center text-accent-500 bg-main-100 dark:bg-main-950 rounded-xl">
-                featured
+                {{ __('featured') }}
             </span>
         @endif
 
@@ -22,7 +22,7 @@
             @if ($detail)
                 <div href="{{ route('user.profile', ['username' => $prompt->author->username]) }}" class="flex gap-3.5 items-center flex-grow">
                     <a wire:navigate href="{{ route('user.profile', ['username' => $prompt->author->username]) }}" class="flex gap-2 items-centerß group">
-                        <figure class="rounded-full overflow-hidden inline-block h-14 w-14"><img alt="profile photo" class="w-full h-full object-cover" src="{{ $prompt->author->profile_photo_url }}" /></figure>
+                        <figure class="rounded-full overflow-hidden inline-block h-14 w-14"><img alt="{{ __('profile photo') }}" class="w-full h-full object-cover" src="{{ $prompt->author->profile_photo_url }}" /></figure>
                     </a>
                     <div class="flex flex-col gap-2 flex-grow">
                         <a wire:navigate href="{{ route('user.profile', ['username' => $prompt->author->username]) }}" class="flex gap-2 items-center group">
@@ -36,7 +36,7 @@
             @if (!$detail)
                 <div class="flex justify-between w-full items-start">
                     <a wire:navigate href="{{ route('user.profile', ['username' => $prompt->author->username]) }}" class="flex gap-2 items-center group flex-grow">
-                        <figure class="rounded-full overflow-hidden inline-block h-7 w-7"><img alt="profile photo" class="w-full h-full object-cover" src="{{ $prompt->author->profile_photo_url }}" /></figure>
+                        <figure class="rounded-full overflow-hidden inline-block h-7 w-7"><img alt="{{ __('profile photo') }}" class="w-full h-full object-cover" src="{{ $prompt->author->profile_photo_url }}" /></figure>
                         <span class="text-sm text-main-400 dark:text-main-600 group-hover:text-accent-400 dark:group-hover:text-accent-600 group-hover:font-medium">{{ $prompt->author->username }}</span>
                     </a>
 
@@ -97,7 +97,7 @@
             <time class="text-sm text-main-400 dark:text-main-600">
                 <span>{{ $prompt->created_at_short }}</span>
                 <span class="mx-1">•</span>
-                <span>{{ $prompt->total_used_times }} times used</span>
+                <span>{{ $prompt->total_used_times }} {{ __('times used') }}</span>
             </time>
         </div>
     @endif
@@ -116,7 +116,7 @@
                 <livewire:prompt.button-favorite :prompt="$prompt" :count="$prompt->prompt_favorite_count" size="24" />
 
                 <time class="text-sm text-main-400 dark:text-main-600">
-                    <span>{{ $prompt->total_used_times }} used</span>
+                    <span>{{ $prompt->total_used_times }} {{ __('used') }}</span>
                 </time>
             </footer>
         @endif
@@ -132,9 +132,9 @@
     @if ($detail && Auth::user()->is_admin())
         <div class="my-3 py-1 px-3">
             @if (true === $prompt->is_featured)
-                <x-button wire:click="unset_feature_ai">Unset from Feature AI</x-button>
+                <x-button wire:click="unset_feature_ai">{{ __('Unset from Feature AI') }}</x-button>
             @else
-                <x-button wire:click="set_feature_ai">Set as Feature AI</x-button>
+                <x-button wire:click="set_feature_ai">{{ __('Set as Feature AI') }}</x-button>
             @endif
         </div>
     @endif

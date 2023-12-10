@@ -22,7 +22,7 @@
                                 <span class="whitespace-nowrap">{{ $history->created_at_long }}</span>
                             </span>
                             <span class="flex-grow h-0.5 border border-main-300 dark:border-main-700 border-dashed mx-3"></span>
-                            <span class="whitespace-nowrap">{{ $history->total_tokens }} tokens used</span>
+                            <span class="whitespace-nowrap">{{ $history->total_tokens }} {{ __('tokens used') }}</span>
                         @endif
                     </a>
                 </li>
@@ -35,9 +35,9 @@
     @else
         <div class="flex flex-col text-center text-main-400 dark:text-main-600 items-center justify-center">
             <x-placeholder-history class="text-main-300 dark:text-main-700 w-full sm:w-96" />
-            <h3 class="hidden sm:block md:text-lg lg:text-xl mt-5">You have no record</h3>
-            <h3 class="sm:hidden md:text-lg lg:text-xl mt-5">You have no record</h3>
-            <p class="text-sm sm:text-base mt-2">Please try to use it first</p>
+            <h3 class="hidden sm:block md:text-lg lg:text-xl mt-5">{{ __('You have no record') }}</h3>
+            <h3 class="sm:hidden md:text-lg lg:text-xl mt-5">{{ __('You have no record') }}</h3>
+            <p class="text-sm sm:text-base mt-2">{{ __('Please try to use it first') }}</p>
         </div>
     @endif
 </div>

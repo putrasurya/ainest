@@ -3,14 +3,14 @@
     @if ($workbooks->isEmpty())
         <div class="flex flex-col py-10 sm:py-5 text-main-400 dark:text-main-600 items-center justify-center">
             <x-placeholder-data class="text-main-300 w-full sm:w-96" />
-            <h3 class="text-lg sm:text-xl mt-5 mb-8">No Data</h3>
+            <h3 class="text-lg sm:text-xl mt-5 mb-8">{{ __('No Data') }}</h3>
         </div>
     @else
         <x-table cols="8" extra-class-header="mr-11">
             <x-slot:header>
-                <span class="px-2 col-span-2 xl:col-span-1">Last Update</span>
-                <span class="px-2 col-span-3 xl:col-span-4">Title</span>
-                <span class="px-2 col-span-3">AI Used</span>
+                <span class="px-2 col-span-2 xl:col-span-1">{{ __('Last Update') }}</span>
+                <span class="px-2 col-span-3 xl:col-span-4">{{ __('Title') }}</span>
+                <span class="px-2 col-span-3">{{ __('AI Used') }}</span>
             </x-slot:header>
 
             <x-slot:pagination>
@@ -33,17 +33,17 @@
         </x-table>
 
         <x-dialog-modal wire:model="delete_modal">
-            <x-slot:title>Delete Confirmation</x-slot:title>
+            <x-slot:title>{{ __('Delete Confirmation') }}</x-slot:title>
             <x-slot:content>
                 @if (isset($workbook_to_delete))
-                <p><strong>Workbook:</strong> {{ $workbook_to_delete->title }}</p>
+                <p><strong>{{ __('Workbook:') }}</strong> {{ $workbook_to_delete->title }}</p>
                 @endif
-                <span class="text-red-500">Your action cannot be undone, continue deletion?</span>
+                <span class="text-red-500">{{ __('Your action cannot be undone, continue deletion?') }}</span>
             </x-slot:content>
             <x-slot:footer>
                 <div class="flex justify-between w-full items-center">
-                    <span class="text-main-400 dark:text-main-600 hidden sm:block">Press <code>ESC</code> to cancel</span>
-                    <x-button-danger wire:click="delete_workbook()">Delete Workbook</x-button-danger>
+                    <span class="text-main-400 dark:text-main-600 hidden sm:block">{{ __('Press') }} <code>ESC</code> {{ __('to cancel') }}</span>
+                    <x-button-danger wire:click="delete_workbook()">{{ __('Delete Workbook') }}</x-button-danger>
                 </div>
             </x-slot:footer>
         </x-dialog-modal>

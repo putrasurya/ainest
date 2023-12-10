@@ -2,5 +2,5 @@
     @if ($likes > 0)
         <span>{{ $likes }}</span>
     @endif
-    <span>Like</span>
+    <span>{{ __('Like') }}</span>
 </button>
