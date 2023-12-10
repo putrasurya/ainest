@@ -98,7 +98,7 @@ class Setup extends Component
         if (2 === $this->index) {
             $validate = $this->validate([
                 'admin_name' => ['required', 'string', 'max:255'],
-                'admin_username' => ['required', 'min:5', 'max:20', 'alpha_dash'],
+                'admin_username' => ['required', 'min:3', 'max:20', 'alpha_dash'],
                 'admin_email' => ['required', 'string', 'email', 'max:255'],
                 'password' => $this->passwordRules(),
             ]);
