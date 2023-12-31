@@ -34,6 +34,7 @@ class User extends Authenticatable
         'username',
         'email',
         'password',
+        'profile_photo_path'
     ];
 
     /**
@@ -55,6 +56,7 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'social' => 'array'
     ];
 
     /**

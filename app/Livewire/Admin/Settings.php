@@ -64,6 +64,11 @@ class Settings extends Component
 
     public string $new_user_initial_token;
 
+    public bool $login_with_facebook;
+    public bool $login_with_google;
+    public bool $login_with_linkedin;
+    public bool $login_with_twitter;
+
     public array $saved_states = [
         'number_and_currency' => false,
         'payment_setting' => false,
@@ -72,6 +77,7 @@ class Settings extends Component
         'openai_setting' => false,
         'ai_model_and_token_setting' => false,
         'new_user_initial_token' => false,
+        '3rd_party_login' => false
     ];
 
     public function mount(): void
@@ -103,6 +109,11 @@ class Settings extends Component
         $this->token_image_1024x1024 = WebConfig::String(WebConfigEnum::OpenAiTokenImage1024x1024);
 
         $this->new_user_initial_token = WebConfig::String(WebConfigEnum::NewUserInitialToken);
+
+        $this->login_with_google = WebConfig::Boolean(WebConfigEnum::OAuthGoogle);
+        $this->login_with_facebook = WebConfig::Boolean(WebConfigEnum::OAuthFacebook);
+        $this->login_with_linkedin = WebConfig::Boolean(WebConfigEnum::OAuthLinkedIn);
+        $this->login_with_twitter = WebConfig::Boolean(WebConfigEnum::OAuthTwitter);
     }
 
     public function save_theme(): void
@@ -142,6 +153,15 @@ class Settings extends Component
         WebConfig::UpdateConfig(WebConfigEnum::AppLandingPageIsLoginPage, $this->landing_page_is_login_page);
         WebConfig::UpdateConfig(WebConfigEnum::AppLandingPageCustomFilePath, $this->landing_page_custom_path);
         $this->saved_states['landing_page'] = true;
+    }
+
+    public function save_3rd_party_login(): void
+    {
+        WebConfig::UpdateConfig(WebConfigEnum::OAuthTwitter, $this->login_with_twitter);
+        WebConfig::UpdateConfig(WebConfigEnum::OAuthGoogle, $this->login_with_google);
+        WebConfig::UpdateConfig(WebConfigEnum::OAuthLinkedIn, $this->login_with_linkedin);
+        WebConfig::UpdateConfig(WebConfigEnum::OAuthFacebook, $this->login_with_facebook);
+        $this->saved_states['3rd_party_login'] = true;
     }
 
     public function save_number_and_format(): void

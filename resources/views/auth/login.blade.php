@@ -49,5 +49,8 @@
                 </x-button>
             </div>
         </form>
+
+        <x-mixed.oauth-login-buttons />
+
     </x-authentication-card>
 </x-guest-layout>

@@ -65,4 +65,13 @@ enum WebConfigEnum {
 
     #[ConfigRetrieval(path: 'ainest.other.new_user_initial_token')]
     case NewUserInitialToken;
+
+    #[ConfigRetrieval(path: 'ainest.oauth.facebook')]
+    case OAuthFacebook;
+    #[ConfigRetrieval(path: 'ainest.oauth.google')]
+    case OAuthGoogle;
+    #[ConfigRetrieval(path: 'ainest.oauth.linkedin')]
+    case OAuthLinkedIn;
+    #[ConfigRetrieval(path: 'ainest.oauth.twitter')]
+    case OAuthTwitter;
 }

@@ -44,5 +44,12 @@ return [
 
     'other' => [
         'new_user_initial_token' => env('AINEST_OTHER_NEW_USER_INITIAL_TOKEN', 10000)
+    ],
+
+    'oauth' => [
+        'facebook' => false,
+        'google' => false,
+        'linkedin' => false,
+        'twitter' => false
     ]
 ];
