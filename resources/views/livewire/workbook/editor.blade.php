@@ -51,10 +51,12 @@
         </div>
     </form>
 
-    <footer class="justify-center mt-7">
-        <h3 class="text-lg mb-3"># {{ __('AI used') }}</h3>
-        <livewire:prompt.card :prompt="$workbook->prompt" class="max-w-sm" />
-    </footer>
+    @if (!is_null($workbook->prompt->id))
+        <footer class="justify-center mt-7">
+            <h3 class="text-lg mb-3"># {{ __('AI used') }}</h3>
+            <livewire:prompt.card :prompt="$workbook->prompt" class="max-w-sm" />
+        </footer>
+    @endif
 
     {{--TODO: use cancel button instead of esc--}}
     <x-dialog-modal wire:model="delete_modal">

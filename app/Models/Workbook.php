@@ -24,6 +24,6 @@ class Workbook extends Model
 
     public function prompt(): BelongsTo
     {
-        return $this->belongsTo(Prompt::class);
+        return $this->belongsTo(Prompt::class)->withDefault();
     }
 }
