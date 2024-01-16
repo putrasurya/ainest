@@ -14,6 +14,7 @@ class Workbook extends Model
     use SoftDeletes;
     use HasUlids;
     use HasDateFormat;
+    use HasFactory;
 
     protected $fillable = [
         'title',
