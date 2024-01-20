@@ -6,6 +6,7 @@ use App\Enums\AiTypeEnum;
 use App\Enums\WebConfigEnum;
 use App\Helpers\WebConfig;
 use App\Livewire\Forms\PromptEditorForm;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Rule;
 use Livewire\Component;
@@ -33,7 +34,7 @@ class FormCreate extends Component
 
     public function save(): void
     {
-        if (WebConfig::Boolean(WebConfigEnum::OnlyAdminCanCreateAi)) {
+        if (!Auth::user()->is_admin() && WebConfig::Boolean(WebConfigEnum::OnlyAdminCanCreateAi)) {
             $this->addError('restriction', 'Your action has been cancelled as only an Admin is permitted to create an AI.');
             return;
         }
