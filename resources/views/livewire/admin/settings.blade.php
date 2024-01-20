@@ -189,7 +189,7 @@
                 <div class="col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div class="col-span-2">
                         <x-box-yellow>
-                            {{ __('The checkboxes featured below are designed solely to enable or disable the user interface login button. To setup the login client ID and Secret Key for each provider, prior modification of the .env file is required. Kindly refer to the documentation file for a more detailed guide on setting up third-party logins.') }}
+                            {{ __('The checkboxes you see below are specifically created to turn on or turn off the login button on the user interface. Before setting up the Client ID and Secret Key for each provider, you first need to modify the .env file. Please check the guidance document for more detailed instructions on how to set up logins through third parties.') }}
                         </x-box-yellow>
                     </div>
                     <div class="col-span-2 md:col-span-1">
@@ -396,21 +396,37 @@
 
     <x-section-border />
 
-    <form wire:submit="save_new_user_initial_token">
+    <form wire:submit="save_other_settings">
         <x-section class="mt-7 sm:mt-0" card>
-            <x-slot:title>{{ __('New User Initial Token') }}</x-slot:title>
-            <x-slot:description>{{ __('Every time a new user joins, they will receive an initial token to access the AI based on this configuration.') }}</x-slot:description>
+            <x-slot:title>{{ __('Others') }}</x-slot:title>
+            <x-slot:description>{{ __('Other Configuration.') }}</x-slot:description>
             <x-slot:form>
                 <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <span>{{ __('Every time a new user joins, they will receive an initial token to access the AI based on this configuration.') }}</span>
+                    </div>
                     <div class="col-span-2 sm:col-span-1">
                         <x-label>{{ __('Initial Token for New User') }}</x-label>
                         <x-input-secondary type="number" wire:model="new_user_initial_token" class="w-full mt-2" />
                         <x-input-error for="new_user_initial_token" />
                     </div>
                 </div>
+                <hr class="border-main-300 dark:border-main-800">
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <span>{{ __('When this feature is enabled, while users may not be able to create new AIs, they can still edit existing AIs that they have previously created.') }}</span>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <label class="flex gap-3 items-center cursor-pointer">
+                            <input type="checkbox" wire:model="only_admin_can_create_ai">
+                            <span>{{ __('Tick this option if you prefer only an Admin to have the ability to create an AI.') }}</span>
+                        </label>
+                        <x-input-error for="new_user_initial_token" />
+                    </div>
+                </div>
             </x-slot:form>
             <x-slot:actions>
-                @if ($saved_states['new_user_initial_token'])
+                @if ($saved_states['other_settings'])
                     <span class="text-main-500 mr-5">{{ __('Saved.') }}</span>
                 @endif
                 <x-button type="submit">{{ __('Save Changes') }}</x-button>

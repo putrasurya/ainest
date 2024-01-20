@@ -3,6 +3,8 @@
 namespace App\Livewire\Prompt;
 
 use App\Enums\AiTypeEnum;
+use App\Enums\WebConfigEnum;
+use App\Helpers\WebConfig;
 use App\Livewire\Forms\PromptEditorForm;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Rule;
@@ -31,6 +33,11 @@ class FormCreate extends Component
 
     public function save(): void
     {
+        if (WebConfig::Boolean(WebConfigEnum::OnlyAdminCanCreateAi)) {
+            $this->addError('restriction', 'Your action has been cancelled as only an Admin is permitted to create an AI.');
+            return;
+        }
+
         $this->form->ai_type = $this->ai_type;
         $prompt = $this->form->store();
         session()->flash('flash.bannerStyle', 'success');

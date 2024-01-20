@@ -63,6 +63,7 @@ class Settings extends Component
     public string $token_image_1024x1024;
 
     public string $new_user_initial_token;
+    public bool $only_admin_can_create_ai;
 
     public bool $login_with_facebook;
     public bool $login_with_google;
@@ -76,7 +77,7 @@ class Settings extends Component
         'membership_setting' => false,
         'openai_setting' => false,
         'ai_model_and_token_setting' => false,
-        'new_user_initial_token' => false,
+        'other_settings' => false,
         '3rd_party_login' => false
     ];
 
@@ -109,6 +110,7 @@ class Settings extends Component
         $this->token_image_1024x1024 = WebConfig::String(WebConfigEnum::OpenAiTokenImage1024x1024);
 
         $this->new_user_initial_token = WebConfig::String(WebConfigEnum::NewUserInitialToken);
+        $this->only_admin_can_create_ai = WebConfig::Boolean(WebConfigEnum::OnlyAdminCanCreateAi);
 
         $this->login_with_google = WebConfig::Boolean(WebConfigEnum::OAuthGoogle);
         $this->login_with_facebook = WebConfig::Boolean(WebConfigEnum::OAuthFacebook);
@@ -230,7 +232,7 @@ class Settings extends Component
         $this->saved_states['ai_model_and_token_setting'] = true;
     }
 
-    public function save_new_user_initial_token(): void
+    public function save_other_settings(): void
     {
         $validate = $this->validate([
             'new_user_initial_token' => 'required|numeric',
@@ -238,8 +240,9 @@ class Settings extends Component
         if (!$validate) return;
 
         WebConfig::UpdateConfig(WebConfigEnum::NewUserInitialToken, $this->new_user_initial_token);
+        WebConfig::UpdateConfig(WebConfigEnum::OnlyAdminCanCreateAi, $this->only_admin_can_create_ai);
 
-        $this->saved_states['new_user_initial_token'] = true;
+        $this->saved_states['other_settings'] = true;
     }
 
     #[Layout('layouts.app')]

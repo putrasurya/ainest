@@ -34,6 +34,10 @@
     #brand {
         @apply shrink-0 flex items-center;
 
+        &.only-admin-true, &.only-admin-1 {
+            @apply items-center w-auto;
+        }
+
         .logo-mobile {
             @apply inline-block;
         }
@@ -143,6 +147,10 @@
         }
 
         #brand {
+            &.only-admin-true, &.only-admin-1 {
+                @apply items-start w-full;
+            }
+
             .logo-mobile {
                 @apply hidden;
             }
