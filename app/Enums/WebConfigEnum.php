@@ -76,4 +76,9 @@ enum WebConfigEnum {
     case OAuthLinkedIn;
     #[ConfigRetrieval(path: 'ainest.oauth.twitter')]
     case OAuthTwitter;
+
+    #[ConfigRetrieval(path: 'ainest.lang.main')]
+    case LangMain;
+    #[ConfigRetrieval(path: 'ainest.lang.user_has_preference')]
+    case LangUserHasPreference;
 }

@@ -396,6 +396,44 @@
 
     <x-section-border />
 
+    <form wire:submit="save_language_setting">
+        <x-section class="mt-7 sm:mt-0" card>
+            <x-slot:title>{{ __('Language') }}</x-slot:title>
+            <x-slot:description>{{ __('Languages Setting.') }}</x-slot:description>
+            <x-slot:form>
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>{{ __('App Main Language') }}</x-label>
+                        <x-select wire:model="app_lang" class="w-full mt-2">
+                            <option value=""></option>
+                            @foreach ($langs as $lang)
+                            <option value="{{ $lang }}">{{ Locale::getDisplayLanguage($lang) }}</option>
+                            @endforeach
+                        </x-select>
+                        <x-input-error for="app_lang" />
+                    </div>
+                    <hr class="col-span-2 border-main-300 dark:border-main-800">
+                    <div class="col-span-2">
+                        <label class="flex gap-3 items-center cursor-pointer">
+                            <input type="checkbox" wire:model="app_lang_user_has_preference">
+                            <span>{{ __('Tick this option to let user has language preference') }}</span>
+                        </label>
+                        <x-input-error for="app_lang_user_has_preference" />
+                    </div>
+                </div>
+            </x-slot:form>
+            <x-slot:actions>
+                @if ($saved_states['save_language_setting'])
+                    <span class="text-main-500 mr-5">{{ __('Saved.') }}</span>
+                @endif
+                <x-button type="submit">{{ __('Save Changes') }}</x-button>
+            </x-slot:actions>
+        </x-section>
+    </form>
+
+
+    <x-section-border />
+
     <form wire:submit="save_other_settings">
         <x-section class="mt-7 sm:mt-0" card>
             <x-slot:title>{{ __('Others') }}</x-slot:title>

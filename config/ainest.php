@@ -52,5 +52,10 @@ return [
         'google' => false,
         'linkedin' => false,
         'twitter' => false
+    ],
+
+    'lang' => [
+        'main' => env('AINEST_LANG_MAIN', 'en'),
+        'user_has_preference' => env('AINEST_LANG_USER_HAS_PREFERENCE', false)
     ]
 ];
