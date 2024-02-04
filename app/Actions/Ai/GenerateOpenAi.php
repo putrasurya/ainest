@@ -4,6 +4,7 @@ namespace App\Actions\Ai;
 
 use App\Enums\WebConfigEnum;
 use App\Helpers\WebConfig;
+use App\Models\Prompt;
 use OpenAI;
 
 trait GenerateOpenAi
@@ -11,6 +12,7 @@ trait GenerateOpenAi
     public string $model;
     public string $result = '';
     public array $messages = [];
+    public array $messages_truncated = [];
     public int $totalTokens = 0;
     public int $promptTokens = 0;
     public int $completionTokens = 0;
@@ -51,5 +53,50 @@ trait GenerateOpenAi
             ['role' => 'system', 'content' => 'You are a helpful assistant.'],
             ['role' => 'user', 'content' => $this->prompt]
         ];
+    }
+
+    protected function applyMessageToConversation(Prompt $prompt, array $conversation, string $message): void
+    {
+        $this->setupChatTraining($prompt);
+
+        if (count($conversation) > 0) {
+            $this->messages_truncated = array_merge($this->messages, $this->takeAtLeastMessagesFromConversation($conversation));
+            $this->messages = array_merge($this->messages, $conversation);
+        }
+
+        $this->messages_truncated[] = ['role' => 'user', 'content' => $message];
+        $this->messages[] = ['role' => 'user', 'content' => $message];
+    }
+
+    private function setupChatTraining(Prompt $prompt)
+    {
+        for ($x=0; $x<count($prompt->chat_training_set_roles); $x++) {
+            $this->messages[] = [
+                'role' => $prompt->chat_training_set_roles[$x],
+                'content' => $prompt->chat_training_set_contents[$x],
+            ];
+            $this->messages_truncated[] = [
+                'role' => $prompt->chat_training_set_roles[$x],
+                'content' => $prompt->chat_training_set_contents[$x],
+            ];
+        }
+    }
+
+    private function takeAtLeastMessagesFromConversation(array $conversation)
+    {
+        $messages = [];
+
+        for ($x=count($conversation)-2; $x<count($conversation); $x++) {
+            if (isset($conversation[$x])) {
+                $messages[] = [
+                    'role' => $conversation[$x]['role'],
+                    'content' => $conversation[$x]['content']
+                ];        
+                continue;
+            }
+            break;
+        }
+
+        return $messages;
     }
 }

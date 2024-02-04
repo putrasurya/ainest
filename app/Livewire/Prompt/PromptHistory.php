@@ -18,6 +18,7 @@ class PromptHistory extends Component
     {
         $histories = Models\PromptResult::wherePromptId($this->prompt->id)
             ->whereUserId(Auth::id())
+            ->where('conversation_is_open', false) // Add this condition
             ->latest()
             ->paginate(42);
 

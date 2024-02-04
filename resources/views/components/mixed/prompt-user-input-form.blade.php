@@ -7,7 +7,7 @@
         </x-slot>
 
         <x-slot name="description">
-            {{ __('User will input to your prompt, and the result of the input can you use into your prompt editor') }}
+            {{ __('When a user engages with this AI, a form field is generated for them. Each field is marked with double curly brackets, referred to as an "Input Hook", such as') }}&lcub;&lcub;topic&rcub;&rcub;. {{ __('This hook functions as a placeholder, which will be replaced with the actual user input when the AI is put to use. Kindly include this "Input Hook" in your prompt editor.') }}
         </x-slot>
 
         <x-slot name="form">
@@ -19,7 +19,9 @@
                     <div wire:key="user-input-{{ $index }}" class="flex gap-5">
                         <div class="flex flex-col gap-4 items-center">
                             <span class="bg-main-200 dark:bg-main-950 rounded px-1">#{{ $index+1 }}</span>
-                            <button wire:click="remove_input({{ $index }})" class="bg-red-200 dark:bg-red-800 hover:bg-red-300 dark:hover:bg-red-700 rounded px-2">&times;</button>
+                            @if (count($form->input_name) > 1)
+                                <button wire:click="remove_input({{ $index }})" class="bg-red-200 dark:bg-red-800 hover:bg-red-300 dark:hover:bg-red-700 rounded px-2">&times;</button>
+                            @endif
                         </div>
                         <div class="flex gap-4 flex-col flex-grow">
                             <div>
@@ -48,10 +50,10 @@
                             </div>
 
                             <div>
-                                        <span class="flex items-center gap-2">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.5 -2.5 24 24" width="20" fill="currentColor"><path d="M12.238 5.472L3.2 14.51l-.591 2.016 1.975-.571 9.068-9.068-1.414-1.415zM13.78 3.93l1.414 1.414 1.318-1.318a.5.5 0 0 0 0-.707l-.708-.707a.5.5 0 0 0-.707 0L13.781 3.93zm3.439-2.732l.707.707a2.5 2.5 0 0 1 0 3.535L5.634 17.733l-4.22 1.22a1 1 0 0 1-1.237-1.241l1.248-4.255 12.26-12.26a2.5 2.5 0 0 1 3.535 0z"></path></svg>
-                                            {{ __('User Input') }}
-                                        </span>
+                                <span class="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.5 -2.5 24 24" width="20" fill="currentColor"><path d="M12.238 5.472L3.2 14.51l-.591 2.016 1.975-.571 9.068-9.068-1.414-1.415zM13.78 3.93l1.414 1.414 1.318-1.318a.5.5 0 0 0 0-.707l-.708-.707a.5.5 0 0 0-.707 0L13.781 3.93zm3.439-2.732l.707.707a2.5 2.5 0 0 1 0 3.535L5.634 17.733l-4.22 1.22a1 1 0 0 1-1.237-1.241l1.248-4.255 12.26-12.26a2.5 2.5 0 0 1 3.535 0z"></path></svg>
+                                    {{ __('User Input') }}
+                                </span>
 
                                 <div class="grow mt-3">
                                     <x-input-secondary wire:model="form.input_label.{{ $index }}" placeholder="{{ __('Label') }}" type="text" class="block w-full" />
@@ -100,12 +102,12 @@
         </x-slot>
 
         <x-slot name="description">
-            {{ __('This is where you construct your prompt, you can use the user input by wrapping it inside double curly bracket,') }} <span class="whitespace-nowrap">{{ __('example:') }} &lcub;&lcub; {{ __('subject') }} &rcub;&rcub;</span>
+            {{ __('This is where you construct your prompt. The user input placeholder should be encased in double curly brackets,') }} <span class="whitespace-nowrap">{{ __('like this:') }} &lcub;&lcub; {{ __('subject') }} &rcub;&rcub;</span>. {{ __('When the AI is put into use, this placeholder will be replaced with the actual user input form.') }}
         </x-slot>
 
         <x-slot name="form">
             <div class="col-span-6">
-                <x-textarea wire:model="form.prompt" rows="7" resize placeholder="{{ __('Prompt example:&#10;&#10;I run a blog aimed at &lcub;&lcub; audience &rcub;&rcub; about &lcub;&lcub; topic &rcub;&rcub;. Come up with 10 ideas that I could write about on my blog. For each idea, suggest 3 different titles.') }}" class="block w-full" />
+                <x-textarea wire:model="form.prompt" rows="7" resize placeholder="{{ __('Prompt example:') }}&#13;&#10;&#13;&#10;{{ __('I run a blog aimed at') }} &#123;&#123;{{ __('audience') }}&#125;&#125; {{ __('about') }} &#123;&#123;{{ __('topic') }}&#125;&#125;. {{ __('Come up with 10 ideas that I could write about on my blog. For each idea, suggest 3 different titles.') }}" class="block w-full" />
                 <x-input-error for="form.prompt" class="mt-2" />
             </div>
         </x-slot>

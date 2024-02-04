@@ -31,7 +31,9 @@ class Prompt extends Model
         'input_type',
         'input_options',
         'is_featured',
-        'is_private'
+        'is_private',
+        'chat_training_set_roles',
+        'chat_training_set_contents'
     ];
 
     protected $casts = [
@@ -41,7 +43,9 @@ class Prompt extends Model
         'input_type' => 'array',
         'input_options' => 'array',
         'is_featured' => 'bool',
-        'is_private' => 'bool'
+        'is_private' => 'bool',
+        'chat_training_set_roles' => 'array',
+        'chat_training_set_contents' => 'array'
     ];
 
     protected $with = [

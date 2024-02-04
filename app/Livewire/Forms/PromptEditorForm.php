@@ -56,6 +56,21 @@ class PromptEditorForm extends Form
     ])]
     public array $input_options = [''];
 
+    #[Rule([
+        'form.chat_training_set_roles.*' => 'required|alpha_dash|max:25'
+    ], attribute: [
+        'form.chat_training_set_roles.*' => 'Role'
+    ])]
+    public array $chat_training_set_roles = ['system', 'user'];
+
+    #[Rule([
+        'form.chat_training_set_contents' => 'array_size_match:form.chat_training_set_roles',
+        'form.chat_training_set_contents.*' => 'required|max:500'
+    ], message: [
+        'form.chat_training_set_contents.*' => 'Required'
+    ])]
+    public array $chat_training_set_contents = ['You are a helpful assistant.', 'I will ask anything about healthy food.'];
+
     public string $prompt_tags = '';
 
     public AiTypeEnum $ai_type = AiTypeEnum::Text;
@@ -83,9 +98,46 @@ class PromptEditorForm extends Form
         $this->input_options = array_values($this->input_options);
     }
 
+    public function add_training(): void
+    {
+        $this->chat_training_set_roles[] = 'system';
+        $this->chat_training_set_contents[] = '';
+    }
+
+    public function remove_training($index): void
+    {
+        unset($this->chat_training_set_roles[$index]);
+        unset($this->chat_training_set_contents[$index]);
+        $this->chat_training_set_roles = array_values($this->chat_training_set_roles);
+        $this->chat_training_set_contents = array_values($this->chat_training_set_contents);
+    }
+
+    private function prefilled_input_hooks(): void
+    {
+        $this->prompt = 'empty';
+        $this->input_name = ['empty'];
+        $this->input_label = ['empty'];
+        $this->input_type = ['text'];
+        $this->input_options = ['empty'];
+    }
+
+    private function prefilled_pre_conversations(): void
+    {
+        $this->chat_training_set_roles = ['system'];
+        $this->chat_training_set_contents = ['You are a helpful assistant.'];
+    }
+
     public function store(): Prompt
     {
         $prompt = null;
+
+
+        if ($this->ai_type === AiTypeEnum::Chat) {
+            $this->prefilled_input_hooks();
+        } else {
+            $this->prefilled_pre_conversations();
+        }
+
         $prompt_values = $this->validate();
         $prompt_values['ai_type'] = $this->ai_type;
 
@@ -153,5 +205,18 @@ class PromptEditorForm extends Form
         $tags = array_filter($tags, fn ($tag) => !is_null($tag) && $tag !== '');
 
         return array_unique($tags);
+    }
+
+    public function reset_fields()
+    {
+        $this->reset(
+            'prompt',
+            'input_name',
+            'input_label',
+            'input_type',
+            'input_options',
+            'chat_training_set_roles',
+            'chat_training_set_contents',
+        );
     }
 }

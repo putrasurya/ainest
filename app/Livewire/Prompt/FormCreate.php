@@ -20,6 +20,7 @@ class FormCreate extends Component
     public function set_ai_type(string $ai_type)
     {
         $this->ai_type = AiTypeEnum::from($ai_type);
+        $this->form->reset_fields();
     }
 
     public function add_input(): void
@@ -30,6 +31,16 @@ class FormCreate extends Component
     public function remove_input($index): void
     {
         $this->form->remove_input($index);
+    }
+
+    public function add_training(): void
+    {
+        $this->form->add_training();
+    }
+
+    public function remove_training($index): void
+    {
+        $this->form->remove_training($index);
     }
 
     public function save(): void

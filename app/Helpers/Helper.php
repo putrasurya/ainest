@@ -126,4 +126,9 @@ class Helper
         ksort($langs);
         return array_values($langs);
     }
+  
+    public static function ApproximateTokenCount($text) 
+    {
+        return ceil(mb_strlen($text, 'UTF-8') / 4);
+    }
 }

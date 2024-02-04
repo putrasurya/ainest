@@ -10,7 +10,7 @@
 
             <span class="leading-tight whitespace-nowrap">
                 <small class="text-main-500 block text-xs">{{ __('Token left') }}</small>
-                {{ $user->token->token_formatted }}
+                {{ $current_user_token }}
             </span>
         </div>
 

@@ -112,7 +112,8 @@ class User extends Authenticatable
     {
         return $this->hasOne(UserState::class)->withDefault([
             'navigation_maximize' => true,
-            'dark_mode' => false
+            'dark_mode' => false,
+            'language' => 'en'
         ]);
     }
 

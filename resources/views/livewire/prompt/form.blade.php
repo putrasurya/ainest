@@ -46,6 +46,10 @@
             <x-mixed.prompt-user-input-form :form="$form" />
         @endif
 
+        @if ($ai_type === \App\Enums\AiTypeEnum::Chat)
+            <x-mixed.prompt-ai-chat-training-form :form="$form" />
+        @endif
+
         <x-section-border />
 
         <x-section class="mt-7 sm:mt-0">
