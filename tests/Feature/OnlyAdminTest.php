@@ -19,6 +19,9 @@ test("user can create AI when create AI option of only admin is off", function (
     $role->role_id = $admin_role->id;
     $role->save();
 
+    // action switch off (not only admin can create AI)
+    WebConfig::UpdateConfig(WebConfigEnum::OnlyAdminCanCreateAi, false);
+
     // assert
     $this->actingAs($user)->get('/explore')->assertSeeText('Create AI');
     $this->actingAs($admin)->get('/explore')->assertSeeText('Create AI');

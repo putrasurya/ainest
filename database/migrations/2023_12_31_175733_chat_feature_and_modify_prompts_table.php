@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::table('prompts', function (Blueprint $table) {
             $table->removeColumn('chat_training');
-            $table->json('chat_training_set_roles');
-            $table->json('chat_training_set_contents');
+            $table->json('chat_training_set_roles')->nullable();
+            $table->json('chat_training_set_contents')->nullable();
         });
     }
 
