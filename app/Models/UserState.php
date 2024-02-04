@@ -16,6 +16,7 @@ class UserState extends Model
         'user_id',
         'navigation_maximize',
         'dark_mode',
+        'language'
     ];
 
     protected $casts = [

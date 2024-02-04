@@ -9,6 +9,7 @@
             <div class="hidden md:flex md:items-center sm:ml-6 md:gap-3">
                 <livewire:layouts.membership-bar />
                 <livewire:layouts.light-dark-bar />
+                <livewire:layouts.language-preference/>
 
                 <!-- Settings Dropdown -->
                 <div class="ml-3 relative">

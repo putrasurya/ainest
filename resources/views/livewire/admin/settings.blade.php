@@ -181,6 +181,58 @@
 
     <x-section-border />
 
+    <form wire:submit="save_3rd_party_login">
+        <x-section class="mt-7 sm:mt-0" card>
+            <x-slot:title>{{ __('3rd Party Login') }}</x-slot:title>
+            <x-slot:description>{{ __('Enable or Disable 3rd Party Login Options') }}</x-slot:description>
+            <x-slot:form>
+                <div class="col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="col-span-2">
+                        <x-box-yellow>
+                            {{ __('The checkboxes you see below are specifically created to turn on or turn off the login button on the user interface. Before setting up the Client ID and Secret Key for each provider, you first need to modify the .env file. Please check the guidance document for more detailed instructions on how to set up logins through third parties.') }}
+                        </x-box-yellow>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <label class="flex gap-3 items-center cursor-pointer">
+                            <input type="checkbox" wire:model="login_with_google">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="28" fill="currentColor"><path d="M7.188 9.034a2.972 2.972 0 0 0 .028 2.01 2.973 2.973 0 0 0 4.285 1.522 2.98 2.98 0 0 0 1.283-1.522H10.11V9.066h4.803a5.005 5.005 0 0 1-1.783 4.833A5 5 0 1 1 10 5c1.213.001 2.326.433 3.191 1.152l-1.62 1.326a2.974 2.974 0 0 0-4.384 1.557h.001z"></path><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm0 2C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10z"></path></svg>
+                            <span>{{ __('Login with Google') }}</span>
+                        </label>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <label class="flex gap-3 items-center cursor-pointer">
+                            <input type="checkbox" wire:model="login_with_facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="28" fill="currentColor"><path d="M8.695 6.937v1.377H7.687v1.683h1.008V15h2.072V9.997h1.39s.131-.807.194-1.69h-1.576v-1.15c0-.173.226-.404.45-.404h1.128V5h-1.535C8.644 5 8.695 6.685 8.695 6.937z"></path><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm0 2C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10z"></path></svg>
+                            <span>{{ __('Login with Facebook') }}</span>
+                        </label>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <label class="flex gap-3 items-center cursor-pointer">
+                            <input type="checkbox" wire:model="login_with_linkedin">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="28" fill="currentColor"><path d="M15 11.13v3.697h-2.143v-3.45c0-.866-.31-1.457-1.086-1.457-.592 0-.945.398-1.1.784-.056.138-.071.33-.071.522v3.601H8.456s.029-5.842 0-6.447H10.6v.913l-.014.021h.014v-.02c.285-.44.793-1.066 1.932-1.066 1.41 0 2.468.922 2.468 2.902zM6.213 5.271C5.48 5.271 5 5.753 5 6.385c0 .62.466 1.115 1.185 1.115h.014c.748 0 1.213-.496 1.213-1.115-.014-.632-.465-1.114-1.199-1.114zm-1.086 9.556h2.144V8.38H5.127v6.447z"></path><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm0 2C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10z"></path></svg>
+                            <span>{{ __('Login with LinkedIn') }}</span>
+                        </label>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <label class="flex gap-3 items-center cursor-pointer">
+                            <input type="checkbox" wire:model="login_with_twitter">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="28" fill="currentColor"><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm0 2C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10z"></path><path d="M15 6.947c-.368.16-.763.27-1.178.318.424-.25.748-.646.902-1.117-.398.231-.836.4-1.304.49A2.06 2.06 0 0 0 11.923 6c-1.133 0-2.051.905-2.051 2.02 0 .158.018.312.053.46a5.854 5.854 0 0 1-4.228-2.11 1.982 1.982 0 0 0-.278 1.015c0 .7.363 1.32.913 1.681a2.076 2.076 0 0 1-.93-.253v.025a2.03 2.03 0 0 0 1.646 1.98 2.108 2.108 0 0 1-.927.034 2.049 2.049 0 0 0 1.916 1.403 4.156 4.156 0 0 1-2.548.864c-.165 0-.328-.01-.489-.028A5.863 5.863 0 0 0 8.144 14c3.774 0 5.837-3.078 5.837-5.748l-.007-.262A4.063 4.063 0 0 0 15 6.947z"></path></svg>
+                            <span>{{ __('Login with Twitter') }}</span>
+                        </label>
+                    </div>
+                </div>
+            </x-slot:form>
+            <x-slot:actions>
+                @if ($saved_states['3rd_party_login'])
+                    <span class="text-main-500 mr-5">{{ __('Saved.') }}</span>
+                @endif
+                <x-button type="submit">{{ __('Save Changes') }}</x-button>
+            </x-slot:actions>
+        </x-section>
+    </form>
+
+    <x-section-border />
+
     <form wire:submit="save_number_and_format">
         <x-section class="mt-7 sm:mt-0" card>
             <x-slot:title>{{ __('Number & Currency') }}</x-slot:title>
@@ -344,21 +396,75 @@
 
     <x-section-border />
 
-    <form wire:submit="save_new_user_initial_token">
+    <form wire:submit="save_language_setting">
         <x-section class="mt-7 sm:mt-0" card>
-            <x-slot:title>{{ __('New User Initial Token') }}</x-slot:title>
-            <x-slot:description>{{ __('Every time a new user joins, they will receive an initial token to access the AI based on this configuration.') }}</x-slot:description>
+            <x-slot:title>{{ __('Language') }}</x-slot:title>
+            <x-slot:description>{{ __('Languages Setting.') }}</x-slot:description>
             <x-slot:form>
                 <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>{{ __('App Main Language') }}</x-label>
+                        <x-select wire:model="app_lang" class="w-full mt-2">
+                            <option value=""></option>
+                            @foreach ($langs as $lang)
+                            <option value="{{ $lang }}">{{ Locale::getDisplayLanguage($lang) }}</option>
+                            @endforeach
+                        </x-select>
+                        <x-input-error for="app_lang" />
+                    </div>
+                    <hr class="col-span-2 border-main-300 dark:border-main-800">
+                    <div class="col-span-2">
+                        <label class="flex gap-3 items-center cursor-pointer">
+                            <input type="checkbox" wire:model="app_lang_user_has_preference">
+                            <span>{{ __('Tick this option to let user has language preference') }}</span>
+                        </label>
+                        <x-input-error for="app_lang_user_has_preference" />
+                    </div>
+                </div>
+            </x-slot:form>
+            <x-slot:actions>
+                @if ($saved_states['save_language_setting'])
+                    <span class="text-main-500 mr-5">{{ __('Saved.') }}</span>
+                @endif
+                <x-button type="submit">{{ __('Save Changes') }}</x-button>
+            </x-slot:actions>
+        </x-section>
+    </form>
+
+
+    <x-section-border />
+
+    <form wire:submit="save_other_settings">
+        <x-section class="mt-7 sm:mt-0" card>
+            <x-slot:title>{{ __('Others') }}</x-slot:title>
+            <x-slot:description>{{ __('Other Configuration.') }}</x-slot:description>
+            <x-slot:form>
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <span>{{ __('Every time a new user joins, they will receive an initial token to access the AI based on this configuration.') }}</span>
+                    </div>
                     <div class="col-span-2 sm:col-span-1">
                         <x-label>{{ __('Initial Token for New User') }}</x-label>
                         <x-input-secondary type="number" wire:model="new_user_initial_token" class="w-full mt-2" />
                         <x-input-error for="new_user_initial_token" />
                     </div>
                 </div>
+                <hr class="border-main-300 dark:border-main-800">
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <span>{{ __('When this feature is enabled, while users may not be able to create new AIs, they can still edit existing AIs that they have previously created.') }}</span>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <label class="flex gap-3 items-center cursor-pointer">
+                            <input type="checkbox" wire:model="only_admin_can_create_ai">
+                            <span>{{ __('Tick this option if you prefer only an Admin to have the ability to create an AI.') }}</span>
+                        </label>
+                        <x-input-error for="new_user_initial_token" />
+                    </div>
+                </div>
             </x-slot:form>
             <x-slot:actions>
-                @if ($saved_states['new_user_initial_token'])
+                @if ($saved_states['other_settings'])
                     <span class="text-main-500 mr-5">{{ __('Saved.') }}</span>
                 @endif
                 <x-button type="submit">{{ __('Save Changes') }}</x-button>

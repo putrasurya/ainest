@@ -4,6 +4,7 @@ namespace App\Livewire\Admin;
 
 use App\Attributes\ConfigRetrieval;
 use App\Enums\WebConfigEnum;
+use App\Helpers\Helper;
 use App\Helpers\WebConfig;
 use App\Models\Webconfigs;
 use Illuminate\Support\Facades\Artisan;
@@ -63,6 +64,16 @@ class Settings extends Component
     public string $token_image_1024x1024;
 
     public string $new_user_initial_token;
+    public bool $only_admin_can_create_ai;
+
+    public bool $login_with_facebook;
+    public bool $login_with_google;
+    public bool $login_with_linkedin;
+    public bool $login_with_twitter;
+
+    public array $langs = [];
+    public string $app_lang = 'en';
+    public bool $app_lang_user_has_preference = false;
 
     public array $saved_states = [
         'number_and_currency' => false,
@@ -71,7 +82,9 @@ class Settings extends Component
         'membership_setting' => false,
         'openai_setting' => false,
         'ai_model_and_token_setting' => false,
-        'new_user_initial_token' => false,
+        'other_settings' => false,
+        '3rd_party_login' => false,
+        'save_language_setting' => false
     ];
 
     public function mount(): void
@@ -103,6 +116,17 @@ class Settings extends Component
         $this->token_image_1024x1024 = WebConfig::String(WebConfigEnum::OpenAiTokenImage1024x1024);
 
         $this->new_user_initial_token = WebConfig::String(WebConfigEnum::NewUserInitialToken);
+        $this->only_admin_can_create_ai = WebConfig::Boolean(WebConfigEnum::OnlyAdminCanCreateAi);
+
+        $this->login_with_google = WebConfig::Boolean(WebConfigEnum::OAuthGoogle);
+        $this->login_with_facebook = WebConfig::Boolean(WebConfigEnum::OAuthFacebook);
+        $this->login_with_linkedin = WebConfig::Boolean(WebConfigEnum::OAuthLinkedIn);
+        $this->login_with_twitter = WebConfig::Boolean(WebConfigEnum::OAuthTwitter);
+
+        $this->app_lang = WebConfig::String(WebConfigEnum::LangMain);
+        $this->app_lang_user_has_preference = WebConfig::String(WebConfigEnum::LangUserHasPreference);
+
+        $this->langs = Helper::get_available_languages();
     }
 
     public function save_theme(): void
@@ -142,6 +166,15 @@ class Settings extends Component
         WebConfig::UpdateConfig(WebConfigEnum::AppLandingPageIsLoginPage, $this->landing_page_is_login_page);
         WebConfig::UpdateConfig(WebConfigEnum::AppLandingPageCustomFilePath, $this->landing_page_custom_path);
         $this->saved_states['landing_page'] = true;
+    }
+
+    public function save_3rd_party_login(): void
+    {
+        WebConfig::UpdateConfig(WebConfigEnum::OAuthTwitter, $this->login_with_twitter);
+        WebConfig::UpdateConfig(WebConfigEnum::OAuthGoogle, $this->login_with_google);
+        WebConfig::UpdateConfig(WebConfigEnum::OAuthLinkedIn, $this->login_with_linkedin);
+        WebConfig::UpdateConfig(WebConfigEnum::OAuthFacebook, $this->login_with_facebook);
+        $this->saved_states['3rd_party_login'] = true;
     }
 
     public function save_number_and_format(): void
@@ -210,7 +243,7 @@ class Settings extends Component
         $this->saved_states['ai_model_and_token_setting'] = true;
     }
 
-    public function save_new_user_initial_token(): void
+    public function save_other_settings(): void
     {
         $validate = $this->validate([
             'new_user_initial_token' => 'required|numeric',
@@ -218,8 +251,22 @@ class Settings extends Component
         if (!$validate) return;
 
         WebConfig::UpdateConfig(WebConfigEnum::NewUserInitialToken, $this->new_user_initial_token);
+        WebConfig::UpdateConfig(WebConfigEnum::OnlyAdminCanCreateAi, $this->only_admin_can_create_ai);
 
-        $this->saved_states['new_user_initial_token'] = true;
+        $this->saved_states['other_settings'] = true;
+    }
+
+    public function save_language_setting(): void
+    {
+        $validate = $this->validate([
+            'app_lang' => 'required',
+        ]);
+        if (!$validate) return;
+
+        WebConfig::UpdateConfig(WebConfigEnum::LangMain, $this->app_lang);
+        WebConfig::UpdateConfig(WebConfigEnum::LangUserHasPreference, $this->app_lang_user_has_preference);
+
+        $this->saved_states['save_language_setting'] = true;
     }
 
     #[Layout('layouts.app')]

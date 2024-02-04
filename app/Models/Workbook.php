@@ -14,6 +14,7 @@ class Workbook extends Model
     use SoftDeletes;
     use HasUlids;
     use HasDateFormat;
+    use HasFactory;
 
     protected $fillable = [
         'title',
@@ -24,6 +25,6 @@ class Workbook extends Model
 
     public function prompt(): BelongsTo
     {
-        return $this->belongsTo(Prompt::class);
+        return $this->belongsTo(Prompt::class)->withDefault();
     }
 }

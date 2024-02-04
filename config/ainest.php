@@ -43,6 +43,19 @@ return [
     ],
 
     'other' => [
-        'new_user_initial_token' => env('AINEST_OTHER_NEW_USER_INITIAL_TOKEN', 10000)
+        'new_user_initial_token' => env('AINEST_OTHER_NEW_USER_INITIAL_TOKEN', 10000),
+        'only_admin_can_create_ai' => env('AINEST_OTHER_ONLY_ADMIN_CAN_CREATE_AI', false),
+    ],
+
+    'oauth' => [
+        'facebook' => false,
+        'google' => false,
+        'linkedin' => false,
+        'twitter' => false
+    ],
+
+    'lang' => [
+        'main' => env('AINEST_LANG_MAIN', 'en'),
+        'user_has_preference' => env('AINEST_LANG_USER_HAS_PREFERENCE', false)
     ]
 ];

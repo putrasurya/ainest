@@ -9,8 +9,6 @@ use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Str;
-use OpenAI\Responses\Completions;
 
 class PromptResult extends Model
 {
@@ -28,20 +26,39 @@ class PromptResult extends Model
         'completion_finish_reason',
         'user_input_log',
         'user_id',
-        'prompt_id'
+        'prompt_id',
+        'conversation_is_open'
     ];
 
     protected $casts = [
         'user_input_log' => 'array',
-        'messages' => 'array'
+        'messages' => 'array',
+        'conversation_is_open' => 'bool'
     ];
 
     protected $dispatchesEvents = [
-        'created' => PromptUsedEvent::class
+        'created' => PromptUsedEvent::class,
     ];
 
     public function resultBr(): Attribute
     {
         return Attribute::get(fn () => nl2br($this->result));
+    }
+
+    public function scopeHasOpenConversation($query, $userId, $promptId)
+    {
+        return $query->where('user_id', $userId)
+            ->where('prompt_id', $promptId)
+            ->where('conversation_is_open', true);
+    }
+
+    public function conversations()
+    {
+        return $this->hasMany(PromptConversation::class);
+    }
+
+    public function getConversations(): Collection
+    {
+        return $this->conversations()->latest()->get();
     }
 }

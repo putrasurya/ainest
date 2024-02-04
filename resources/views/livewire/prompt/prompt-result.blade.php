@@ -74,17 +74,23 @@
         </div>
     @endif
 
-    <div class="bg-white dark:bg-main-900 rounded-lg p-3 mt-7">
-        <h3 class="text-lg mb-3">{{ __('User Input Log:') }}</h3>
-        <ul class="flex flex-col gap-3">
-            @foreach($result->user_input_log as $subject => $input)
-                <li>
-                    <strong>{{ $subject }}</strong>
-                    <span class="block">» {{ $input }}</span>
-                </li>
-            @endforeach
-        </ul>
-    </div>
+    @if ($prompt->ai_type === \App\Enums\AiTypeEnum::Chat)
+        <x-mixed.chatbox class="mb-4 mt-5" :conversation="$conversation" />
+    @endif
+
+    @if ($prompt->ai_type !== \App\Enums\AiTypeEnum::Chat)
+        <div class="bg-white dark:bg-main-900 rounded-lg p-3 mt-7">
+            <h3 class="text-lg mb-3">{{ __('User Input Log:') }}</h3>
+            <ul class="flex flex-col gap-3">
+                @foreach($result->user_input_log as $subject => $input)
+                    <li>
+                        <strong>{{ $subject }}</strong>
+                        <span class="block">» {{ $input }}</span>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
     <x-dialog-modal wire:model="workbook_form_dialog">
         <x-slot name="title">{{ __('Workbook Title') }}</x-slot>

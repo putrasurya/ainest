@@ -111,4 +111,24 @@ class Helper
         // Write the modified content back to the .env file
         file_put_contents($envPath, $content);
     }
+
+
+    public static function get_available_languages(): array
+    {
+        $langs = [];
+        
+        foreach (scandir(lang_path()) as $k => $file) {
+            if (!is_file(lang_path($file))) continue;
+            $_code = str_replace(".json", "", $file);
+            $langs[ \Locale::getDisplayLanguage($_code) ] = $_code;
+        }
+
+        ksort($langs);
+        return array_values($langs);
+    }
+  
+    public static function ApproximateTokenCount($text) 
+    {
+        return ceil(mb_strlen($text, 'UTF-8') / 4);
+    }
 }

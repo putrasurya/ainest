@@ -3,7 +3,10 @@
 namespace App\Livewire\Prompt;
 
 use App\Enums\AiTypeEnum;
+use App\Enums\WebConfigEnum;
+use App\Helpers\WebConfig;
 use App\Livewire\Forms\PromptEditorForm;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Rule;
 use Livewire\Component;
@@ -17,6 +20,7 @@ class FormCreate extends Component
     public function set_ai_type(string $ai_type)
     {
         $this->ai_type = AiTypeEnum::from($ai_type);
+        $this->form->reset_fields();
     }
 
     public function add_input(): void
@@ -29,8 +33,23 @@ class FormCreate extends Component
         $this->form->remove_input($index);
     }
 
+    public function add_training(): void
+    {
+        $this->form->add_training();
+    }
+
+    public function remove_training($index): void
+    {
+        $this->form->remove_training($index);
+    }
+
     public function save(): void
     {
+        if (!Auth::user()->is_admin() && WebConfig::Boolean(WebConfigEnum::OnlyAdminCanCreateAi)) {
+            $this->addError('restriction', 'Your action has been cancelled as only an Admin is permitted to create an AI.');
+            return;
+        }
+
         $this->form->ai_type = $this->ai_type;
         $prompt = $this->form->store();
         session()->flash('flash.bannerStyle', 'success');

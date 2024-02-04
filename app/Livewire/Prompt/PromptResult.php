@@ -6,6 +6,7 @@ use App\Models\Prompt;
 use App\Models;
 use Illuminate\Support\Facades\Validator;
 use Livewire\Component;
+use Illuminate\Support\Collection;
 
 class PromptResult extends Component
 {
@@ -17,6 +18,7 @@ class PromptResult extends Component
     // internal usage
     public string $result_content;
     public bool $is_saved = false;
+    public Collection $conversation;
 
     // save to workbook prop
     public bool $workbook_form_dialog = false;
@@ -31,6 +33,10 @@ class PromptResult extends Component
         // get history
         $this->result = \App\Models\PromptResult::find($this->result_id);
         $this->result_content = $this->result->result_br;
+
+        if ($this->prompt->ai_type === \App\Enums\AiTypeEnum::Chat) {
+            $this->conversation = $this->result->conversations;
+        }
     }
 
     public function show_workbook_form_dialog(): void

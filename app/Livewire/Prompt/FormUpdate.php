@@ -38,6 +38,16 @@ class FormUpdate extends Component
         $this->form->remove_input($index);
     }
 
+    public function add_training(): void
+    {
+        $this->form->add_training();
+    }
+
+    public function remove_training($index): void
+    {
+        $this->form->remove_training($index);
+    }
+
     public function save(): void
     {
         $this->authorize('update', $this->prompt);

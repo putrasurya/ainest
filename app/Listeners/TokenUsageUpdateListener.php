@@ -24,20 +24,20 @@ class TokenUsageUpdateListener
 
             $token = Auth::user()->token;
 
-            if ($token->token <= $event->result->total_tokens) {
+            if ($token->token <= $event->token_consumed) {
                 $token->token = 0;
             } else {
-                $token->decrement('token', $event->result->total_tokens);
+                $token->decrement('token', $event->token_consumed);
             }
 
             $token->save();
 
             UserTokenLog::create([
                 'user_id' => Auth::id(),
-                'token' => $event->result->total_tokens,
+                'token' => $event->token_consumed,
                 'token_sign' => TokenSignEnum::Minus,
                 'related_table' => 'prompt_result',
-                'related_id' => $event->result->id
+                'related_id' => $event->prompt_id
             ]);
 
             DB::commit();

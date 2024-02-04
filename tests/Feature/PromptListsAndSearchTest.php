@@ -247,7 +247,7 @@ test("search should show no results", function () {
     $should_see_in_order = [
         'Tags',
         'No result',
-        'Prompts',
+        'AI',
         'No result'
     ];
 
