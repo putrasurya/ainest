@@ -3,6 +3,8 @@
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
+use RecursiveIteratorIterator;
+use RecursiveDirectoryIterator;
 
 class DetectUnlistedSentences extends Command
 {
@@ -53,7 +55,20 @@ class DetectUnlistedSentences extends Command
     {
         $allSentences = [];
 
-        $files = glob(base_path('resources/views/**/*.php'));
+        $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(base_path('resources/views')));
+        $files = [];
+        foreach ($iterator as $file) {
+            if ($file->isFile() && $file->getExtension() === 'php') {
+                $files[] = $file->getPathname();
+            }
+        }
+
+        $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(app_path('Livewire')));
+        foreach ($iterator as $file) {
+            if ($file->isFile() && $file->getExtension() === 'php') {
+                $files[] = $file->getPathname();
+            }
+        }
 
         foreach ($files as $file) {
             $content = file_get_contents($file);
