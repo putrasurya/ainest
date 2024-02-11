@@ -140,25 +140,41 @@ class GenerateTranslation extends Command
 
             $this->info('translating '.$totalTranslated.'/'.$totalDictionaries.'...');
 
-            $response = $ai->chat()->create([
-                'model' => $gptModel,
-                'messages' => $messagesToSend
-            ]);
+            $retryCount = 0;
+            $maxRetries = 3;
+            $translationSucceeded = false;
 
-            $result = '';
+            while (!$translationSucceeded && $retryCount < $maxRetries) {
+                try {
+                    $response = $ai->chat()->create([
+                        'model' => $gptModel,
+                        'messages' => $messagesToSend
+                    ]);
 
-            foreach ($response->choices as $choice) {
-                $result .= $choice->message->content;
+                    $result = '';
+
+                    foreach ($response->choices as $choice) {
+                        $result .= $choice->message->content;
+                    }
+
+                    $jsonResult = json_decode($result, true);
+
+                    if (null === $jsonResult) {
+                        // echo $result;
+                        throw new \Exception('Failed. Please try again.');
+                    }
+
+                    $translatedDictionaries = array_merge($translatedDictionaries, $jsonResult);
+                    $translationSucceeded = true;
+                } catch (\Exception $e) {
+                    $retryCount++;
+                    $this->info('Translation failed. Retrying...');
+                }
             }
 
-            $jsonResult = json_decode($result, true);
-
-            if (null === $jsonResult) {
-                echo $result;
-                throw new \Exception('Failed. Please try again.');
+            if (!$translationSucceeded) {
+                throw new \Exception('Translation failed after multiple retries. Aborting.');
             }
-
-            $translatedDictionaries = array_merge($translatedDictionaries, $jsonResult);
         }
 
         return $translatedDictionaries;
