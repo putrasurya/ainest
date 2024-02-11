@@ -19,13 +19,14 @@ class FormUpdate extends Component
     public Prompt $prompt;
     public int $id;
 
-    public string $title = 'Update AI';
+    public string $title;
     public bool $is_saved = false;
     public bool $is_update = true;
     public AiTypeEnum $ai_type;
 
     public function mount($id): void
     {
+        $this->title = __('Update AI');
         $this->prompt = Prompt::find($id);
         $this->form->setPrompt($this->prompt);
         $this->ai_type = $this->prompt->ai_type;

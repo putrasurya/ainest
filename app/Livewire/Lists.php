@@ -33,9 +33,9 @@ class Lists extends Component
     public function define_title(): void
     {
         $this->title = [
-            'lists.my' => 'My AI',
-            'lists.favorite' => 'Favorite AI',
-            'lists.explore' => 'Explore',
+            'lists.my' => __('My AI'),
+            'lists.favorite' => __('Favorite AI'),
+            'lists.explore' => __('Explore'),
             'lists.explore.tags' => $this->tag
         ][ $this->route_name ];
     }

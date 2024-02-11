@@ -85,11 +85,11 @@
 
             <div class="mb-3 cursor-pointer">
                 <span x-show="!more" @click="more = true" class="inline-block whitespace-nowrap text-accent-500 flex gap-1 items-center">
-                    <span>show more</span>
+                    <span>{{ __('show more') }}</span>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="15" fill="currentColor"><path d="M10 11.828L6.464 8.293A1 1 0 0 0 5.05 9.707l4.243 4.243a.997.997 0 0 0 1.414 0l4.243-4.243a1 1 0 1 0-1.414-1.414L10 11.828zM10 20C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10z"></path></svg>
                 </span>
                 <span x-show="more" @click="more = false" class="inline-block whitespace-nowrap text-accent-500 flex gap-1 items-center">
-                    <span>show less</span>
+                    <span>{{ __('show less') }}</span>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="15" fill="currentColor"><path d="M10 9.172l3.536 3.535a1 1 0 0 0 1.414-1.414L10.707 7.05a1 1 0 0 0-1.414 0L5.05 11.293a1 1 0 0 0 1.414 1.414L10 9.172zM10 20C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10z"></path></svg>
                 </span>
             </div>
