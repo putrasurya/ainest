@@ -7,6 +7,7 @@ use App\Models\Prompt;
 use App\Models\PromptMetrics;
 use App\Models\PromptTags;
 use App\Models\Tags;
+use App\Rules\NoReservedNames;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Rule;
 use Livewire\Form;
@@ -26,7 +27,7 @@ class PromptEditorForm extends Form
 
     #[Rule([
         'form.input_name' => 'array_unique',
-        'form.input_name.*' => 'required|alpha_dash|max:25'
+        'form.input_name.*' => ['required', 'alpha_dash', 'max:25', new NoReservedNames]
     ], attribute: [
         'form.input_name.*' => 'hook name'
     ])]
@@ -77,6 +78,9 @@ class PromptEditorForm extends Form
 
     #[Rule('sometimes')]
     public bool $is_private = false;
+
+    #[Rule('sometimes')]
+    public bool $can_use_image = false;
 
     public function add_input(): void
     {
@@ -197,6 +201,7 @@ class PromptEditorForm extends Form
         $this->input_options = $prompt->input_options;
         $this->prompt_tags = $prompt->tags_string_comma;
         $this->is_private = $prompt->is_private;
+        $this->can_use_image = $prompt->can_use_image;
     }
 
     protected function refine_tags(): array

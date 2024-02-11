@@ -131,4 +131,19 @@ class Helper
     {
         return ceil(mb_strlen($text, 'UTF-8') / 4);
     }
+
+    public static function GptVersionDisplay($version) 
+    {
+        return match ($version) {
+            'gpt-4-vision-preview' => 'GPT-4 Vision (Preview)',
+            'gpt-4' => 'GPT-4',
+            'gpt-3.5-turbo' => 'GPT-3.5 Turbo',
+            'gpt-3.5' => 'GPT-3.5',
+            'gpt-3' => 'GPT-3',
+            'dall-e' => 'DALL-E',
+            'dall-e-2' => 'DALL-E 2',
+            'dall-e-3' => 'DALL-E 3',
+            default => 'Unknown',
+        };
+    }
 }

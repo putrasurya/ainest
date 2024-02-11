@@ -94,6 +94,30 @@
         </x-slot>
     </x-section>
 
+    @if ($this->is_using_gpt_vision)
+        <x-section-border />
+
+        <x-section class="mt-7 sm:mt-0">
+            <x-slot name="title">
+                {{ __('Enable Image Upload') }}
+            </x-slot>
+
+            <x-slot name="description">
+                {{ __('It seems that we are using GPT Vision, which allows us to upload an image that the AI can combine with your prompt.') }}
+            </x-slot>
+
+            <x-slot name="form">
+                <div class="col-span-6">
+                    <label class="flex items-center gap-3">
+                        <input wire:model="form.can_use_image" type="checkbox" />
+                        <span>{{ __('Tick this option to enable users to upload an image') }}</span>
+                    </label>
+                    <x-input-error for="form.can_use_image" class="mt-2" />
+                </div>
+            </x-slot>
+        </x-section>
+    @endif
+
     <x-section-border />
 
     <x-section class="mt-7 sm:mt-0">

@@ -59,6 +59,7 @@ class Settings extends Component
 
     public string $gpt_text_model;
     public string $gpt_chat_model;
+    public string $gpt_image_model;
     public string $token_image_256x256;
     public string $token_image_512x512;
     public string $token_image_1024x1024;
@@ -111,6 +112,7 @@ class Settings extends Component
 
         $this->gpt_text_model = WebConfig::String(WebConfigEnum::OpenAiModelText);
         $this->gpt_chat_model = WebConfig::String(WebConfigEnum::OpenAiModelChat);
+        $this->gpt_image_model = WebConfig::String(WebConfigEnum::OpenAiModelImage);
         $this->token_image_256x256 = WebConfig::String(WebConfigEnum::OpenAiTokenImage256x256);
         $this->token_image_512x512 = WebConfig::String(WebConfigEnum::OpenAiTokenImage512x512);
         $this->token_image_1024x1024 = WebConfig::String(WebConfigEnum::OpenAiTokenImage1024x1024);
@@ -237,6 +239,7 @@ class Settings extends Component
 
         WebConfig::UpdateConfig(WebConfigEnum::OpenAiModelText, $this->gpt_text_model);
         WebConfig::UpdateConfig(WebConfigEnum::OpenAiModelChat, $this->gpt_chat_model);
+        WebConfig::UpdateConfig(WebConfigEnum::OpenAiModelImage, $this->gpt_image_model);
         WebConfig::UpdateConfig(WebConfigEnum::OpenAiTokenImage256x256, $this->token_image_256x256);
         WebConfig::UpdateConfig(WebConfigEnum::OpenAiTokenImage512x512, $this->token_image_512x512);
         WebConfig::UpdateConfig(WebConfigEnum::OpenAiTokenImage1024x1024, $this->token_image_1024x1024);

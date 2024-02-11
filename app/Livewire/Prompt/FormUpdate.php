@@ -9,6 +9,9 @@ use App\Models\Scopes\DoNotShowPrivateAiExceptForAdminOrCurrentUserOwnScope;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Rule;
 use Livewire\Component;
+use App\Helpers\WebConfig;
+use App\Enums\WebConfigEnum;
+use Livewire\Attributes\Computed;
 
 class FormUpdate extends Component
 {
@@ -46,6 +49,13 @@ class FormUpdate extends Component
     public function remove_training($index): void
     {
         $this->form->remove_training($index);
+    }
+
+    #[Computed()]
+    public function is_using_gpt_vision(): bool
+    {
+        return str_contains(strtolower(WebConfig::String(WebConfigEnum::OpenAiModelText)), 'vision')
+            && $this->ai_type === AiTypeEnum::Text;
     }
 
     public function save(): void

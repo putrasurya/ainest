@@ -11,13 +11,20 @@ use App\Enums\ImageSizeEnum;
 use App\Models;
 use App\Models\PromptConversation;
 use App\Models\PromptResult;
+use App\Helpers\WebConfig;
+use App\Enums\WebConfigEnum;
 use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
+use Livewire\WithFileUploads;
+use Livewire\Attributes\Rule;
 
 class PromptUse extends Component
 {
+    use WithFileUploads;
+
     // component param
     public Models\Prompt $prompt;
 
@@ -27,6 +34,25 @@ class PromptUse extends Component
     public array $conversation = [];
     public string $chatbox = '';
     public string $message = '';
+
+    #[Rule('image')]
+    public $image_upload;
+    public $image_path;
+
+    // create compute variable called image_temporary_url
+    #[Computed()]
+    public function image_upload_url()
+    {
+        return $this->image_upload->temporaryUrl();
+    }
+
+    #[Computed()]
+    public function can_use_image()
+    {
+        return $this->prompt->can_use_image 
+            && str_contains(strtolower(WebConfig::String(WebConfigEnum::OpenAiModelText)), 'vision')
+            && $this->prompt->ai_type === AiTypeEnum::Text;
+    }
 
     public function mount(): void
     {
@@ -83,7 +109,8 @@ class PromptUse extends Component
                 return;
             }
 
-            $validator = validator()->make($this->user_input,
+            $validator = validator()->make(
+                $this->can_use_image() ? array_merge($this->user_input, ['image_upload' => $this->image_upload]) : $this->user_input,
                 ['*' => 'required'],
                 ['*' => 'This field is required']
             );
@@ -101,9 +128,15 @@ class PromptUse extends Component
             array_values($this->user_input)
         );
 
+        if ($this->can_use_image()) {
+            $image_path = $this->image_upload->storePublicly('public/images/user/'.Auth::id());
+            $this->image_path = str_replace('public', 'storage', $image_path);
+            $this->user_input_log['__image_upload__'] = $this->image_path;
+        }
+
         try {
             if (AiTypeEnum::Text === $this->prompt->ai_type) {
-                $response = app(GenerateOpenAiText::class)($this->prompt, $this->user_input);
+                $response = app(GenerateOpenAiText::class)($this->prompt, $this->user_input, $this->image_path);
             }
 
             if (AiTypeEnum::Image === $this->prompt->ai_type) {

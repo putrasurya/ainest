@@ -58,7 +58,7 @@
                 <div class="col-span-6 grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div class="col-span-1">
                         <x-label for="desktop_logo_light">{{ __('Desktop Logo (Light Mode)') }}</x-label>
-                        <x-input-secondary type="file" wire:model="file_desktop_logo_light" class="mt-2 p-2" />
+                        <x-input-secondary type="file" accept="image/*" wire:model="file_desktop_logo_light" class="mt-2 p-2" />
                         <x-input-error for="file_desktop_logo_light" />
                     </div>
 
@@ -76,7 +76,7 @@
 
                     <div class="col-span-1">
                         <x-label for="desktop_logo_dark">{{ __('Desktop Logo (Dark Mode)') }}</x-label>
-                        <x-input-secondary type="file" wire:model="file_desktop_logo_dark" class="mt-2 p-2" />
+                        <x-input-secondary type="file" accept="image/*" wire:model="file_desktop_logo_dark" class="mt-2 p-2" />
                         <x-input-error for="file_desktop_logo_dark" />
                     </div>
 
@@ -94,7 +94,7 @@
 
                     <div class="col-span-1">
                         <x-label for="mobile_logo_light">{{ __('Mobile Logo (Light Mode)') }}</x-label>
-                        <x-input-secondary type="file" wire:model="file_mobile_logo_light" class="mt-2 p-2" />
+                        <x-input-secondary type="file" accept="image/*" wire:model="file_mobile_logo_light" class="mt-2 p-2" />
                         <x-input-error for="file_mobile_logo_light" />
                     </div>
 
@@ -112,7 +112,7 @@
 
                     <div class="col-span-1">
                         <x-label for="mobile_logo_dark">{{ __('Mobile Logo (Dark Mode)') }}</x-label>
-                        <x-input-secondary type="file" wire:model="file_mobile_logo_dark" class="mt-2 p-2" />
+                        <x-input-secondary type="file" accept="image/*" wire:model="file_mobile_logo_dark" class="mt-2 p-2" />
                         <x-input-error for="file_mobile_logo_dark" />
                     </div>
 
@@ -130,7 +130,7 @@
 
                     <div class="col-span-1">
                         <x-label for="authentication_background">{{ __('Authentication Background Image') }}</x-label>
-                        <x-input-secondary type="file" wire:model="file_authentication_background" class="mt-2 p-2" />
+                        <x-input-secondary type="file" accept="image/*" wire:model="file_authentication_background" class="mt-2 p-2" />
                         <x-input-error for="file_authentication_background" />
                     </div>
 
@@ -353,6 +353,7 @@
                     <div class="col-span-2 sm:col-span-1">
                         <x-label>{{ __('Text Model (Content Generator)') }}</x-label>
                         <x-select wire:model="gpt_text_model" class="w-full mt-2">
+                            <option value="gpt-4-vision-preview">{{ __('GPT 4 Vision (Preview)') }}</option>
                             <option value="gpt-4">{{ __('GPT 4') }}</option>
                             <option value="gpt-3.5-turbo">{{ __('GPT 3.5 Turbo') }}</option>
                         </x-select>
@@ -366,6 +367,15 @@
                         </x-select>
                         <x-input-error for="gpt_chat_model" />
                     </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>{{ __('Image Model (Image Generator)') }}</x-label>
+                        <x-select wire:model="gpt_image_model" class="w-full mt-2">
+                            <option value="dall-e-2">{{ __('DALL-E 2') }}</option>
+                            <option value="dall-e-3">{{ __('DALL-E 3') }}</option>
+                        </x-select>
+                        <x-input-error for="gpt_image_model" />
+                    </div>
+                    <hr class="col-span-2 border-main-200 dark:border-main-800 my-3" />
                     <div class="col-span-2 sm:col-span-1">
                         <x-label>{{ __('Token cost for image 256x256') }}</x-label>
                         <x-input-secondary type="number" wire:model="token_image_256x256" class="w-full mt-2" />

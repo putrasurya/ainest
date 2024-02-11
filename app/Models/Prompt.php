@@ -33,7 +33,8 @@ class Prompt extends Model
         'is_featured',
         'is_private',
         'chat_training_set_roles',
-        'chat_training_set_contents'
+        'chat_training_set_contents',
+        'can_use_image'
     ];
 
     protected $casts = [
@@ -45,7 +46,8 @@ class Prompt extends Model
         'is_featured' => 'bool',
         'is_private' => 'bool',
         'chat_training_set_roles' => 'array',
-        'chat_training_set_contents' => 'array'
+        'chat_training_set_contents' => 'array',
+        'can_use_image' => 'bool'
     ];
 
     protected $with = [
