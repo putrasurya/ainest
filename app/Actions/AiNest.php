@@ -6,7 +6,6 @@ use App\Enums\WebConfigEnum;
 use App\Helpers\WebConfig;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Middleware\HasAdminRole;
-use App\Http\Middleware\UserLangPreference;
 use App\Http\Middleware\UserPageOwnership;
 use App\Livewire\Admin\Dashboard;
 use App\Livewire\Admin\Income;
@@ -55,7 +54,6 @@ class AiNest
             'auth:sanctum',
             config('jetstream.auth_session'),
             'verified',
-            UserLangPreference::class
         ])->group(function () use ($prefix) {
             Route::get($prefix.'/my', Lists::class)->name('lists.my');
             Route::get($prefix.'/favorite', Lists::class)->name('lists.favorite');
