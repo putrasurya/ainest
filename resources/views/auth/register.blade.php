@@ -40,8 +40,8 @@
                         <div class="flex items-center">
                             <x-checkbox name="terms" id="terms" required />
 
-                            <div class="ml-2">
-                                {!! __('I agree to the :terms_of_service and :privacy_policy', [
+                            <div class="ltr:ml-2 rtl:mr-2">
+                                {!! __('I agree to the ').__(':terms_of_service & :privacy_policy', [
                                         'terms_of_service' => '<a target="_blank" href="'.route('terms.show').'" class="underline text-sm text-main-600 dark:text-main-400 hover:text-main-900 dark:hover:text-main-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-main-500 dark:focus:ring-offset-main-800">'.__('Terms of Service').'</a>',
                                         'privacy_policy' => '<a target="_blank" href="'.route('policy.show').'" class="underline text-sm text-main-600 dark:text-main-400 hover:text-main-900 dark:hover:text-main-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-main-500 dark:focus:ring-offset-main-800">'.__('Privacy Policy').'</a>',
                                 ]) !!}
@@ -56,7 +56,7 @@
                     {{ __('Already registered?') }}
                 </a>
 
-                <x-button type="submit" class="ml-4">
+                <x-button type="submit" class="ltr:ml-4 rtl:mr-4">
                     {{ __('Register') }}
                 </x-button>
             </div>

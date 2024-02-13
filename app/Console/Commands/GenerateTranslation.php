@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\File;
 
 class GenerateTranslation extends Command
 {
-    protected $signature = 'app:generate-translation';
+    protected $signature = 'app:generate-translation {--auto_confirm} {--lang_code=} {--gpt_model=} {--openai_key=}';
 
     protected $description = 'Generate language translation based on en.json and resulting <lang>.json';
 
@@ -24,7 +24,8 @@ class GenerateTranslation extends Command
         $this->info('We will use OpenAI to generate translation output, please choose GPT model and enter API Key below to continue...');
 
         $gptModel = $this->chooseGPTModel();
-        $openaiKey = $this->ask('OpenAI Key: ');
+
+        $openaiKey = $this->getOpenAIKey();
 
         $dictionaries = $this->loadDictionaries();
 
@@ -47,8 +48,27 @@ class GenerateTranslation extends Command
         }
     }
 
+    protected function getOpenAIKey()
+    {
+        if ($this->option('openai_key')) {
+            return $this->option('openai_key');
+        }
+
+        $key = trim($this->ask('Enter OpenAI Key: '));
+
+        if ('' === $key) {
+            throw new \Exception('OpenAI Key is required.');
+        }
+
+        return $key;
+    }
+
     protected function getCountryCode()
     {
+        if ($this->option('lang_code')) {
+            return $this->option('lang_code');
+        }
+
         $country = trim($this->ask('Enter language code (example: id/en/hi/or ja, please refer to ISO 639-1): '));
 
         if ('' === $country) {
@@ -66,7 +86,7 @@ class GenerateTranslation extends Command
             throw new \Exception('It looks like you were inputting wrong language code. Please try again.');
         }
 
-        $confirm = $this->confirm('You are going to translating to '.$language.' language, and will be stored to '.$this->code.'.json, continue? (yes|no)[yes]', true);
+        $confirm = $this->getConfirmation($language);
 
         if (!$confirm) {
             throw new \Exception('Process is terminated.');
@@ -75,8 +95,21 @@ class GenerateTranslation extends Command
         return $language;
     }
 
+    protected function getConfirmation(string $language)
+    {
+        if ($this->option('auto_confirm')) {
+            return true;
+        }
+
+        return $this->confirm('You are going to translating to '.$language.' language, and will be stored to '.$this->code.'.json, continue? (yes|no)[yes]', true);
+    }
+
     protected function chooseGPTModel()
     {
+        if ($this->option('gpt_model')) {
+            return $this->option('gpt_model');
+        }
+
         return $this->choice('GPT model: ', ['gpt-3.5-turbo', 'gpt-4'], 1, null, false);
     }
 

@@ -35,7 +35,7 @@
             <div class="block mt-4">
                 <label for="remember_me" class="flex items-center">
                     <x-checkbox id="remember_me" name="remember" />
-                    <span class="ml-2 text-sm text-main-600 dark:text-main-400">{{ __('Remember me') }}</span>
+                    <span class="ltr:ml-2 rtl:mr-2 text-sm text-main-600 dark:text-main-400">{{ __('Remember me') }}</span>
                 </label>
             </div>
 
@@ -44,7 +44,7 @@
                     {{ __('I don\'t have an account') }}
                 </a>
 
-                <x-button type="submit" class="ml-4">
+                <x-button type="submit" class="ltr:ml-4 rtl:mr-4">
                     {{ __('Log in') }}
                 </x-button>
             </div>

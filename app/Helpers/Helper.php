@@ -4,6 +4,7 @@ namespace App\Helpers;
 
 use App\Enums\DurationMetricEnum;
 use App\Enums\WebConfigEnum;
+use App\Models\Weblang;
 use Carbon\Carbon;
 use Carbon\CarbonInterval;
 use Illuminate\Support\Facades\Artisan;
@@ -115,6 +116,11 @@ class Helper
 
     public static function get_available_languages(): array
     {
+        return array_values(self::get_existing_languages());
+    }
+
+    public static function get_existing_languages() 
+    {
         $langs = [];
         
         foreach (scandir(lang_path()) as $k => $file) {
@@ -124,7 +130,7 @@ class Helper
         }
 
         ksort($langs);
-        return array_values($langs);
+        return $langs;
     }
   
     public static function ApproximateTokenCount($text) 
@@ -145,5 +151,21 @@ class Helper
             'dall-e-3' => 'DALL-E 3',
             default => 'Unknown',
         };
+    }
+
+    public static function CheckIfRTL(string $lang_code)
+    {
+        $lang = Weblang::where('code', strtolower($lang_code))->first();
+
+        if ($lang) {
+            return $lang->rtl;
+        }
+
+        return false;
+    }
+
+    public static function IsValidLanguageCode_ISO639_1(string $code)
+    {
+        return preg_match('/^[a-z]{2}$/i', $code) && ($code != \Locale::getDisplayLanguage($code, $code));
     }
 }
