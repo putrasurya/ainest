@@ -1,9 +1,10 @@
 {
-    "name": "laravel/laravel",
+    "name": "AINest",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "The AI Generator For Everyone",
     "keywords": ["laravel", "framework"],
-    "license": "MIT",
+    "license": "Proprietary",
+    "version": "1.1.0",
     "require": {
         "php": "^8.2",
         "guzzlehttp/guzzle": "^7.2",
