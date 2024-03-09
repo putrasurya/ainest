@@ -168,4 +168,12 @@ class Helper
     {
         return preg_match('/^[a-z]{2}$/i', $code) && ($code != \Locale::getDisplayLanguage($code, $code));
     }
+
+    // get version of the app, located in the composer.json
+    public static function GetVersion()
+    {
+        $composerJsonPath = base_path('composer.json');
+        $composerJson = json_decode(file_get_contents($composerJsonPath), true);
+        return $composerJson['version'] ?? '1.0';
+    }
 }
