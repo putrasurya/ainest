@@ -43,7 +43,7 @@ trait GenerateOpenAi
             ->make();
     }
 
-    protected function applyUserInputToPrompt(string $prompt, array $user_input, string $image_path=null): void
+    protected function applyUserInputToPrompt(string $prompt, array $user_input, string|null $image_path=null): void
     {
         $this->prompt = $prompt;
 

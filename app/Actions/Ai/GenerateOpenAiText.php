@@ -14,7 +14,7 @@ class GenerateOpenAiText
     protected CreateResponse $response;
     protected bool $is_finish = false;
 
-    public function __invoke(Models\Prompt $prompt, array $user_input, string $image_path): static
+    public function __invoke(Models\Prompt $prompt, array $user_input, string|null $image_path): static
     {
         $this->applyUserInputToPrompt($prompt->prompt, $user_input, $image_path);
         $this->runCompletionUntilFinish();
