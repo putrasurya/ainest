@@ -15,7 +15,7 @@
             <h3 class="text-lg sm:text-xl mt-5 mb-8">{{ __('No Data') }}</h3>
         </div>
     @else
-        <x-scrollable>
+        <x-scrollable class="pt-6">
             <x-table cols="7" class="w-[550px]">
                 <x-slot:header>
                     <span class="px-2 col-span-2">{{ __('Name') }}</span>

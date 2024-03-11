@@ -12,6 +12,7 @@ use App\Livewire\Admin\Income;
 use App\Livewire\Admin\Pricing;
 use App\Livewire\Admin\PricingForm;
 use App\Livewire\Admin\Settings;
+use App\Livewire\Admin\Update;
 use App\Livewire\Admin\Users;
 use App\Livewire\Checkout\CancelPage;
 use App\Livewire\Checkout\SuccessPage;
@@ -86,6 +87,7 @@ class AiNest
                 Route::get($prefix.'/admin/pricing/add', PricingForm::class)->name('admin.pricing.add');
                 Route::get($prefix.'/admin/pricing/edit/{token_id}', PricingForm::class)->name('admin.pricing.edit');
                 Route::get($prefix.'/admin/settings', Settings::class)->name('admin.settings');
+                Route::get($prefix.'/admin/update', Update::class)->name('admin.update');
             });
         });
     }

@@ -20,7 +20,7 @@
                 </form>
             </section>
 
-            <x-scrollable>
+            <x-scrollable class="pt-6">
                 <x-table cols="11" extra-class-header="pr-[55px]">
                     <x-slot:header>
                         <span class="px-2 col-span-2">{{ __('Name') }}</span>

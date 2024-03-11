@@ -1,4 +1,5 @@
 @props(['cols', 'href', 'extraClass'])
+@aware(['cols'])
 
 @php
     $css_class = implode(" ", [

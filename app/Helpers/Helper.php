@@ -176,4 +176,73 @@ class Helper
         $composerJson = json_decode(file_get_contents($composerJsonPath), true);
         return $composerJson['version'] ?? '1.0';
     }
+
+    // get version by read the composer.json inside the zip file
+    public static function GetVersionFromZip($zipFile)
+    {
+        $zip = new \ZipArchive;
+        if ($zip->open($zipFile) === true) {
+            $composerJson = $zip->getFromName('composer.json');
+            $composerJson = json_decode($composerJson, true);
+            $zip->close();
+            return $composerJson['version'] ?? '1.0';
+        }
+        return '1.0';
+    }
+
+    public static function GetReadableFileSize($size)
+    {
+        $units = ['B', 'KB', 'MB', 'GB', 'TB'];
+        for ($i = 0; $size >= 1024 && $i < 4; $i++) {
+            $size /= 1024;
+        }
+        return round($size, 1) . ' ' . $units[$i];
+    }
+
+    public static function ExtractZipFile($zipFile, $destination)
+    {
+        $zip = new \ZipArchive;
+        if ($zip->open($zipFile) === true) {
+            $zip->extractTo($destination);
+            $zip->close();
+            return true;
+        }
+        return false;
+    }
+
+    public static function CopyDirectory($source, $destination)
+    {
+        if (is_dir($source)) {
+            @mkdir($destination, 0755, true);
+            $directory = dir($source);
+            while (false !== ($entry = $directory->read())) {
+                if ($entry == '.' || $entry == '..') {
+                    continue;
+                }
+                self::CopyDirectory("$source/$entry", "$destination/$entry");
+            }
+            $directory->close();
+        } else {
+            copy($source, $destination);
+        }
+    }
+
+    public static function RemoveDirectory($dir)
+    {
+        if (!file_exists($dir)) {
+            return true;
+        }
+        if (!is_dir($dir)) {
+            return unlink($dir);
+        }
+        foreach (scandir($dir) as $item) {
+            if ($item == '.' || $item == '..') {
+                continue;
+            }
+            if (!self::RemoveDirectory($dir . DIRECTORY_SEPARATOR . $item)) {
+                return false;
+            }
+        }
+        return rmdir($dir);
+    }
 }
