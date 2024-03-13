@@ -58,7 +58,7 @@
         <x-input-error for="openai" class="mt-3" />
 
         <div class="flex flex-col sm:flex-row sm:items-center gap-4 pt-3">
-            <x-button-primary type="submit" class="max-w-[200px] w-full">{{ __('Get Result') }}</x-button-primary>
+            <x-button-primary wire:loading.attr="disabled" type="submit" class="max-w-[200px] w-full">{{ __('Get Result') }}</x-button-primary>
             <div wire:loading class="grow">
                 <x-loading-send />
             </div>

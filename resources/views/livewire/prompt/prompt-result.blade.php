@@ -75,7 +75,7 @@
     @endif
 
     @if ($prompt->ai_type === \App\Enums\AiTypeEnum::Chat)
-        <x-mixed.chatbox class="mb-4 mt-5" :conversation="$conversation" />
+        <x-mixed.chatbox class="mb-4 mt-5" :conversation="$conversation" :agent_name="$prompt->ai_agent_name" />
     @endif
 
     @if ($prompt->ai_type !== \App\Enums\AiTypeEnum::Chat)
@@ -97,6 +97,17 @@
                         </li>
                     @endif
                 @endforeach
+            </ul>
+            <h3 class="text-lg mt-3 mb-3">{{ __('Information:') }}</h3>
+            <ul class="flex flex-col gap-3">
+                <li>
+                    <strong>{{ __('Model was used') }}</strong>
+                    <span class="block">» {{ $result->gpt_model }}</span>
+                </li>
+                <li>
+                    <strong>{{ __('Token consumed') }}</strong>
+                    <span class="block">» {{ \App\Helpers\Helper::NumberFormat($result->total_tokens) }}</span>
+                </li>
             </ul>
         </div>
     @endif

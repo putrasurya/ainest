@@ -14,7 +14,7 @@
 
         <div class="flex flex-col md:flex-row justify-between items-center pt-3">
             <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-                <x-button-primary type="submit" class="max-w-[200px] w-full flex gap-3">
+                <x-button-primary wire:loading.attr="disabled" type="submit" class="max-w-[200px] w-full flex gap-3">
                     <span class="whitespace-nowrap">{{ __('Send Message') }}</span>
                 </x-button-primary>
                 <div wire:loading class="grow">
