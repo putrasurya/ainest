@@ -3,6 +3,9 @@
 namespace App\Models;
 
 use App\Enums\AiTypeEnum;
+use App\Enums\WebConfigEnum;
+use App\Helpers\Helper;
+use App\Helpers\WebConfig;
 use App\Models\Scopes\DoNotShowPrivateAiExceptForAdminOrCurrentUserOwnScope;
 use App\Models\Scopes\OrderByLatestScope;
 use App\Models\Traits\HasDateFormat;
@@ -147,6 +150,17 @@ class Prompt extends Model
             $tags = array_map(fn ($tag) => '#'.$tag['tag'], $this->tags->toArray());
             return implode(' ', $tags);
         });
+    }
+
+    public function appxPromptTokenSize(): Attribute
+    {
+        if ($this->ai_type === AiTypeEnum::Text) {
+            return Attribute::get(fn () => Helper::ApproximateTokenCount($this->prompt, WebConfig::String(WebConfigEnum::OpenAiModelText)));
+        }
+        if ($this->ai_type === AiTypeEnum::Chat) {
+            return Attribute::get(fn () => Helper::ApproximateTokenCount(implode("\n", $this->chat_training_set_contents), WebConfig::String(WebConfigEnum::OpenAiModelText)));
+        }
+        return Attribute::get(fn () => 0);
     }
 
     public function scopeFilter(Builder $query, string $filter)

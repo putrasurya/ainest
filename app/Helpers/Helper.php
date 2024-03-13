@@ -10,6 +10,7 @@ use Carbon\CarbonInterval;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
+use Yethee\Tiktoken\EncoderProvider;
 
 class Helper
 {
@@ -132,11 +133,6 @@ class Helper
         ksort($langs);
         return $langs;
     }
-  
-    public static function ApproximateTokenCount($text) 
-    {
-        return ceil(mb_strlen($text, 'UTF-8') / 4);
-    }
 
     public static function GptVersionDisplay($version) 
     {
@@ -244,5 +240,13 @@ class Helper
             }
         }
         return rmdir($dir);
+    }
+
+    public static function ApproximateTokenCount($text, $model) 
+    {
+        $provider = new EncoderProvider();
+        $encoder = $provider->getForModel($model);
+        $tokens = $encoder->encode($text);
+        return count($tokens);
     }
 }

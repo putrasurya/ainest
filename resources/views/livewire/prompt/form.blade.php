@@ -43,11 +43,11 @@
         <x-mixed.prompt-ai-type-form :ai_type="$ai_type" :is_update="isset($is_update) && true === $is_update" />
 
         @if ($ai_type === \App\Enums\AiTypeEnum::Text || $ai_type === \App\Enums\AiTypeEnum::Image)
-            <x-mixed.prompt-user-input-form :form="$form" />
+            <x-mixed.prompt-user-input-form :form="$form" :appx_prompt_token_size="$appx_prompt_token_size" />
         @endif
 
         @if ($ai_type === \App\Enums\AiTypeEnum::Chat)
-            <x-mixed.prompt-ai-chat-training-form :form="$form" />
+            <x-mixed.prompt-ai-chat-training-form :form="$form" :appx_prompt_token_size="$appx_prompt_token_size" />
         @endif
 
         <x-section-border />

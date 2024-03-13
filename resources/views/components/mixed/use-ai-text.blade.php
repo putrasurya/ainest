@@ -3,6 +3,11 @@
 <div>
     <x-mixed.powered-by type="text" />
 
+    <!-- <div class="flex items-center gap-1 -mt-6 mb-5 text-main-400 dark:text-main-500">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-7.5 -3.5 24 24" width="15" fill="currentColor"><path d="M5.708 4.968h1.789a1.5 1.5 0 0 1 1.378 2.09l-3.96 9.243a1.049 1.049 0 0 1-2.012-.413v-6.92L1.45 8.923A1.5 1.5 0 0 1 0 7.423V1.5A1.5 1.5 0 0 1 1.5 0h2.708a1.5 1.5 0 0 1 1.5 1.5v3.468z"></path></svg>
+        <small class="">{{ __('Approximate Prompt Token size') }} ≈ {{ \App\Helpers\Helper::NumberFormat($prompt->appx_prompt_token_size) }}</small>
+    </div> -->
+
     <form wire:submit="generate_result">
         @foreach($prompt->input_name as $index=>$name)
             @if ('text' === $prompt->input_type[$index])

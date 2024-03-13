@@ -1,4 +1,4 @@
-@props(['form'])
+@props(['form', 'appx_prompt_token_size'])
 
 <div>
     <x-section card class="mt-7 sm:mt-0">
@@ -159,6 +159,13 @@
                 @endif
                 <x-textarea wire:model="form.prompt" rows="7" resize placeholder="{{ __('Prompt example:') }}&#13;&#10;&#13;&#10;{{ __('I run a blog aimed at') }} &#123;&#123;{{ __('audience') }}&#125;&#125; {{ __('about') }} &#123;&#123;{{ __('topic') }}&#125;&#125;. {{ __('Come up with 10 ideas that I could write about on my blog. For each idea, suggest 3 different titles.') }}" class="block w-full" />
                 <x-input-error for="form.prompt" class="mt-2" />
+                @if (\App\Enums\AiTypeEnum::Image !== $form->ai_type)
+                <!-- <div class="text-sm text-right mt-2">
+                    <span class="font-serif">
+                        <em>{{ __('Appx Prompt Token size') }}</em> ≈ {{ \App\Helpers\Helper::NumberFormat($appx_prompt_token_size) }} 
+                    </span>
+                </div> -->
+                @endif
             </div>
         </x-slot>
     </x-section>

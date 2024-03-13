@@ -1,4 +1,4 @@
-@props(['form'])
+@props(['form','appx_prompt_token_size'])
 
 <div>
     <x-section card class="mt-7 sm:mt-0">
@@ -68,7 +68,14 @@
         </x-slot>
 
         <x-slot name="actions">
-            <x-button-secondary wire:click="add_training" class="px-3">{{ __('+ Add More') }}</x-button-secondary>
+            <div class="w-full flex justify-between items-center">
+                <!-- <div class="text-sm mt-2">
+                    <span class="font-serif">
+                        <em>{{ __('Appx Training Token size') }}</em> ≈ {{ \App\Helpers\Helper::NumberFormat($appx_prompt_token_size) }} 
+                    </span>
+                </div> -->
+                <x-button-secondary wire:click="add_training" class="px-3">{{ __('+ Add More') }}</x-button-secondary>
+            </div>
         </x-slot>
     </x-section>
 </div>

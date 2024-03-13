@@ -1,5 +1,5 @@
 {
-    "name": "AINest",
+    "name": "miraibyte/ai-nest",
     "type": "project",
     "description": "The AI Generator For Everyone",
     "keywords": ["laravel", "framework"],
@@ -15,7 +15,8 @@
         "laravel/tinker": "^2.8",
         "livewire/livewire": "3.1.0",
         "openai-php/client": "^0.7.8",
-        "stripe/stripe-php": "^12.6"
+        "stripe/stripe-php": "^12.6",
+        "yethee/tiktoken": "^0.3.0"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.9",

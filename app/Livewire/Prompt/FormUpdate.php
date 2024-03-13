@@ -23,6 +23,7 @@ class FormUpdate extends Component
     public bool $is_saved = false;
     public bool $is_update = true;
     public AiTypeEnum $ai_type;
+    public int $appx_prompt_token_size = 0;
 
     public function mount($id): void
     {
@@ -30,6 +31,7 @@ class FormUpdate extends Component
         $this->prompt = Prompt::find($id);
         $this->form->setPrompt($this->prompt);
         $this->ai_type = $this->prompt->ai_type;
+        $this->validate_prompt_token_size();
     }
 
     public function add_input(): void
@@ -50,6 +52,11 @@ class FormUpdate extends Component
     public function remove_training($index): void
     {
         $this->form->remove_training($index);
+    }
+
+    public function validate_prompt_token_size(): void
+    {
+        $this->appx_prompt_token_size = $this->form->get_prompt_token_size();
     }
 
     #[Computed()]

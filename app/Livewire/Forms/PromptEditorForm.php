@@ -3,6 +3,9 @@
 namespace App\Livewire\Forms;
 
 use App\Enums\AiTypeEnum;
+use App\Enums\WebConfigEnum;
+use App\Helpers\Helper;
+use App\Helpers\WebConfig;
 use App\Models\Prompt;
 use App\Models\PromptMetrics;
 use App\Models\PromptTags;
@@ -228,5 +231,15 @@ class PromptEditorForm extends Form
             'chat_training_set_contents',
             'ai_agent_name',
         );
+    }
+
+    public function get_prompt_token_size()
+    {
+        if ($this->ai_type === AiTypeEnum::Chat) {
+            $text = implode("\n", $this->chat_training_set_contents); 
+            return Helper::ApproximateTokenCount($text, WebConfig::String(WebConfigEnum::OpenAiModelChat));
+        }
+
+        return Helper::ApproximateTokenCount($this->prompt, WebConfig::String(WebConfigEnum::OpenAiModelText));
     }
 }
