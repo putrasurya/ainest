@@ -3,6 +3,25 @@
 <div>
     <x-section card class="mt-7 sm:mt-0">
         <x-slot name="title">
+            {{ __('AI Agent Name') }}
+        </x-slot>
+
+        <x-slot name="description">
+            {{ __('Give your AI a name') }}
+        </x-slot>
+
+        <x-slot name="form">
+            <div class="col-span-6 flex flex-col gap-7">
+                <x-input-secondary wire:model="form.ai_agent_name" placeholder="{{ __('Agent Name') }}" type="text" class="block w-full" />
+                <x-input-error for="form.ai_agent_name" class="mt-2" />
+            </div>
+        </x-slot>
+    </x-section>
+
+    <x-section-border />
+
+    <x-section card class="mt-7 sm:mt-0">
+        <x-slot name="title">
             {{ __('Pre-set Conversations') }}
         </x-slot>
 

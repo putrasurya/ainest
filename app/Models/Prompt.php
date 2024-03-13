@@ -26,6 +26,7 @@ class Prompt extends Model
         'description',
         'prompt',
         'ai_type',
+        'ai_agent_name',
         'input_name',
         'input_label',
         'input_type',

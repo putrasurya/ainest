@@ -2,7 +2,7 @@
 
 <div>
     <x-mixed.powered-by type="chat" />
-    <x-mixed.chatbox class="mb-4" :conversation="$conversation" />
+    <x-mixed.chatbox class="mb-4" :conversation="$conversation" :agent_name="$prompt->ai_agent_name" />
 
     <form wire:submit="sending_chat">
         <div class="mb-0">

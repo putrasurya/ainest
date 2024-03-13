@@ -25,6 +25,9 @@ class PromptEditorForm extends Form
     #[Rule('required|max:5000')]
     public string $prompt = '';
 
+    #[Rule('required|max:50')]
+    public string $ai_agent_name = 'AI';
+
     #[Rule([
         'form.input_name' => 'array_unique',
         'form.input_name.*' => ['required', 'alpha_dash', 'max:25', new NoReservedNames]
@@ -194,6 +197,7 @@ class PromptEditorForm extends Form
         $this->title = $prompt->title;
         $this->description = $prompt->description;
         $this->ai_type = $prompt->ai_type;
+        $this->ai_agent_name = $prompt->ai_agent_name;
         $this->prompt = $prompt->prompt;
         $this->input_name = $prompt->input_name;
         $this->input_label = $prompt->input_label;
@@ -222,6 +226,7 @@ class PromptEditorForm extends Form
             'input_options',
             'chat_training_set_roles',
             'chat_training_set_contents',
+            'ai_agent_name',
         );
     }
 }
