@@ -136,7 +136,7 @@
                     <div class="flex flex-wrap items-center gap-3 gap-y-2">
                         @foreach ($form->input_name as $index=>$name)
                             @if (trim($name) !== '')
-                            <div wire:key='easy-copy-hook-{{ rand() }}' x-data="{ text: '{{ $name }}', copied: false }" x-cloak class="bg-main-950 rounded-md px-2 py-1 flex gap-2 mt-1 md:gap-5 flex-col md:flex-row md:items-center text-main-500 font-medium">
+                            <div wire:key='easy-copy-hook-{{ rand() }}' x-data="{ text: '{{ $name }}', copied: false }" x-cloak class="bg-main-50 dark:bg-main-950 rounded-md px-2 py-1 flex gap-2 mt-1 md:gap-5 flex-col md:flex-row md:items-center text-main-500 font-medium">
                                 <button type="button"
                                         x-show="text.trim() !== ''"
                                         x-on:click="copyText('&lcub;&lcub; '+text+' &rcub;&rcub;'); copied=true;"

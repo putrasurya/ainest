@@ -15,7 +15,7 @@
             @if ('textarea' === $prompt->input_type[$index])
                 <div class="mb-4">
                     <label for="{{ $name }}" class="block">{{ $prompt->input_label[$index] }}</label>
-                    <x-textarea id="{{ $name }}" wire:model="user_input.{{ $name }}" type="text" class="w-full mt-1" />
+                    <x-textarea rows='3' id="{{ $name }}" wire:model="user_input.{{ $name }}" type="text" class="w-full mt-1" />
                     <x-input-error for="{{ $name }}" class="mt-1" />
                 </div>
             @endif
