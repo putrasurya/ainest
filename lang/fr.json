@@ -510,5 +510,6 @@
     "Model was used": "Le modèle a été utilisé",
     "Token consumed": "Token consommé",
     "Your action has been cancelled as only an Admin is permitted to create an AI.": "Votre action a été annulée car seule un administrateur a la permission de créer une IA.",
-    "AI has been created and published successfully": "L'IA a été créée et publiée avec succès"
+    "AI has been created and published successfully": "L'IA a été créée et publiée avec succès",
+    "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.": "Vous essayez d'installer une ancienne version de l'application. Veuillez vous assurer que vous installez une version plus récente ou la même version."
 }

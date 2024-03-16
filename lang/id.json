@@ -510,5 +510,6 @@
     "Model was used": "Model telah digunakan",
     "Token consumed": "Token yang digunakan",
     "Your action has been cancelled as only an Admin is permitted to create an AI.": "Tindakan Anda telah dibatalkan karena hanya Admin yang diperbolehkan untuk membuat AI.",
-    "AI has been created and published successfully": "AI telah berhasil dibuat dan dipublikasikan"
+    "AI has been created and published successfully": "AI telah berhasil dibuat dan dipublikasikan",
+    "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.": "Anda sedang mencoba menginstal versi lama dari aplikasi. Pastikan Anda menginstal versi yang lebih baru atau versi yang sama."
 }

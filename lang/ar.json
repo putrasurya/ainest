@@ -505,5 +505,6 @@
     "Model was used": "تم استخدام النموذج",
     "Token consumed": "تم استهلاك الرمز",
     "Your action has been cancelled as only an Admin is permitted to create an AI.": "تم إلغاء إجرائك لأنه يُسمح فقط للمشرف بإنشاء ذكاء اصطناعي.",
-    "AI has been created and published successfully": "تم إنشاء الذكاء الاصطناعي ونشره بنجاح"
+    "AI has been created and published successfully": "تم إنشاء الذكاء الاصطناعي ونشره بنجاح",
+    "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.": "أنت تحاول تثبيت إصدار أقدم من التطبيق. يرجى التأكد من أنك تقوم بتثبيت إصدار أحدث أو نفس الإصدار."
 }

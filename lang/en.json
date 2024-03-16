@@ -503,5 +503,6 @@
     "Model was used": "Model was used",
     "Token consumed": "Token consumed",
     "Your action has been cancelled as only an Admin is permitted to create an AI.": "Your action has been cancelled as only an Admin is permitted to create an AI.",
-    "AI has been created and published successfully": "AI has been created and published successfully"
+    "AI has been created and published successfully": "AI has been created and published successfully",
+    "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.": "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version."
 }

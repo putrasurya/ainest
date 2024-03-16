@@ -510,5 +510,6 @@
     "Model was used": "Модель была использована",
     "Token consumed": "Токен потрачен",
     "Your action has been cancelled as only an Admin is permitted to create an AI.": "Ваше действие было отменено, так как только администратору разрешено создавать AI.",
-    "AI has been created and published successfully": "AI был успешно создан и опубликован"
+    "AI has been created and published successfully": "AI был успешно создан и опубликован",
+    "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.": "Вы пытаетесь установить более старую версию приложения. Убедитесь, что вы устанавливаете более новую версию или ту же версию."
 }

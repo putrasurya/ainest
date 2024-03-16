@@ -512,5 +512,6 @@
     "Model was used": "Modell wurde verwendet",
     "Token consumed": "Token verbraucht",
     "Your action has been cancelled as only an Admin is permitted to create an AI.": "Ihre Aktion wurde abgebrochen, da nur ein Admin berechtigt ist, eine KI zu erstellen.",
-    "AI has been created and published successfully": "KI wurde erfolgreich erstellt und veröffentlicht"
+    "AI has been created and published successfully": "KI wurde erfolgreich erstellt und veröffentlicht",
+    "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.": "Sie versuchen, eine ältere Version der Anwendung zu installieren. Bitte stellen Sie sicher, dass Sie eine neuere oder die gleiche Version installieren."
 }

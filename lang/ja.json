@@ -510,5 +510,6 @@
     "Model was used": "モデルが使用されました",
     "Token consumed": "トークンが消費されました",
     "Your action has been cancelled as only an Admin is permitted to create an AI.": "管理者のみがAIを作成できるため、あなたの行動はキャンセルされました。",
-    "AI has been created and published successfully": "AIが作成され、公開されました"
+    "AI has been created and published successfully": "AIが作成され、公開されました",
+    "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.": "あなたはアプリケーションの古いバージョンをインストールしようとしています。新しいバージョンか同じバージョンをインストールしていることを確認してください。"
 }

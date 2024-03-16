@@ -505,5 +505,6 @@
     "Model was used": "מודל הוחלף",
     "Token consumed": "מוניטין אוכל",
     "Your action has been cancelled as only an Admin is permitted to create an AI.": "פעולתך בוטלה כי רק מנהל מורשה ליצור ממיר",
-    "AI has been created and published successfully": "AI נוצר ופורסם בהצלחה"
+    "AI has been created and published successfully": "AI נוצר ופורסם בהצלחה",
+    "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.": "אתה מנסה להתקין גרסה ישנה של היישום. אנא וודא שאתה מתקין גרסה חדשה יותר או את אותה הגרסה."
 }
