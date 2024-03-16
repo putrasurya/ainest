@@ -499,5 +499,18 @@
     " language...": " 语言...",
     "Syncronizing languages to database...": "正在将语言同步到数据库...",
     "Refreshing the list...": "正在刷新列表...",
-    "Idle": "空闲"
+    "Idle": "空闲",
+    "While this step isn\\'t essential and you have the option to bypass it, you can manually configure your SMTP account by simply editing the .ENV file found in your \/laravel installation folder.": "虽然这个步骤并不必要，你也可以选择跳过，但你可以通过简单编辑在你的\/laravel安装文件夹中找到的.ENV文件来手动配置你的SMTP账户。",
+    "AI Agent Name": "AI代理名称",
+    "Give your AI a name": "给你的AI起个名字",
+    "Agent Name": "代理名称",
+    "Appx Training Token size": "大约训练令牌大小",
+    "Approximate Prompt Token size": "大约提示令牌大小",
+    "Appx Prompt Token size": "大约提示令牌大小",
+    "You are exploring the demo version where some features may not be fully functional. The demo version allows you to register as a new user, create an AI, use an AI, participate in discussions, and use the workbook and gallery. However, please note that certain functionalities may be limited in this version.": "您正在探索演示版本，其中一些功能可能无法完全运行。演示版本允许您注册为新用户，创建AI，使用AI，参与讨论，使用工作簿和图库。然而，请注意，某些功能在此版本中可能会受到限制。",
+    "Information:": "信息：",
+    "Model was used": "模型已使用",
+    "Token consumed": "令牌已消耗",
+    "Your action has been cancelled as only an Admin is permitted to create an AI.": "您的操作已被取消，因为只有管理员才能创建AI。",
+    "AI has been created and published successfully": "AI已成功创建并发布"
 }

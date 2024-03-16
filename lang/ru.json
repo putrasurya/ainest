@@ -498,5 +498,17 @@
     " language...": " язык...",
     "Syncronizing languages to database...": "Синхронизация языков с базой данных...",
     "Refreshing the list...": "Обновление списка...",
-    "Idle": "Бездействие"
+    "Idle": "Бездействие",
+    "AI Agent Name": "Имя агента AI",
+    "Give your AI a name": "Дайте имя вашему AI",
+    "Agent Name": "Имя агента",
+    "Appx Training Token size": "Примерный размер токена обучения",
+    "Approximate Prompt Token size": "Примерный размер токена приглашения",
+    "Appx Prompt Token size": "Примерный размер токена приглашения",
+    "You are exploring the demo version where some features may not be fully functional. The demo version allows you to register as a new user, create an AI, use an AI, participate in discussions, and use the workbook and gallery. However, please note that certain functionalities may be limited in this version.": "Вы изучаете демо-версию, в которой некоторые функции могут быть не полностью функциональными. Демо-версия позволяет вам зарегистрироваться как новый пользователь, создать AI, использовать AI, участвовать в обсуждениях и использовать рабочую тетрадь и галерею. Однако обратите внимание, что некоторые функции могут быть ограничены в этой версии.",
+    "Information:": "Информация:",
+    "Model was used": "Модель была использована",
+    "Token consumed": "Токен потрачен",
+    "Your action has been cancelled as only an Admin is permitted to create an AI.": "Ваше действие было отменено, так как только администратору разрешено создавать AI.",
+    "AI has been created and published successfully": "AI был успешно создан и опубликован"
 }

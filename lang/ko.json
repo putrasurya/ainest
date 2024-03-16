@@ -499,5 +499,17 @@
     " language...": " 언어...",
     "Syncronizing languages to database...": "언어를 데이터베이스와 동기화 중...",
     "Refreshing the list...": "목록 새로 고치는 중...",
-    "Idle": "유휴"
+    "Idle": "유휴",
+    "AI Agent Name": "AI 에이전트 이름",
+    "Give your AI a name": "AI에 이름을 지정하십시오",
+    "Agent Name": "에이전트 이름",
+    "Appx Training Token size": "대략적인 훈련 토큰 크기",
+    "Approximate Prompt Token size": "대략적인 프롬포트 토큰 크기",
+    "Appx Prompt Token size": "대략적인 프롬프트 토큰 크기",
+    "You are exploring the demo version where some features may not be fully functional. The demo version allows you to register as a new user, create an AI, use an AI, participate in discussions, and use the workbook and gallery. However, please note that certain functionalities may be limited in this version.": "몇몇 기능이 완벽하게 작동하지 않는 데모 버전을 탐색하고 있습니다. 데모 버전에서는 새 사용자로 등록하고, AI를 만들고, AI를 사용하고, 토론에 참여하고, 워크북과 갤러리를 사용할 수 있습니다. 그러나 이 버전에서는 일부 기능이 제한될 수 있음을 유의해 주세요.",
+    "Information:": "정보:",
+    "Model was used": "모델이 사용되었습니다",
+    "Token consumed": "토큰이 소모되었습니다",
+    "Your action has been cancelled as only an Admin is permitted to create an AI.": "관리자만 AI를 생성할 수 있으므로 귀하의 작업이 취소되었습니다.",
+    "AI has been created and published successfully": "AI가 성공적으로 생성되고 게시되었습니다"
 }

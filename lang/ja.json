@@ -498,5 +498,17 @@
     " language...": " 言語...",
     "Syncronizing languages to database...": "データベースへの言語の同期化...",
     "Refreshing the list...": "リストの更新...",
-    "Idle": "アイドル"
+    "Idle": "アイドル",
+    "AI Agent Name": "AIエージェント名",
+    "Give your AI a name": "AIに名前を付けてください",
+    "Agent Name": "エージェント名",
+    "Appx Training Token size": "おおよその訓練トークンサイズ",
+    "Approximate Prompt Token size": "おおよそのプロンプトトークンサイズ",
+    "Appx Prompt Token size": "おおよそのプロンプトトークンサイズ",
+    "You are exploring the demo version where some features may not be fully functional. The demo version allows you to register as a new user, create an AI, use an AI, participate in discussions, and use the workbook and gallery. However, please note that certain functionalities may be limited in this version.": "あなたはデモ版を試用中で、一部の機能が完全には機能しないかもしれません。デモ版では、新規ユーザーとして登録したり、AIを作成したり、AIを使ったり、ディスカッションに参加したり、ワークブックやギャラリーを使用したりすることができます。ただし、このバージョンでは一部の機能が制限されている可能性があることにご注意ください。",
+    "Information:": "情報：",
+    "Model was used": "モデルが使用されました",
+    "Token consumed": "トークンが消費されました",
+    "Your action has been cancelled as only an Admin is permitted to create an AI.": "管理者のみがAIを作成できるため、あなたの行動はキャンセルされました。",
+    "AI has been created and published successfully": "AIが作成され、公開されました"
 }

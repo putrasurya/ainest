@@ -491,5 +491,17 @@
     " language...": " language...",
     "Syncronizing languages to database...": "Syncronizing languages to database...",
     "Refreshing the list...": "Refreshing the list...",
-    "Idle": "Idle"
+    "Idle": "Idle",
+    "AI Agent Name": "AI Agent Name",
+    "Give your AI a name": "Give your AI a name",
+    "Agent Name": "Agent Name",
+    "Appx Training Token size": "Appx Training Token size",
+    "Approximate Prompt Token size": "Approximate Prompt Token size",
+    "Appx Prompt Token size": "Appx Prompt Token size",
+    "You are exploring the demo version where some features may not be fully functional. The demo version allows you to register as a new user, create an AI, use an AI, participate in discussions, and use the workbook and gallery. However, please note that certain functionalities may be limited in this version.": "You are exploring the demo version where some features may not be fully functional. The demo version allows you to register as a new user, create an AI, use an AI, participate in discussions, and use the workbook and gallery. However, please note that certain functionalities may be limited in this version.",
+    "Information:": "Information:",
+    "Model was used": "Model was used",
+    "Token consumed": "Token consumed",
+    "Your action has been cancelled as only an Admin is permitted to create an AI.": "Your action has been cancelled as only an Admin is permitted to create an AI.",
+    "AI has been created and published successfully": "AI has been created and published successfully"
 }

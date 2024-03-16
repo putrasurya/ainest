@@ -493,5 +493,17 @@
     " language...": " שפה...",
     "Syncronizing languages to database...": "מסנכרן שפות למאגר הנתונים...",
     "Refreshing the list...": "מרענן את הרשימה...",
-    "Idle": "בילתי פעיל"
+    "Idle": "בילתי פעיל",
+    "AI Agent Name": "שם הסוכן כמו",
+    "Give your AI a name": "תן להם שם",
+    "Agent Name": "שם סוכן",
+    "Appx Training Token size": "גודל מטבע אימון פרוקסימלי",
+    "Approximate Prompt Token size": "גודל מטבע המשלשל המשוער",
+    "Appx Prompt Token size": "גודל מטבע משלשל מדויק",
+    "You are exploring the demo version where some features may not be fully functional. The demo version allows you to register as a new user, create an AI, use an AI, participate in discussions, and use the workbook and gallery. However, please note that certain functionalities may be limited in this version.": "אתה מתבונן בתחילה בגרסה הדמוסטרציונית שבה ייתכן שלא כל הפיצ'רים יופקעו לגמרי. גרסה זו מאפשרת לך להירשם כמשתמש חדש, ליצור תוכנה, להשתמש בתוכנה, להשתתף בדיונים, להשתמש בספר עבודה ובגלריה. עם זאת, שים לב שתכניות כלשהם ייתכנו שאינן מוגבלות בגרסה זו.",
+    "Information:": "מידע:",
+    "Model was used": "מודל הוחלף",
+    "Token consumed": "מוניטין אוכל",
+    "Your action has been cancelled as only an Admin is permitted to create an AI.": "פעולתך בוטלה כי רק מנהל מורשה ליצור ממיר",
+    "AI has been created and published successfully": "AI נוצר ופורסם בהצלחה"
 }

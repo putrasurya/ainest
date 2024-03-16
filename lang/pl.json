@@ -498,5 +498,17 @@
     " language...": " język...",
     "Syncronizing languages to database...": "Synchronizowanie języków z bazą danych...",
     "Refreshing the list...": "Odświeżanie listy...",
-    "Idle": "Nieaktywny"
+    "Idle": "Nieaktywny",
+    "AI Agent Name": "Nazwa Agenta AI",
+    "Give your AI a name": "Nadaj swojemu AI imię",
+    "Agent Name": "Nazwa Agenta",
+    "Appx Training Token size": "Przybliżony rozmiar tokena treningowego",
+    "Approximate Prompt Token size": "Przybliżony rozmiar tokena podpowiedzi",
+    "Appx Prompt Token size": "Przybliżony rozmiar tokena podpowiedzi",
+    "You are exploring the demo version where some features may not be fully functional. The demo version allows you to register as a new user, create an AI, use an AI, participate in discussions, and use the workbook and gallery. However, please note that certain functionalities may be limited in this version.": "Eksplorujesz wersję demonstracyjną, gdzie niektóre funkcje mogą nie być w pełni funkcjonalne. Wersja demonstracyjna pozwala na rejestrację jako nowy użytkownik, stworzenie AI, wykorzystanie AI, uczestnictwo w dyskusjach oraz użytkowanie notatnika i galerii. Zauważ jednak, że niektóre funkcjonalności mogą być ograniczone w tej wersji.",
+    "Information:": "Informacje:",
+    "Model was used": "Model został użyty",
+    "Token consumed": "Token zużyty",
+    "Your action has been cancelled as only an Admin is permitted to create an AI.": "Twoje działanie zostało anulowane, ponieważ tylko Administrator ma prawo tworzyć AI.",
+    "AI has been created and published successfully": "AI zostało stworzone i opublikowane pomyślnie"
 }

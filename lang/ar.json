@@ -493,5 +493,17 @@
     " language...": " اللغة...",
     "Syncronizing languages to database...": "مزامنة اللغات مع القاعدة...",
     "Refreshing the list...": "تحديث القائمة...",
-    "Idle": "خامل"
+    "Idle": "خامل",
+    "AI Agent Name": "اسم العميل الذكي",
+    "Give your AI a name": "أعط الذكاء الاصطناعي الخاص بك اسمًا",
+    "Agent Name": "اسم العميل",
+    "Appx Training Token size": "حجم رمز التدريب التقريبي",
+    "Approximate Prompt Token size": "الحجم التقريبي لرمز الطلب",
+    "Appx Prompt Token size": "الحجم التقريبي لرمز المطالبة",
+    "You are exploring the demo version where some features may not be fully functional. The demo version allows you to register as a new user, create an AI, use an AI, participate in discussions, and use the workbook and gallery. However, please note that certain functionalities may be limited in this version.": "أنت تستكشف النسخة التجريبية التي قد لا تكون بعض الميزات فيها قابلة للعمل بشكل كامل. تتيح لك النسخة التجريبية التسجيل كمستخدم جديد، وإنشاء ذكاء اصطناعي، واستخدام الذكاء الاصطناعي، والمشاركة في المناقشات، واستخدام كتاب العمل والمعرض. ولكن يرجى ملاحظة أن بعض الوظائف قد تكون محدودة في هذه النسخة.",
+    "Information:": "معلومات:",
+    "Model was used": "تم استخدام النموذج",
+    "Token consumed": "تم استهلاك الرمز",
+    "Your action has been cancelled as only an Admin is permitted to create an AI.": "تم إلغاء إجرائك لأنه يُسمح فقط للمشرف بإنشاء ذكاء اصطناعي.",
+    "AI has been created and published successfully": "تم إنشاء الذكاء الاصطناعي ونشره بنجاح"
 }

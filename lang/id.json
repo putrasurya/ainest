@@ -498,5 +498,17 @@
     " language...": " bahasa...",
     "Syncronizing languages to database...": "Menyinkronisasi bahasa ke basis data...",
     "Refreshing the list...": "Menyegarkan daftar...",
-    "Idle": "Menganggur"
+    "Idle": "Menganggur",
+    "AI Agent Name": "Nama Agen AI",
+    "Give your AI a name": "Berikan nama untuk AI Anda",
+    "Agent Name": "Nama Agen",
+    "Appx Training Token size": "Ukuran Token Pelatihan Kira-kira",
+    "Approximate Prompt Token size": "Ukuran Token Prompt Kira-kira",
+    "Appx Prompt Token size": "Ukuran Token Prompt Kira-kira",
+    "You are exploring the demo version where some features may not be fully functional. The demo version allows you to register as a new user, create an AI, use an AI, participate in discussions, and use the workbook and gallery. However, please note that certain functionalities may be limited in this version.": "Anda sedang menjelajahi versi demo di mana beberapa fitur mungkin tidak berfungsi penuh. Versi demo memungkinkan Anda untuk mendaftar sebagai pengguna baru, membuat AI, menggunakan AI, berpartisipasi dalam diskusi, dan menggunakan buku kerja dan galeri. Namun, harap dicatat bahwa beberapa fungsionalitas mungkin dibatasi di versi ini.",
+    "Information:": "Informasi:",
+    "Model was used": "Model telah digunakan",
+    "Token consumed": "Token yang digunakan",
+    "Your action has been cancelled as only an Admin is permitted to create an AI.": "Tindakan Anda telah dibatalkan karena hanya Admin yang diperbolehkan untuk membuat AI.",
+    "AI has been created and published successfully": "AI telah berhasil dibuat dan dipublikasikan"
 }
