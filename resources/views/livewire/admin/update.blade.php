@@ -18,6 +18,8 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-7 items-start">
         @if (count($files) > 0)
         <div class="col-span-1">
+            <x-input-error for="exception" box='true' class="mb-3" />
+
             <x-scrollable>
                 <x-table cols="7">
                     <x-slot:header>

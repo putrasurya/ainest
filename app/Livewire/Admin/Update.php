@@ -88,6 +88,19 @@ class Update extends Component
     public function installing(string $file)
     {
         if (Helper::IsDemoMode()) return;
+        $this->resetErrorBag();
+
+        $version_target = Helper::GetVersionFromZip("updates/$file");
+        $version_current = Helper::GetVersion();
+
+        if (version_compare($version_target, $version_current, '<')) {
+            // set error bag to "exception" and show it to UI
+            $this->addError('exception', __('You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.'));
+            // reset the error bag
+            return;
+        }
+
+        return;
         $this->installing_file = $file;
         $this->reset('step_1', 'step_2', 'step_3', 'step_4', 'step_1_running', 'step_2_running', 'step_3_running', 'step_4_running');
         $this->reset('file_name', 'file_size', 'file_version');
