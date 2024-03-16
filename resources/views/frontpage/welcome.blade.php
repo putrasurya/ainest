@@ -23,10 +23,10 @@
 
                 <div class="my-8 py-3">
                     @auth
-                        <x-button-primary size="lg" button-type="anchor" href="{{ url('/explore') }}" class="font-medium">{{ __('Explore AI') }}</x-button-primary>
+                        <x-button-primary target="_blank" size="lg" button-type="anchor" href="{{ url('/explore') }}" class="font-medium">{{ __('Explore AI') }}</x-button-primary>
                     @else
-                        <x-button-primary size="lg" button-type="anchor" href="{{ route('login') }}" class="font-medium">{{ __('Log in') }}</x-button-primary>
-                        <x-button-secondary size="lg" button-type="anchor" href="{{ route('register') }}" class="ml-4 font-medium">{{ __('Register') }}</x-button-secondary>
+                        <x-button-primary target="_blank" size="lg" button-type="anchor" href="{{ route('login') }}" class="font-medium">{{ __('Log in') }}</x-button-primary>
+                        <x-button-secondary target="_blank" size="lg" button-type="anchor" href="{{ route('register') }}" class="ml-4 font-medium">{{ __('Register') }}</x-button-secondary>
                     @endauth
                 </div>
             </div>
@@ -42,7 +42,7 @@
                             </p>
 
                             <div class="mt-8 w-full">
-                                <x-button-primary size="lg" button-type="anchor" href="{{ route('login') }}" class="font-medium text-xl">{{ __('Get Started') }}</x-button-primary>
+                                <x-button-primary target="_blank" size="lg" button-type="anchor" href="{{ route('login') }}" class="font-medium text-xl">{{ __('Get Started') }}</x-button-primary>
                             </div>
                         </div>
                     </div>

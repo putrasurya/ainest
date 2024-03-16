@@ -5,6 +5,7 @@ namespace App\Livewire\Admin;
 use App\Actions\Commands\CreateTokenGiftInvoice;
 use App\Actions\Commands\CreateTokenInvoice;
 use App\Enums\PaymentStatusEnum;
+use App\Helpers\Helper;
 use App\Models\TokenPricing;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
@@ -42,6 +43,7 @@ class Users extends Component
 
     public function gift_token_for(int $user_id): void
     {
+        if (Helper::IsDemoMode()) return;
         $user = User::findOrFail($user_id);
         $this->gift_user_id = $user_id;
         $this->gift_name = $user->name;
@@ -53,6 +55,7 @@ class Users extends Component
 
     public function gift_token_send(int $token_id): void
     {
+        if (Helper::IsDemoMode()) return;
         $this->gift_sending = true;
         $this->gift_token_id = $token_id;
         $this->js('$wire.__sending_token()');
@@ -60,6 +63,7 @@ class Users extends Component
 
     public function __sending_token(): void
     {
+        if (Helper::IsDemoMode()) return;
         $token = TokenPricing::findOrFail($this->gift_token_id);
         $user = User::findOrFail($this->gift_user_id);
 

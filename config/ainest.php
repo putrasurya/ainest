@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'demo_mode' => env('AINEST_DEMO_MODE', false),
+
     'payment_channel' => [
         'name' => env('AINEST_PAYMENT_CHANNEL_NAME', 'stripe'),
         'instance' => env('AINEST_PAYMENT_CHANNEL_INSTANCE', 'App\Actions\Payments\Stripe'),

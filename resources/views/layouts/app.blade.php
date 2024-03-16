@@ -30,6 +30,10 @@
 
                 <x-banner />
 
+                @if (Route::is('lists.explore'))
+                <x-demo-card />
+                @endif
+
                 <!-- Page Heading -->
                 @if (isset($header))
                     <header>

@@ -54,10 +54,17 @@
             <form wire:submit.prevent="saveUpload" class="col-span-1">
                 <h3 class="text-main-500 text-lg mb-2">{{ __('Upload New Version or Patch') }}</h3>
 
+                @if (\App\Helpers\Helper::IsDemoMode())
+                <div class="px-2 py-2 ltr:pl-3 rtl:pr-3 bg-main-50 dark:bg-main-900 rounded-md flex gap-5 items-center max-w-[550px]">
+                    <label for="version" class="whitespace-nowrap">{{ __('Select Zip File:') }}</label>
+                    <x-input id="version" type="file" class="w-full py-1 px-1" />
+                </div>
+                @else
                 <div class="px-2 py-2 ltr:pl-3 rtl:pr-3 bg-main-50 dark:bg-main-900 rounded-md flex gap-5 items-center max-w-[550px]">
                     <label for="version" class="whitespace-nowrap">{{ __('Select Zip File:') }}</label>
                     <x-input id="version" type="file" wire:model="zipFile" class="w-full py-1 px-1" />
                 </div>
+                @endif
                 <x-input-error for="zipFile" class="mt-1" />
 
                 <div class="flex flex-col sm:flex-row sm:items-center gap-4 pt-3">

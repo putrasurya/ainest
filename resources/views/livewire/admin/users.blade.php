@@ -42,7 +42,13 @@
                                 {{ $user->name }}
                             </div>
                             <div class="px-2 col-span-2 truncate group-hover:text-accent-500">{{ $user->username }}</div>
-                            <div class="px-2 col-span-2 truncate text-main-500  group-hover:text-accent-500">{{ $user->email }}</div>
+                            <div class="px-2 col-span-2 truncate text-main-500  group-hover:text-accent-500">
+                                @if (\App\Helpers\Helper::IsDemoMode())
+                                    {{ \App\Helpers\Helper::ObfuscateString($user->email, 4, 5) }}
+                                @else
+                                    {{ $user->email }}
+                                @endif
+                            </div>
                             <div class="px-2 col-span-2 truncate text-main-500 text-right">{{ $user->token->token_formatted }} {{ __('tokens') }}</div>
                             <div class="px-2 col-span-1 truncate text-main-500  text-right">
                                 {{ implode(',', $user->roles->map(fn ($role) => $role->role)->toArray()) }}

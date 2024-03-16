@@ -249,4 +249,18 @@ class Helper
         $tokens = $encoder->encode($text);
         return count($tokens);
     }
+
+    public static function IsDemoMode()
+    {
+        return config('ainest.demo_mode', false);
+    }
+
+    public static function ObfuscateString($str, $exc_first = 3, $exc_last = 5)
+    {
+        $start = substr($str, 0, $exc_first);
+        $end = substr($str, -($exc_last));
+        $middle = str_repeat('*', strlen($str) - ($exc_first + $exc_last));
+    
+        return $start . $middle . $end;
+    }
 }

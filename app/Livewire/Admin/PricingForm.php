@@ -3,6 +3,7 @@
 namespace App\Livewire\Admin;
 
 use App\Enums\WebConfigEnum;
+use App\Helpers\Helper;
 use App\Helpers\WebConfig;
 use App\Livewire\Forms\TokenPricingForm;
 use App\Models\TokenPricing;
@@ -54,6 +55,8 @@ class PricingForm extends Component
 
     public function submit(): void
     {
+        if (Helper::IsDemoMode()) return;
+
         if (false === $this->is_updating) {
             $token = $this->form->store();
             $this->redirect(route('admin.pricing.edit', ['token_id' => $token->id]), navigate: true);
@@ -66,6 +69,7 @@ class PricingForm extends Component
 
     public function deactivate(): void
     {
+        if (Helper::IsDemoMode()) return;
         if (!$this->is_updating) return;
 
         $this->form->model->delete();
