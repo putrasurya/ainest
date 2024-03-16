@@ -42,9 +42,9 @@
                                         </div>
                                     @endif
 
-                                    <div>
-                                        <div class="font-medium text-sm text-main-800 dark:text-main-200 whitespace-nowrap">{{ Auth::user()->name }}</div>
-                                        <div class="font-medium text-xs text-main-500">{{ '@'.Auth::user()->username }}</div>
+                                    <div class="truncate">
+                                        <div class="font-medium text-sm text-main-800 dark:text-main-200 truncate">{{ Auth::user()->name }}</div>
+                                        <div class="font-medium text-xs text-main-500 truncate">{{ '@'.Auth::user()->username }}</div>
                                     </div>
                                 </div>
                             </a>
@@ -105,9 +105,9 @@
                     </div>
                 @endif
 
-                <div>
-                    <div class="font-medium text-base text-main-800 dark:text-main-200">{{ Auth::user()->name }}</div>
-                    <div class="font-medium text-sm text-main-500">{{ '@'.Auth::user()->username }}</div>
+                <div class="truncate">
+                    <div class="font-medium text-base text-main-800 dark:text-main-200 truncate">{{ Auth::user()->name }}</div>
+                    <div class="font-medium text-sm text-main-500 truncate">{{ '@'.Auth::user()->username }}</div>
                 </div>
             </a>
 
