@@ -401,4 +401,28 @@ class Settings extends Component
             replace: true
         );
     }
+
+    public function artisan_migrate(): void
+    {
+        if (Helper::IsDemoMode()) return;
+        Artisan::call('migrate');
+    }
+
+    public function artisan_cache_clear(): void
+    {
+        if (Helper::IsDemoMode()) return;
+        Artisan::call('cache:clear');
+    }
+
+    public function artisan_config_clear(): void
+    {
+        if (Helper::IsDemoMode()) return;
+        Artisan::call('config:clear');
+    }
+
+    public function artisan_route_clear(): void
+    {
+        if (Helper::IsDemoMode()) return;
+        Artisan::call('route:clear');
+    }
 }

@@ -552,4 +552,64 @@
             </x-slot:actions>
         </x-section>
     </form>
+
+
+    <x-section-border />
+
+    <div>
+        <x-section class="mt-7 sm:mt-0" card>
+            <x-slot:title>{{ __('Manual Buttons') }}</x-slot:title>
+            <x-slot:description>{{ __('Use these buttons when needed') }}</x-slot:description>
+            <x-slot:plain>
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <span class="block">{{ __('Use this to update to latest DB structure') }}</span>
+                        <code class='text-xs py-1 px-2 rounded bg-main-100 dark:bg-main-950'>» php artisan migrate</code>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <div class="flex w-full gap-3 items-center">
+                            <x-button wire:click='artisan_migrate' class="whitespace-nowrap">Run DB Update</x-button>
+                            <svg wire:loading wire:target='artisan_migrate' class="text-accent-500 animate-spin" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M19.95 11c-.501 5.053-4.765 9-9.95 9-5.523 0-10-4.477-10-10C0 4.815 3.947.551 9 .05v2.012A8.001 8.001 0 0 0 10 18a8.001 8.001 0 0 0 7.938-7h2.013zm0-2h-2.012A8.004 8.004 0 0 0 11 2.062V.049A10.003 10.003 0 0 1 19.95 9z"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <span class="block">{{ __('Use this button to clear routing cache') }}</span>
+                        <code class='text-xs py-1 px-2 rounded bg-main-100 dark:bg-main-950'>» php artisan route:clear</code>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <div class="flex w-full gap-3 items-center">
+                            <x-button wire:click='artisan_route_clear' class="whitespace-nowrap">Clear Route Cache</x-button>
+                            <svg wire:loading wire:target='artisan_route_clear' class="text-accent-500 animate-spin" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M19.95 11c-.501 5.053-4.765 9-9.95 9-5.523 0-10-4.477-10-10C0 4.815 3.947.551 9 .05v2.012A8.001 8.001 0 0 0 10 18a8.001 8.001 0 0 0 7.938-7h2.013zm0-2h-2.012A8.004 8.004 0 0 0 11 2.062V.049A10.003 10.003 0 0 1 19.95 9z"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <span class="block">{{ __('Use this button to clear config cache') }}</span>
+                        <code class='text-xs py-1 px-2 rounded bg-main-100 dark:bg-main-950'>» php artisan config:clear</code>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <div class="flex w-full gap-3 items-center">
+                            <x-button wire:click='artisan_config_clear' class="whitespace-nowrap">Clear Config Cache</x-button>
+                            <svg wire:loading wire:target='artisan_config_clear' class="text-accent-500 animate-spin" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M19.95 11c-.501 5.053-4.765 9-9.95 9-5.523 0-10-4.477-10-10C0 4.815 3.947.551 9 .05v2.012A8.001 8.001 0 0 0 10 18a8.001 8.001 0 0 0 7.938-7h2.013zm0-2h-2.012A8.004 8.004 0 0 0 11 2.062V.049A10.003 10.003 0 0 1 19.95 9z"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <span class="block">{{ __('Use this button to clear app cache') }}</span>
+                        <code class='text-xs py-1 px-2 rounded bg-main-100 dark:bg-main-950'>» php artisan cache:clear</code>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <div class="flex w-full gap-3 items-center">
+                            <x-button wire:click='artisan_cache_clear' class="whitespace-nowrap">Clear App Cache</x-button>
+                            <svg wire:loading wire:target='artisan_cache_clear' class="text-accent-500 animate-spin" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M19.95 11c-.501 5.053-4.765 9-9.95 9-5.523 0-10-4.477-10-10C0 4.815 3.947.551 9 .05v2.012A8.001 8.001 0 0 0 10 18a8.001 8.001 0 0 0 7.938-7h2.013zm0-2h-2.012A8.004 8.004 0 0 0 11 2.062V.049A10.003 10.003 0 0 1 19.95 9z"></path></svg>
+                        </div>
+                    </div>
+                </div>
+            </x-slot:plain>
+        </x-section>
+    </div>
 </div>
