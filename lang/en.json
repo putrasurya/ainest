@@ -504,5 +504,12 @@
     "Token consumed": "Token consumed",
     "Your action has been cancelled as only an Admin is permitted to create an AI.": "Your action has been cancelled as only an Admin is permitted to create an AI.",
     "AI has been created and published successfully": "AI has been created and published successfully",
-    "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.": "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version."
+    "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.": "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.",
+    "Settings is locked. Please update your .ENV file to enable settings.": "Settings is locked. Please update your .ENV file to enable settings.",
+    "Manual Buttons": "Manual Buttons",
+    "Use these buttons when needed": "Use these buttons when needed",
+    "Use this to update to latest DB structure": "Use this to update to latest DB structure",
+    "Use this button to clear routing cache": "Use this button to clear routing cache",
+    "Use this button to clear config cache": "Use this button to clear config cache",
+    "Use this button to clear app cache": "Use this button to clear app cache"
 }

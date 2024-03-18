@@ -513,5 +513,12 @@
     "Token consumed": "令牌已消耗",
     "Your action has been cancelled as only an Admin is permitted to create an AI.": "您的操作已被取消，因为只有管理员才能创建AI。",
     "AI has been created and published successfully": "AI已成功创建并发布",
-    "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.": "您正在尝试安装应用程序的旧版本。 请确保您正在安装更新的版本或相同的版本。"
+    "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.": "您正在尝试安装应用程序的旧版本。 请确保您正在安装更新的版本或相同的版本。",
+    "Settings is locked. Please update your .ENV file to enable settings.": "设置已锁定。请更新您的 .ENV 文件以启用设置。",
+    "Manual Buttons": "手动按钮",
+    "Use these buttons when needed": "需要时使用这些按钮",
+    "Use this to update to latest DB structure": "使用此功能更新到最新的DB结构",
+    "Use this button to clear routing cache": "使用此按钮清除路由缓存",
+    "Use this button to clear config cache": "使用此按钮清除配置缓存",
+    "Use this button to clear app cache": "使用此按钮清除应用缓存"
 }

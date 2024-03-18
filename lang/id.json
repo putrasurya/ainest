@@ -511,5 +511,12 @@
     "Token consumed": "Token yang digunakan",
     "Your action has been cancelled as only an Admin is permitted to create an AI.": "Tindakan Anda telah dibatalkan karena hanya Admin yang diperbolehkan untuk membuat AI.",
     "AI has been created and published successfully": "AI telah berhasil dibuat dan dipublikasikan",
-    "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.": "Anda sedang mencoba menginstal versi lama dari aplikasi. Pastikan Anda menginstal versi yang lebih baru atau versi yang sama."
+    "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.": "Anda sedang mencoba menginstal versi lama dari aplikasi. Pastikan Anda menginstal versi yang lebih baru atau versi yang sama.",
+    "Settings is locked. Please update your .ENV file to enable settings.": "Pengaturan dikunci. Silahkan perbarui file .ENV Anda untuk mengaktifkan pengaturan.",
+    "Manual Buttons": "Tombol Manual",
+    "Use these buttons when needed": "Gunakan tombol ini jika diperlukan",
+    "Use this to update to latest DB structure": "Gunakan ini untuk memperbarui ke struktur DB terbaru",
+    "Use this button to clear routing cache": "Gunakan tombol ini untuk membersihkan cache routing",
+    "Use this button to clear config cache": "Gunakan tombol ini untuk membersihkan cache konfigurasi",
+    "Use this button to clear app cache": "Gunakan tombol ini untuk membersihkan cache aplikasi"
 }
