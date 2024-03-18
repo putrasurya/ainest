@@ -506,5 +506,12 @@
     "Token consumed": "מוניטין אוכל",
     "Your action has been cancelled as only an Admin is permitted to create an AI.": "פעולתך בוטלה כי רק מנהל מורשה ליצור ממיר",
     "AI has been created and published successfully": "AI נוצר ופורסם בהצלחה",
-    "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.": "אתה מנסה להתקין גרסה ישנה של היישום. אנא וודא שאתה מתקין גרסה חדשה יותר או את אותה הגרסה."
+    "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.": "אתה מנסה להתקין גרסה ישנה של היישום. אנא וודא שאתה מתקין גרסה חדשה יותר או את אותה הגרסה.",
+    "Settings is locked. Please update your .ENV file to enable settings.": "ההגדרות נעולות. אנא עדכן את קובץ ה-.ENV שלך כדי לאפשר הגדרות.",
+    "Manual Buttons": "כפתורים ידניים",
+    "Use these buttons when needed": "השתמש בכפתורים האלה כשצריך",
+    "Use this to update to latest DB structure": "השתמש בזה כדי לעדכן למבנה ה-DB האחרון",
+    "Use this button to clear routing cache": "השתמש בכפתור זה כדי למחוק מטמון הניתוב",
+    "Use this button to clear config cache": "השתמש בכפתור זה כדי למחוק מטמון הגדרות",
+    "Use this button to clear app cache": "השתמש בכפתור זה כדי למחוק מטמון היישום"
 }

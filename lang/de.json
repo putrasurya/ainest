@@ -513,5 +513,12 @@
     "Token consumed": "Token verbraucht",
     "Your action has been cancelled as only an Admin is permitted to create an AI.": "Ihre Aktion wurde abgebrochen, da nur ein Admin berechtigt ist, eine KI zu erstellen.",
     "AI has been created and published successfully": "KI wurde erfolgreich erstellt und veröffentlicht",
-    "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.": "Sie versuchen, eine ältere Version der Anwendung zu installieren. Bitte stellen Sie sicher, dass Sie eine neuere oder die gleiche Version installieren."
+    "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.": "Sie versuchen, eine ältere Version der Anwendung zu installieren. Bitte stellen Sie sicher, dass Sie eine neuere oder die gleiche Version installieren.",
+    "Settings is locked. Please update your .ENV file to enable settings.": "Die Einstellungen sind gesperrt. Bitte aktualisieren Sie Ihre .ENV-Datei, um die Einstellungen zu aktivieren.",
+    "Manual Buttons": "Manuelle Knöpfe",
+    "Use these buttons when needed": "Verwenden Sie diese Knöpfe bei Bedarf",
+    "Use this to update to latest DB structure": "Verwenden Sie dies, um auf die neueste DB-Struktur zu aktualisieren",
+    "Use this button to clear routing cache": "Verwenden Sie diese Schaltfläche, um den Routing-Cache zu löschen",
+    "Use this button to clear config cache": "Verwenden Sie diese Schaltfläche, um den Config-Cache zu löschen",
+    "Use this button to clear app cache": "Verwenden Sie diese Schaltfläche, um den App-Cache zu löschen"
 }

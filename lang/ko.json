@@ -512,5 +512,12 @@
     "Token consumed": "토큰이 소모되었습니다",
     "Your action has been cancelled as only an Admin is permitted to create an AI.": "관리자만 AI를 생성할 수 있으므로 귀하의 작업이 취소되었습니다.",
     "AI has been created and published successfully": "AI가 성공적으로 생성되고 게시되었습니다",
-    "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.": "당신은 애플리케이션의 이전 버전을 설치하려고 합니다. 더 새로운 버전 또는 같은 버전을 설치하고 있는지 확인해주세요."
+    "You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.": "당신은 애플리케이션의 이전 버전을 설치하려고 합니다. 더 새로운 버전 또는 같은 버전을 설치하고 있는지 확인해주세요.",
+    "Settings is locked. Please update your .ENV file to enable settings.": "설정이 잠겨 있습니다. 설정을 활성화하려면 .ENV 파일을 업데이트하십시오.",
+    "Manual Buttons": "수동 버튼",
+    "Use these buttons when needed": "필요할 때 이 버튼들을 사용하십시오",
+    "Use this to update to latest DB structure": "이것을 사용하여 최신 DB 구조로 업데이트 하십시오",
+    "Use this button to clear routing cache": "이 버튼을 사용하여 라우팅 캐시를 지우십시오",
+    "Use this button to clear config cache": "이 버튼을 사용하여 구성 캐시를 지우십시오",
+    "Use this button to clear app cache": "이 버튼을 사용하여 앱 캐시를 지우십시오"
 }
