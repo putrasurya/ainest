@@ -5,7 +5,9 @@ namespace App\Actions\Ai;
 use App\Enums\WebConfigEnum;
 use App\Helpers\WebConfig;
 use App\Models\Prompt;
+use finfo;
 use OpenAI;
+use Illuminate\Support\Facades\Storage;
 
 trait GenerateOpenAi
 {
@@ -41,7 +43,7 @@ trait GenerateOpenAi
             ->make();
     }
 
-    protected function applyUserInputToPrompt(string $prompt, array $user_input): void
+    protected function applyUserInputToPrompt(string $prompt, array $user_input, string|null $image_path=null): void
     {
         $this->prompt = $prompt;
 
@@ -51,8 +53,27 @@ trait GenerateOpenAi
 
         $this->messages = [
             ['role' => 'system', 'content' => 'You are a helpful assistant.'],
-            ['role' => 'user', 'content' => $this->prompt]
+            ['role' => 'user', 'content' => $this->prompt],
         ];
+
+        if ($image_path) {
+            if (app()->environment('local')) { // this is for local development
+                $storagepath = storage_path(str_replace('storage', 'public', 'app/'.$image_path));
+                $base64 = base64_encode(file_get_contents($storagepath));
+                $finfo = finfo_open(FILEINFO_MIME_TYPE);
+                $mime = finfo_file($finfo, $storagepath);
+                finfo_close($finfo);
+                $this->messages[] = ['role' => 'user', 'content' => [[
+                    'type' => 'image_url',
+                    'image_url' => 'data:'.$mime.';base64,'.$base64
+                ]]];
+            } else {
+                $this->messages[] = ['role' => 'user', 'content' => [[
+                    'type' => 'image_url',
+                    'image_url' => url($image_path),
+                ]]];
+            }
+        }
     }
 
     protected function applyMessageToConversation(Prompt $prompt, array $conversation, string $message): void

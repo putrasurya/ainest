@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<html class="theme-main-{{ \App\Helpers\WebConfig::String(\App\Enums\WebConfigEnum::AppMainColor) }} theme-accent-{{ \App\Helpers\WebConfig::String(\App\Enums\WebConfigEnum::AppAccentColor) }} {{ Auth::user()->state->dark_mode ? 'dark' : '' }}" lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html 
+    dir="{{ \App\Helpers\Helper::CheckIfRTL(explode('_', app()->getLocale())[0]) ? 'rtl' : 'ltr' }}" 
+    class="theme-main-{{ \App\Helpers\WebConfig::String(\App\Enums\WebConfigEnum::AppMainColor) }} theme-accent-{{ \App\Helpers\WebConfig::String(\App\Enums\WebConfigEnum::AppAccentColor) }} {{ Auth::user()->state->dark_mode ? 'dark' : '' }}" 
+    lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">

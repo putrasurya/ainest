@@ -11,34 +11,36 @@
                     {{ __('Buy Token') }}
                 </h1>
 
-                <x-table cols="6" extra-class-header="mt-5">
-                    <x-slot:header>
-                        <span class="px-2 col-span-3 text-left">{{ __('Token') }}</span>
-                        <span class="px-2 col-span-2 text-right">{{ __('Price') }}</span>
-                        <span class="px-2 col-span-1 text-right"></span>
-                    </x-slot:header>
+                <x-scrollable>
+                    <x-table cols="6" extra-class-header="mt-5">
+                        <x-slot:header>
+                            <span class="px-2 col-span-3 text-left">{{ __('Token') }}</span>
+                            <span class="px-2 col-span-2 text-right">{{ __('Price') }}</span>
+                            <span class="px-2 col-span-1 text-right"></span>
+                        </x-slot:header>
 
-                    @foreach ($tokens as $token)
-                        <x-table-row cols="6" wire:key="paywall-token-price-{{ $token->id }}">
-                            <div class="px-2 col-span-3 text-left {{ $token->highlight ? 'font-medium text-accent-500':'' }}">{{ $token->token_formatted }}</div>
-                            <div class="px-2 col-span-2 text-right {{ $token->highlight ? 'font-medium text-accent-500':'' }}">
-                                @if (!is_null($token->discount_price))
-                                    <span class="line-through text-main-400 dark:text-main-600">{{ $token->price_origin_formatted }}</span>
-                                    {{ $token->price_discount_formatted }}
-                                @else
-                                    {{ $token->price_origin_formatted }}
-                                @endif
-                            </div>
-                            <div class="px-2 col-span-1 text-right">
-                                @if ($token->highlight)
-                                    <x-button-primary wire:click="purchase({{ $token->id }})" size="xs" class="px-2">{{ __('Buy') }}</x-button-primary>
-                                @else
-                                    <x-button-secondary wire:click="purchase({{ $token->id }})" size="xs" class="px-2">{{ __('Buy') }}</x-button-secondary>
-                                @endif
-                            </div>
-                        </x-table-row>
-                    @endforeach
-                </x-table>
+                        @foreach ($tokens as $token)
+                            <x-table-row cols="6" wire:key="paywall-token-price-{{ $token->id }}">
+                                <div class="px-2 col-span-3 text-left {{ $token->highlight ? 'font-medium text-accent-500':'' }}">{{ $token->token_formatted }}</div>
+                                <div class="px-2 col-span-2 text-right {{ $token->highlight ? 'font-medium text-accent-500':'' }}">
+                                    @if (!is_null($token->discount_price))
+                                        <span class="line-through text-main-400 dark:text-main-600">{{ $token->price_origin_formatted }}</span>
+                                        {{ $token->price_discount_formatted }}
+                                    @else
+                                        {{ $token->price_origin_formatted }}
+                                    @endif
+                                </div>
+                                <div class="px-2 col-span-1 text-right">
+                                    @if ($token->highlight)
+                                        <x-button-primary wire:click="purchase({{ $token->id }})" size="xs" class="px-2">{{ __('Buy') }}</x-button-primary>
+                                    @else
+                                        <x-button-secondary wire:click="purchase({{ $token->id }})" size="xs" class="px-2">{{ __('Buy') }}</x-button-secondary>
+                                    @endif
+                                </div>
+                            </x-table-row>
+                        @endforeach
+                    </x-table>
+                </x-scrollable>
 
                 <p class="mt-5 text-left text-sm text-main-400 dark:text-main-600 px-4 py-2 rounded-lg border border-main-300 dark:border-main-700">
                     {{ __('Just like we read word by word, AI reads token by token. It\'s the \'fuel\' because the AI\'s operations like answering queries or generating text are charged based on the number of tokens used.') }}

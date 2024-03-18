@@ -9,6 +9,9 @@ use App\Models\Scopes\DoNotShowPrivateAiExceptForAdminOrCurrentUserOwnScope;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Rule;
 use Livewire\Component;
+use App\Helpers\WebConfig;
+use App\Enums\WebConfigEnum;
+use Livewire\Attributes\Computed;
 
 class FormUpdate extends Component
 {
@@ -16,16 +19,19 @@ class FormUpdate extends Component
     public Prompt $prompt;
     public int $id;
 
-    public string $title = 'Update AI';
+    public string $title;
     public bool $is_saved = false;
     public bool $is_update = true;
     public AiTypeEnum $ai_type;
+    public int $appx_prompt_token_size = 0;
 
     public function mount($id): void
     {
+        $this->title = __('Update AI');
         $this->prompt = Prompt::find($id);
         $this->form->setPrompt($this->prompt);
         $this->ai_type = $this->prompt->ai_type;
+        $this->validate_prompt_token_size();
     }
 
     public function add_input(): void
@@ -46,6 +52,18 @@ class FormUpdate extends Component
     public function remove_training($index): void
     {
         $this->form->remove_training($index);
+    }
+
+    public function validate_prompt_token_size(): void
+    {
+        $this->appx_prompt_token_size = $this->form->get_prompt_token_size();
+    }
+
+    #[Computed()]
+    public function is_using_gpt_vision(): bool
+    {
+        return str_contains(strtolower(WebConfig::String(WebConfigEnum::OpenAiModelText)), 'vision')
+            && $this->ai_type === AiTypeEnum::Text;
     }
 
     public function save(): void

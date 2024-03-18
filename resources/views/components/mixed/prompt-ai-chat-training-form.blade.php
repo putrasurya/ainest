@@ -1,6 +1,25 @@
-@props(['form'])
+@props(['form','appx_prompt_token_size'])
 
 <div>
+    <x-section card class="mt-7 sm:mt-0">
+        <x-slot name="title">
+            {{ __('AI Agent Name') }}
+        </x-slot>
+
+        <x-slot name="description">
+            {{ __('Give your AI a name') }}
+        </x-slot>
+
+        <x-slot name="form">
+            <div class="col-span-6 flex flex-col gap-7">
+                <x-input-secondary wire:model="form.ai_agent_name" placeholder="{{ __('Agent Name') }}" type="text" class="block w-full" />
+                <x-input-error for="form.ai_agent_name" class="mt-2" />
+            </div>
+        </x-slot>
+    </x-section>
+
+    <x-section-border />
+
     <x-section card class="mt-7 sm:mt-0">
         <x-slot name="title">
             {{ __('Pre-set Conversations') }}
@@ -49,7 +68,14 @@
         </x-slot>
 
         <x-slot name="actions">
-            <x-button-secondary wire:click="add_training" class="px-3">{{ __('+ Add More') }}</x-button-secondary>
+            <div class="w-full flex justify-between items-center">
+                <!-- <div class="text-sm mt-2">
+                    <span class="font-serif">
+                        <em>{{ __('Appx Training Token size') }}</em> ≈ {{ \App\Helpers\Helper::NumberFormat($appx_prompt_token_size) }} 
+                    </span>
+                </div> -->
+                <x-button-secondary wire:click="add_training" class="px-3">{{ __('+ Add More') }}</x-button-secondary>
+            </div>
         </x-slot>
     </x-section>
 </div>

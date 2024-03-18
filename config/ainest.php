@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'demo_mode' => env('AINEST_DEMO_MODE', false),
+    'settings_locked' => env('AINEST_SETTINGS_LOCKED', false),
+
     'payment_channel' => [
         'name' => env('AINEST_PAYMENT_CHANNEL_NAME', 'stripe'),
         'instance' => env('AINEST_PAYMENT_CHANNEL_INSTANCE', 'App\Actions\Payments\Stripe'),
@@ -36,7 +39,7 @@ return [
         'timeout' => env('AINEST_OPENAI_TIMEOUT', 60),
         'text_model' => env('AINEST_OPENAI_TEXT_MODEL', 'gpt-4'),
         'chat_model' => env('AINEST_OPENAI_CHAT_MODEL', 'gpt-3.5-turbo'),
-        'image_model' => env('AINEST_OPENAI_IMAGE_MODEL', 'dall-e'),
+        'image_model' => env('AINEST_OPENAI_IMAGE_MODEL', 'dall-e-2'),
         'image_token_256x256' => env('AINEST_OPENAI_IMAGE_TOKEN_256', 7000),
         'image_token_512x512' => env('AINEST_OPENAI_IMAGE_TOKEN_512', 12000),
         'image_token_1024x1024' => env('AINEST_OPENAI_IMAGE_TOKEN_1024', 17000)

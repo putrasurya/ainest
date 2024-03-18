@@ -1,5 +1,9 @@
 <div>
     <section class="max-w-7xl mx-auto pt-6 pb-0">
+        @if (Route::is('lists.explore') && \App\Helpers\Helper::IsDemoMode())
+        <x-demo-card />
+        @endif
+
         <x-mixed.page-title>
             <div class="flex gap-5 flex-col-reverse sm:gap-7 justify-between flex-col sm:flex-row sm:items-center">
                 @if (Route::is('lists.explore.tags'))

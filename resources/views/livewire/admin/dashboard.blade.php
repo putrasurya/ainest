@@ -1,8 +1,8 @@
 <div class="py-7">
     <x-slot name="header">
-        <div class="flex items-center justify-between">
+        <div class="flex items-end justify-between">
             <x-mixed.page-title>{{ __('Dashboard') }}</x-mixed.page-title>
-            <span>{{ __('v1.0') }}</span>
+            <span class="text-main-500">{{ __('v'.\App\Helpers\Helper::GetVersion()) }}</span>
         </div>
     </x-slot>
 

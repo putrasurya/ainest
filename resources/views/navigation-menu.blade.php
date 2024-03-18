@@ -6,14 +6,14 @@
                 <livewire:layouts.search-bar />
             </div>
 
-            <div class="hidden md:flex md:items-center sm:ml-6 md:gap-3">
+            <div class="hidden md:flex md:items-center ltr:sm:ml-6 rtl:sm:mr-6 md:gap-3">
                 <livewire:layouts.membership-bar />
                 <livewire:layouts.light-dark-bar />
                 <livewire:layouts.language-preference/>
 
                 <!-- Settings Dropdown -->
-                <div class="ml-3 relative">
-                    <x-dropdown align="right" width="48">
+                <div class="ltr:ml-3 rtl:mr-3 relative">
+                    <x-dropdown width="48">
                         <x-slot name="trigger">
                             @if (Laravel\Jetstream\Jetstream::managesProfilePhotos())
                                 <button class="flex text-sm border-2 border-main-200 dark:border-main-800 rounded-full focus:outline-none focus:border-main-300 dark:focus:border-main-700 transition">
@@ -24,7 +24,7 @@
                                     <button type="button" class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-main-500 bg-main-50 dark:bg-main-950 hover:text-main-700 dark:hover:text-main-300 focus:outline-none transition ease-in-out duration-150">
                                         {{ Auth::user()->name }}
 
-                                        <svg class="ml-2 -mr-0.5 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                        <svg class="rtl:mr-2 ltr:ml-2 rtl:-ml-0.5 ltr:-mr-0.5 h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
                                         </svg>
                                     </button>
@@ -37,14 +37,14 @@
                             <a wire:navigate href="{{ route('user.profile', ['username' => auth()->user()->username]) }}" class="block px-4 py-2 hover:bg-main-100 dark:hover:bg-main-900">
                                 <div class="flex items-center">
                                     @if (Laravel\Jetstream\Jetstream::managesProfilePhotos())
-                                        <div class="shrink-0 mr-3">
+                                        <div class="shrink-0 ltr:mr-3 rtl:ml-3">
                                             <img class="h-10 w-10 rounded-full object-cover" src="{{ Auth::user()->profile_photo_url }}" alt="{{ Auth::user()->name }}" />
                                         </div>
                                     @endif
 
-                                    <div>
-                                        <div class="font-medium text-sm text-main-800 dark:text-main-200 whitespace-nowrap">{{ Auth::user()->name }}</div>
-                                        <div class="font-medium text-xs text-main-500">{{ '@'.Auth::user()->username }}</div>
+                                    <div class="truncate">
+                                        <div class="font-medium text-sm text-main-800 dark:text-main-200 truncate">{{ Auth::user()->name }}</div>
+                                        <div class="font-medium text-xs text-main-500 truncate">{{ '@'.Auth::user()->username }}</div>
                                     </div>
                                 </div>
                             </a>
@@ -105,9 +105,9 @@
                     </div>
                 @endif
 
-                <div>
-                    <div class="font-medium text-base text-main-800 dark:text-main-200">{{ Auth::user()->name }}</div>
-                    <div class="font-medium text-sm text-main-500">{{ '@'.Auth::user()->username }}</div>
+                <div class="truncate">
+                    <div class="font-medium text-base text-main-800 dark:text-main-200 truncate">{{ Auth::user()->name }}</div>
+                    <div class="font-medium text-sm text-main-500 truncate">{{ '@'.Auth::user()->username }}</div>
                 </div>
             </a>
 

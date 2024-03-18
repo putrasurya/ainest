@@ -1,4 +1,4 @@
-@props(["class" => "", "conversation" => []])
+@props(["class" => "", "conversation" => [], "agent_name" => "AI"])
 
 <section id='the-chatbox' class="relative bg-main-50 dark:bg-main-900 rounded-lg max-h-screen overflow-y-scroll {{ $class }} flex flex-col">
     @if (count($conversation) == 0)
@@ -20,7 +20,7 @@
             <div class="bg-main-100 dark:bg-main-950">
                 <div class="px-4 pt-4">
                     <span class="text-sm inline py-1 text-accent-500 font-bold rounded-md flex justify-between">
-                        <span>AI</span>
+                        <span>{{ $agent_name }}</span>
                         @if (isset($message['token_consumed']))
                         <small class="text-main-400 dark:text-main-600">{{ $message['token_consumed'] }} {{ __('token used') }}</small>
                         @endif

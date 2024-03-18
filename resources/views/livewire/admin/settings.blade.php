@@ -3,6 +3,12 @@
         <x-mixed.page-title>{{ __('Settings') }}</x-mixed.page-title>
     </x-slot:header>
 
+    @if (\App\Helpers\Helper::IsSettingsLocked())
+    <x-box-yellow class="mb-8">
+        {{ __("Settings is locked. Please update your .ENV file to enable settings.") }}
+    </x-box-yellow>
+    @endif
+
     <form wire:submit="save_theme">
         <x-section card>
             <x-slot:title>{{ __('Theme') }}</x-slot:title>
@@ -58,7 +64,7 @@
                 <div class="col-span-6 grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div class="col-span-1">
                         <x-label for="desktop_logo_light">{{ __('Desktop Logo (Light Mode)') }}</x-label>
-                        <x-input-secondary type="file" wire:model="file_desktop_logo_light" class="mt-2 p-2" />
+                        <x-input-secondary type="file" accept="image/*" wire:model="file_desktop_logo_light" class="mt-2 p-2" />
                         <x-input-error for="file_desktop_logo_light" />
                     </div>
 
@@ -76,7 +82,7 @@
 
                     <div class="col-span-1">
                         <x-label for="desktop_logo_dark">{{ __('Desktop Logo (Dark Mode)') }}</x-label>
-                        <x-input-secondary type="file" wire:model="file_desktop_logo_dark" class="mt-2 p-2" />
+                        <x-input-secondary type="file" accept="image/*" wire:model="file_desktop_logo_dark" class="mt-2 p-2" />
                         <x-input-error for="file_desktop_logo_dark" />
                     </div>
 
@@ -94,7 +100,7 @@
 
                     <div class="col-span-1">
                         <x-label for="mobile_logo_light">{{ __('Mobile Logo (Light Mode)') }}</x-label>
-                        <x-input-secondary type="file" wire:model="file_mobile_logo_light" class="mt-2 p-2" />
+                        <x-input-secondary type="file" accept="image/*" wire:model="file_mobile_logo_light" class="mt-2 p-2" />
                         <x-input-error for="file_mobile_logo_light" />
                     </div>
 
@@ -112,7 +118,7 @@
 
                     <div class="col-span-1">
                         <x-label for="mobile_logo_dark">{{ __('Mobile Logo (Dark Mode)') }}</x-label>
-                        <x-input-secondary type="file" wire:model="file_mobile_logo_dark" class="mt-2 p-2" />
+                        <x-input-secondary type="file" accept="image/*" wire:model="file_mobile_logo_dark" class="mt-2 p-2" />
                         <x-input-error for="file_mobile_logo_dark" />
                     </div>
 
@@ -130,7 +136,7 @@
 
                     <div class="col-span-1">
                         <x-label for="authentication_background">{{ __('Authentication Background Image') }}</x-label>
-                        <x-input-secondary type="file" wire:model="file_authentication_background" class="mt-2 p-2" />
+                        <x-input-secondary type="file" accept="image/*" wire:model="file_authentication_background" class="mt-2 p-2" />
                         <x-input-error for="file_authentication_background" />
                     </div>
 
@@ -353,6 +359,7 @@
                     <div class="col-span-2 sm:col-span-1">
                         <x-label>{{ __('Text Model (Content Generator)') }}</x-label>
                         <x-select wire:model="gpt_text_model" class="w-full mt-2">
+                            <option value="gpt-4-vision-preview">{{ __('GPT 4 Vision (Preview)') }}</option>
                             <option value="gpt-4">{{ __('GPT 4') }}</option>
                             <option value="gpt-3.5-turbo">{{ __('GPT 3.5 Turbo') }}</option>
                         </x-select>
@@ -366,6 +373,15 @@
                         </x-select>
                         <x-input-error for="gpt_chat_model" />
                     </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>{{ __('Image Model (Image Generator)') }}</x-label>
+                        <x-select wire:model="gpt_image_model" class="w-full mt-2">
+                            <option value="dall-e-2">{{ __('DALL-E 2') }}</option>
+                            <option value="dall-e-3">{{ __('DALL-E 3') }}</option>
+                        </x-select>
+                        <x-input-error for="gpt_image_model" />
+                    </div>
+                    <hr class="col-span-2 border-main-200 dark:border-main-800 my-3" />
                     <div class="col-span-2 sm:col-span-1">
                         <x-label>{{ __('Token cost for image 256x256') }}</x-label>
                         <x-input-secondary type="number" wire:model="token_image_256x256" class="w-full mt-2" />
@@ -420,13 +436,84 @@
                         </label>
                         <x-input-error for="app_lang_user_has_preference" />
                     </div>
+                    <hr class="col-span-2 border-main-300 dark:border-main-800">
+                </div>
+
+                <div class="col-span-6">
+                    <div class="gap-7 items-center flex">
+                        <div class="flex flex-col gap-3">
+                            <div class="flex items-end gap-3 max-w-[350px]">
+                                <div class="grow">
+                                    <div class="w-full flex justify-between items-center text-sm mb-0.5">
+                                        <span>{{ __('Language Code:') }}</span>
+                                        <a href="https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes" target="_blank" class="flex gap-0.5 items-center hover:underline text-xs">
+                                            <span>ISO 639-1</span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6.5 24 24" width="15" fill="currentColor"><path d="M7.828 2.414H2.243a1 1 0 1 1 0-2h8a.997.997 0 0 1 1 1v8a1 1 0 0 1-2 0V3.828l-6.779 6.779A1 1 0 0 1 1.05 9.192l6.778-6.778z"></path></svg>
+                                        </a>
+                                    </div>
+                                    <x-input-secondary wire:model="new_lang_code" class="w-full py-1 text-right uppercase" />
+                                </div>
+                                <div class="self-end">
+                                    <x-button wire:click="add_lang" class="py-1.5">{{ __('Add') }}</x-button>
+                                </div>
+                            </div>
+                            <x-input-error for="new_lang_code" />
+                        </div>
+                        <div class="grow text-center text-sm text-main-500 italic leading-6">
+                            <p>{{ __('We are using OpenAI to generate translation.') }}</p>
+                            @if ($is_generating_translation)
+                            <div>
+                                <p class="inline-flex gap-2 items-center">
+                                    <svg class="animate-pulse" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M11.525 14h4.385l-1.993-4.954L11.525 14zm5.19 2h-6.156l-1.658 3.435a1 1 0 0 1-1.802-.87l5.017-10.388a2 2 0 0 1 3.656.123l4.156 10.327a1 1 0 0 1-1.856.746L16.715 16zM1 0h8a1 1 0 1 1 0 2H1a1 1 0 1 1 0-2zm0 5a1 1 0 1 1 0-2h7.003a2 2 0 0 1 1.736 2.992c-.945 1.654-1.993 2.844-3.165 3.554-1.472.893-3.32 1.372-5.537 1.453a1 1 0 1 1-.074-1.998c1.898-.07 3.419-.464 4.574-1.165C6.384 7.323 7.213 6.382 8.003 5H1z"></path></svg>
+                                    <span class="animate-pulse" wire:stream="translating_progress_stream"></span>
+                                    <svg class="text-accent-500 animate-spin" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M19.95 11c-.501 5.053-4.765 9-9.95 9-5.523 0-10-4.477-10-10C0 4.815 3.947.551 9 .05v2.012A8.001 8.001 0 0 0 10 18a8.001 8.001 0 0 0 7.938-7h2.013zm0-2h-2.012A8.004 8.004 0 0 0 11 2.062V.049A10.003 10.003 0 0 1 19.95 9z"></path></svg>
+                                </p>
+                                <p class="text-sm text-red-500">{{ __('Do not close the browser. This process might take several minutes.') }}</p>
+                            </div>
+                            @endif
+                        </div>
+                    </div>
+
+                    <hr class="col-span-2 border-main-300 dark:border-main-800 my-7">
+
+                    <x-table cols='6' class="border border-main-300 dark:border-main-700 rounded-lg mt-3">
+                        <x-slot:header>
+                            <span class="px-2 col-span-2">{{ __('Code') }}</span>
+                            <span class="px-2 col-span-3">{{ __('Name') }}</span>
+                            <span class="px-2 col-span-1 text-right">{{ __('RTL') }}</span>
+                        </x-slot:header>   
+
+                        @foreach ($weblangs as $lang)
+                        <x-table-row cols='6'>
+                            <div class="px-2 col-span-2">{{ $lang->code }}</div>
+                            <div class="px-2 col-span-3">{{ $lang->name }}</div>
+                            <div class="px-2 col-span-1 text-right">
+                                <label>
+                                    <input type="checkbox" 
+                                        {{ $lang->rtl ? 'checked' : ''}}
+                                        wire:change="lang_rtl_change($event.target.checked, '{{ $lang->code }}')">
+                                </label>
+                            </div>
+                        </x-table-row>
+                        @endforeach
+                    </x-table>
                 </div>
             </x-slot:form>
             <x-slot:actions>
-                @if ($saved_states['save_language_setting'])
-                    <span class="text-main-500 mr-5">{{ __('Saved.') }}</span>
-                @endif
-                <x-button type="submit">{{ __('Save Changes') }}</x-button>
+                <div class="flex justify-between w-full items-center">
+                    <div class="flex items-center gap-5">
+                        <button wire:click="sync_languages" class="hover:underline cursor-pointer flex gap-3 items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.5 -2.5 24 24" width="20" fill="currentColor"><path d="M17.83 4.194l.42-1.377a1 1 0 1 1 1.913.585l-1.17 3.825a1 1 0 0 1-1.248.664l-3.825-1.17a1 1 0 1 1 .585-1.912l1.672.511A7.381 7.381 0 0 0 3.185 6.584l-.26.633a1 1 0 1 1-1.85-.758l.26-.633A9.381 9.381 0 0 1 17.83 4.194zM2.308 14.807l-.327 1.311a1 1 0 1 1-1.94-.484l.967-3.88a1 1 0 0 1 1.265-.716l3.828.954a1 1 0 0 1-.484 1.941l-1.786-.445a7.384 7.384 0 0 0 13.216-1.792 1 1 0 1 1 1.906.608 9.381 9.381 0 0 1-5.38 5.831 9.386 9.386 0 0 1-11.265-3.328z"></path></svg>
+                            <span>{{ __('Sync Languages') }}</span>
+                        </button>
+                    </div>
+                    <div>
+                        @if ($saved_states['save_language_setting'])
+                            <span class="text-main-500 mr-5">{{ __('Saved.') }}</span>
+                        @endif
+                        <x-button type="submit">{{ __('Save Changes') }}</x-button>
+                    </div>
+                </div>
             </x-slot:actions>
         </x-section>
     </form>
@@ -471,4 +558,64 @@
             </x-slot:actions>
         </x-section>
     </form>
+
+
+    <x-section-border />
+
+    <div>
+        <x-section class="mt-7 sm:mt-0" card>
+            <x-slot:title>{{ __('Manual Buttons') }}</x-slot:title>
+            <x-slot:description>{{ __('Use these buttons when needed') }}</x-slot:description>
+            <x-slot:plain>
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <span class="block">{{ __('Use this to update to latest DB structure') }}</span>
+                        <code class='text-xs py-1 px-2 rounded bg-main-100 dark:bg-main-950'>» php artisan migrate</code>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <div class="flex w-full gap-3 items-center">
+                            <x-button wire:click='artisan_migrate' class="whitespace-nowrap">Run DB Update</x-button>
+                            <svg wire:loading wire:target='artisan_migrate' class="text-accent-500 animate-spin" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M19.95 11c-.501 5.053-4.765 9-9.95 9-5.523 0-10-4.477-10-10C0 4.815 3.947.551 9 .05v2.012A8.001 8.001 0 0 0 10 18a8.001 8.001 0 0 0 7.938-7h2.013zm0-2h-2.012A8.004 8.004 0 0 0 11 2.062V.049A10.003 10.003 0 0 1 19.95 9z"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <span class="block">{{ __('Use this button to clear routing cache') }}</span>
+                        <code class='text-xs py-1 px-2 rounded bg-main-100 dark:bg-main-950'>» php artisan route:clear</code>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <div class="flex w-full gap-3 items-center">
+                            <x-button wire:click='artisan_route_clear' class="whitespace-nowrap">Clear Route Cache</x-button>
+                            <svg wire:loading wire:target='artisan_route_clear' class="text-accent-500 animate-spin" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M19.95 11c-.501 5.053-4.765 9-9.95 9-5.523 0-10-4.477-10-10C0 4.815 3.947.551 9 .05v2.012A8.001 8.001 0 0 0 10 18a8.001 8.001 0 0 0 7.938-7h2.013zm0-2h-2.012A8.004 8.004 0 0 0 11 2.062V.049A10.003 10.003 0 0 1 19.95 9z"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <span class="block">{{ __('Use this button to clear config cache') }}</span>
+                        <code class='text-xs py-1 px-2 rounded bg-main-100 dark:bg-main-950'>» php artisan config:clear</code>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <div class="flex w-full gap-3 items-center">
+                            <x-button wire:click='artisan_config_clear' class="whitespace-nowrap">Clear Config Cache</x-button>
+                            <svg wire:loading wire:target='artisan_config_clear' class="text-accent-500 animate-spin" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M19.95 11c-.501 5.053-4.765 9-9.95 9-5.523 0-10-4.477-10-10C0 4.815 3.947.551 9 .05v2.012A8.001 8.001 0 0 0 10 18a8.001 8.001 0 0 0 7.938-7h2.013zm0-2h-2.012A8.004 8.004 0 0 0 11 2.062V.049A10.003 10.003 0 0 1 19.95 9z"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <span class="block">{{ __('Use this button to clear app cache') }}</span>
+                        <code class='text-xs py-1 px-2 rounded bg-main-100 dark:bg-main-950'>» php artisan cache:clear</code>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <div class="flex w-full gap-3 items-center">
+                            <x-button wire:click='artisan_cache_clear' class="whitespace-nowrap">Clear App Cache</x-button>
+                            <svg wire:loading wire:target='artisan_cache_clear' class="text-accent-500 animate-spin" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M19.95 11c-.501 5.053-4.765 9-9.95 9-5.523 0-10-4.477-10-10C0 4.815 3.947.551 9 .05v2.012A8.001 8.001 0 0 0 10 18a8.001 8.001 0 0 0 7.938-7h2.013zm0-2h-2.012A8.004 8.004 0 0 0 11 2.062V.049A10.003 10.003 0 0 1 19.95 9z"></path></svg>
+                        </div>
+                    </div>
+                </div>
+            </x-slot:plain>
+        </x-section>
+    </div>
 </div>

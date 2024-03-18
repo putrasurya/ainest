@@ -10,12 +10,14 @@ use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Rule;
 use Livewire\Component;
+use Livewire\Attributes\Computed;
 
 class FormCreate extends Component
 {
     public PromptEditorForm $form;
     public string $title = 'Create AI';
     public AiTypeEnum $ai_type = AiTypeEnum::Text;
+    public int $appx_prompt_token_size = 0;
 
     public function set_ai_type(string $ai_type)
     {
@@ -43,17 +45,29 @@ class FormCreate extends Component
         $this->form->remove_training($index);
     }
 
+    public function validate_prompt_token_size(): void
+    {
+        $this->appx_prompt_token_size = $this->form->get_prompt_token_size();
+    }
+
+    #[Computed()]
+    public function is_using_gpt_vision(): bool
+    {
+        return str_contains(strtolower(WebConfig::String(WebConfigEnum::OpenAiModelText)), 'vision')
+            && $this->ai_type === AiTypeEnum::Text;
+    }
+
     public function save(): void
     {
         if (!Auth::user()->is_admin() && WebConfig::Boolean(WebConfigEnum::OnlyAdminCanCreateAi)) {
-            $this->addError('restriction', 'Your action has been cancelled as only an Admin is permitted to create an AI.');
+            $this->addError('restriction', __('Your action has been cancelled as only an Admin is permitted to create an AI.'));
             return;
         }
 
         $this->form->ai_type = $this->ai_type;
         $prompt = $this->form->store();
         session()->flash('flash.bannerStyle', 'success');
-        session()->flash('flash.banner', 'AI has been created and published successfully');
+        session()->flash('flash.banner', __('AI has been created and published successfully'));
         $this->redirect(route('prompt.update', ['id' => $prompt->id]), navigate: true);
     }
 

@@ -1,6 +1,6 @@
 <div class="overflow-x-auto overflow-y-hidden flex items-start gap-2 relative {{ !$is_reply ? 'border-b-4 border-main-200 dark:border-main-800 py-3 px-3 last:border-0' : 'py-2 first:pt-0' }}">
     @if ($is_reply)
-        <div class="w-0.5 absolute -bottom-3 top-3 left-5 -ml-0.25 bg-main-200 dark:bg-main-800 z-0"></div>
+        <div class="w-0.5 absolute -bottom-3 top-3 ltr:left-5 rtl:right-5 ltr:-ml-0.25 rtl:-mr-0.25 bg-main-200 dark:bg-main-800 z-0"></div>
     @endif
 
     <header class="z-10">

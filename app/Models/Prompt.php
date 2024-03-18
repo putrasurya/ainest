@@ -3,6 +3,9 @@
 namespace App\Models;
 
 use App\Enums\AiTypeEnum;
+use App\Enums\WebConfigEnum;
+use App\Helpers\Helper;
+use App\Helpers\WebConfig;
 use App\Models\Scopes\DoNotShowPrivateAiExceptForAdminOrCurrentUserOwnScope;
 use App\Models\Scopes\OrderByLatestScope;
 use App\Models\Traits\HasDateFormat;
@@ -26,6 +29,7 @@ class Prompt extends Model
         'description',
         'prompt',
         'ai_type',
+        'ai_agent_name',
         'input_name',
         'input_label',
         'input_type',
@@ -33,7 +37,8 @@ class Prompt extends Model
         'is_featured',
         'is_private',
         'chat_training_set_roles',
-        'chat_training_set_contents'
+        'chat_training_set_contents',
+        'can_use_image'
     ];
 
     protected $casts = [
@@ -45,7 +50,8 @@ class Prompt extends Model
         'is_featured' => 'bool',
         'is_private' => 'bool',
         'chat_training_set_roles' => 'array',
-        'chat_training_set_contents' => 'array'
+        'chat_training_set_contents' => 'array',
+        'can_use_image' => 'bool'
     ];
 
     protected $with = [
@@ -144,6 +150,17 @@ class Prompt extends Model
             $tags = array_map(fn ($tag) => '#'.$tag['tag'], $this->tags->toArray());
             return implode(' ', $tags);
         });
+    }
+
+    public function appxPromptTokenSize(): Attribute
+    {
+        if ($this->ai_type === AiTypeEnum::Text) {
+            return Attribute::get(fn () => Helper::ApproximateTokenCount($this->prompt, WebConfig::String(WebConfigEnum::OpenAiModelText)));
+        }
+        if ($this->ai_type === AiTypeEnum::Chat) {
+            return Attribute::get(fn () => Helper::ApproximateTokenCount(implode("\n", $this->chat_training_set_contents), WebConfig::String(WebConfigEnum::OpenAiModelText)));
+        }
+        return Attribute::get(fn () => 0);
     }
 
     public function scopeFilter(Builder $query, string $filter)

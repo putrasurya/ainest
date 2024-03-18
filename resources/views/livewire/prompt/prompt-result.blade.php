@@ -75,7 +75,7 @@
     @endif
 
     @if ($prompt->ai_type === \App\Enums\AiTypeEnum::Chat)
-        <x-mixed.chatbox class="mb-4 mt-5" :conversation="$conversation" />
+        <x-mixed.chatbox class="mb-4 mt-5" :conversation="$conversation" :agent_name="$prompt->ai_agent_name" />
     @endif
 
     @if ($prompt->ai_type !== \App\Enums\AiTypeEnum::Chat)
@@ -83,11 +83,31 @@
             <h3 class="text-lg mb-3">{{ __('User Input Log:') }}</h3>
             <ul class="flex flex-col gap-3">
                 @foreach($result->user_input_log as $subject => $input)
-                    <li>
-                        <strong>{{ $subject }}</strong>
-                        <span class="block">» {{ $input }}</span>
-                    </li>
+                    @if ('__image_upload__' !== $subject)
+                        <li>
+                            <strong>{{ $subject }}</strong>
+                            <span class="block">» {{ $input }}</span>
+                        </li>
+                    @else
+                        <li>
+                            <strong>{{ __('Uploaded Image') }}</strong>
+                            <a href="{{ url($input) }}" target="_blank">
+                                <img src="{{ url($input) }}" class="object-contain w-28 h-28 bg-black rounded-lg mt-2">
+                            </a>
+                        </li>
+                    @endif
                 @endforeach
+            </ul>
+            <h3 class="text-lg mt-3 mb-3">{{ __('Information:') }}</h3>
+            <ul class="flex flex-col gap-3">
+                <li>
+                    <strong>{{ __('Model was used') }}</strong>
+                    <span class="block">» {{ $result->gpt_model }}</span>
+                </li>
+                <li>
+                    <strong>{{ __('Token consumed') }}</strong>
+                    <span class="block">» {{ \App\Helpers\Helper::NumberFormat($result->total_tokens) }}</span>
+                </li>
             </ul>
         </div>
     @endif

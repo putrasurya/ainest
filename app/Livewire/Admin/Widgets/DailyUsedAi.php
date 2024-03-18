@@ -75,7 +75,7 @@ class DailyUsedAi extends Component
         return <<<'blade'
         <div class="{{ $class }}">
             <div x-init="window.GenericEcharts($refs.chart1, '{{ $options }}')" class="py-3 px-4 bg-white dark:bg-main-900 rounded-xl">
-                <h3 class="text-main-500">AIs used in {{ $current_month }} {{ date('Y') }}</h3>
+                <h3 class="text-main-500">{{ __('AIs used in') }} {{ $current_month }} {{ date('Y') }}</h3>
                 <div x-ref="chart1" class="w-full h-64"></div>
             </div>
         </div>

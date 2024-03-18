@@ -4,11 +4,13 @@ namespace App\Helpers;
 
 use App\Enums\DurationMetricEnum;
 use App\Enums\WebConfigEnum;
+use App\Models\Weblang;
 use Carbon\Carbon;
 use Carbon\CarbonInterval;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
+use Yethee\Tiktoken\EncoderProvider;
 
 class Helper
 {
@@ -115,6 +117,11 @@ class Helper
 
     public static function get_available_languages(): array
     {
+        return array_values(self::get_existing_languages());
+    }
+
+    public static function get_existing_languages() 
+    {
         $langs = [];
         
         foreach (scandir(lang_path()) as $k => $file) {
@@ -124,11 +131,141 @@ class Helper
         }
 
         ksort($langs);
-        return array_values($langs);
+        return $langs;
     }
-  
-    public static function ApproximateTokenCount($text) 
+
+    public static function GptVersionDisplay($version) 
     {
-        return ceil(mb_strlen($text, 'UTF-8') / 4);
+        return match ($version) {
+            'gpt-4-vision-preview' => 'GPT-4 Vision (Preview)',
+            'gpt-4' => 'GPT-4',
+            'gpt-3.5-turbo' => 'GPT-3.5 Turbo',
+            'gpt-3.5' => 'GPT-3.5',
+            'gpt-3' => 'GPT-3',
+            'dall-e' => 'DALL-E',
+            'dall-e-2' => 'DALL-E 2',
+            'dall-e-3' => 'DALL-E 3',
+            default => 'Unknown',
+        };
+    }
+
+    public static function CheckIfRTL(string $lang_code)
+    {
+        $lang = Weblang::where('code', strtolower($lang_code))->first();
+
+        if ($lang) {
+            return $lang->rtl;
+        }
+
+        return false;
+    }
+
+    public static function IsValidLanguageCode_ISO639_1(string $code)
+    {
+        return preg_match('/^[a-z]{2}$/i', $code) && ($code != \Locale::getDisplayLanguage($code, $code));
+    }
+
+    // get version of the app, located in the composer.json
+    public static function GetVersion()
+    {
+        $composerJsonPath = base_path('composer.json');
+        $composerJson = json_decode(file_get_contents($composerJsonPath), true);
+        return $composerJson['version'] ?? '1.0';
+    }
+
+    // get version by read the composer.json inside the zip file
+    public static function GetVersionFromZip($zipFile)
+    {
+        $zip = new \ZipArchive;
+        if ($zip->open($zipFile) === true) {
+            $composerJson = $zip->getFromName('composer.json');
+            $composerJson = json_decode($composerJson, true);
+            $zip->close();
+            return $composerJson['version'] ?? '1.0';
+        }
+        return '1.0';
+    }
+
+    public static function GetReadableFileSize($size)
+    {
+        $units = ['B', 'KB', 'MB', 'GB', 'TB'];
+        for ($i = 0; $size >= 1024 && $i < 4; $i++) {
+            $size /= 1024;
+        }
+        return round($size, 1) . ' ' . $units[$i];
+    }
+
+    public static function ExtractZipFile($zipFile, $destination)
+    {
+        $zip = new \ZipArchive;
+        if ($zip->open($zipFile) === true) {
+            $zip->extractTo($destination);
+            $zip->close();
+            return true;
+        }
+        return false;
+    }
+
+    public static function CopyDirectory($source, $destination)
+    {
+        if (is_dir($source)) {
+            @mkdir($destination, 0755, true);
+            $directory = dir($source);
+            while (false !== ($entry = $directory->read())) {
+                if ($entry == '.' || $entry == '..') {
+                    continue;
+                }
+                self::CopyDirectory("$source/$entry", "$destination/$entry");
+            }
+            $directory->close();
+        } else {
+            copy($source, $destination);
+        }
+    }
+
+    public static function RemoveDirectory($dir)
+    {
+        if (!file_exists($dir)) {
+            return true;
+        }
+        if (!is_dir($dir)) {
+            return unlink($dir);
+        }
+        foreach (scandir($dir) as $item) {
+            if ($item == '.' || $item == '..') {
+                continue;
+            }
+            if (!self::RemoveDirectory($dir . DIRECTORY_SEPARATOR . $item)) {
+                return false;
+            }
+        }
+        return rmdir($dir);
+    }
+
+    public static function ApproximateTokenCount($text, $model) 
+    {
+        $provider = new EncoderProvider();
+        $encoder = $provider->getForModel($model);
+        $tokens = $encoder->encode($text);
+        return count($tokens);
+    }
+
+    public static function IsDemoMode()
+    {
+        return config('ainest.demo_mode', false);
+    }
+
+    public static function IsSettingsLocked()
+    {
+        return Helper::IsDemoMode() || config('ainest.settings_locked', false);
+    }
+
+    public static function ObfuscateString($str, $exc_first = 3, $exc_last = 5)
+    {
+        $start = substr($str, 0, $exc_first);
+        $end = substr($str, -($exc_last));
+        $middle = str_repeat('*', strlen($str) - ($exc_first + $exc_last));
+    
+        return $start . $middle . $end;
     }
 }

@@ -3,10 +3,14 @@
 namespace App\Livewire\Forms;
 
 use App\Enums\AiTypeEnum;
+use App\Enums\WebConfigEnum;
+use App\Helpers\Helper;
+use App\Helpers\WebConfig;
 use App\Models\Prompt;
 use App\Models\PromptMetrics;
 use App\Models\PromptTags;
 use App\Models\Tags;
+use App\Rules\NoReservedNames;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Rule;
 use Livewire\Form;
@@ -24,9 +28,12 @@ class PromptEditorForm extends Form
     #[Rule('required|max:5000')]
     public string $prompt = '';
 
+    #[Rule('required|max:50')]
+    public string $ai_agent_name = 'AI';
+
     #[Rule([
         'form.input_name' => 'array_unique',
-        'form.input_name.*' => 'required|alpha_dash|max:25'
+        'form.input_name.*' => ['required', 'alpha_dash', 'max:25', new NoReservedNames]
     ], attribute: [
         'form.input_name.*' => 'hook name'
     ])]
@@ -77,6 +84,9 @@ class PromptEditorForm extends Form
 
     #[Rule('sometimes')]
     public bool $is_private = false;
+
+    #[Rule('sometimes')]
+    public bool $can_use_image = false;
 
     public function add_input(): void
     {
@@ -190,6 +200,7 @@ class PromptEditorForm extends Form
         $this->title = $prompt->title;
         $this->description = $prompt->description;
         $this->ai_type = $prompt->ai_type;
+        $this->ai_agent_name = $prompt->ai_agent_name;
         $this->prompt = $prompt->prompt;
         $this->input_name = $prompt->input_name;
         $this->input_label = $prompt->input_label;
@@ -197,6 +208,7 @@ class PromptEditorForm extends Form
         $this->input_options = $prompt->input_options;
         $this->prompt_tags = $prompt->tags_string_comma;
         $this->is_private = $prompt->is_private;
+        $this->can_use_image = $prompt->can_use_image;
     }
 
     protected function refine_tags(): array
@@ -217,6 +229,17 @@ class PromptEditorForm extends Form
             'input_options',
             'chat_training_set_roles',
             'chat_training_set_contents',
+            'ai_agent_name',
         );
+    }
+
+    public function get_prompt_token_size()
+    {
+        if ($this->ai_type === AiTypeEnum::Chat) {
+            $text = implode("\n", $this->chat_training_set_contents); 
+            return Helper::ApproximateTokenCount($text, WebConfig::String(WebConfigEnum::OpenAiModelChat));
+        }
+
+        return Helper::ApproximateTokenCount($this->prompt, WebConfig::String(WebConfigEnum::OpenAiModelText));
     }
 }

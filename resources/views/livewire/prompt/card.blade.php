@@ -1,20 +1,28 @@
 <div class="flex overflow-hidden flex-col flex-wrap rounded-2xl relative bg-white dark:bg-main-900 {{ $detail ? 'p-3' : 'hover:ring-accent-500 hover:ring-2' }} {{ $class }}">
     <div class="flex gap-2">
+        @if (\App\Enums\AiTypeEnum::Text === $prompt->ai_type)
+            <svg class="text-accent-500 mt-2 top-0 ltr:left-2.5 rtl:right-2.5 relative" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -2 24 24" width="20" fill="currentColor"><path d="M3 0h10a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3zm0 2a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1H3zm2 1h6a1 1 0 0 1 0 2H5a1 1 0 1 1 0-2zm0 12h2a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2zm0-4h6a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2zm0-4h6a1 1 0 0 1 0 2H5a1 1 0 1 1 0-2z"></path></svg>
+        @elseif (\App\Enums\AiTypeEnum::Image === $prompt->ai_type)
+            <svg class="text-accent-500 mt-2 top-0 ltr:left-2.5 rtl:right-2.5 relative" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -4 24 24" width="20" fill="currentColor"><path d="M18 8.503V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3.504l4.39-7.322a3 3 0 0 1 4.69-.582L18 8.503zm0 2.823l-3.828-3.814a1 1 0 0 0-1.563.195L8.836 14H17a1 1 0 0 0 1-1v-1.674zM3 0h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3zm3 9a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-2a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"></path></svg>
+        @elseif (\App\Enums\AiTypeEnum::Chat === $prompt->ai_type)
+            <svg class="text-accent-500 mt-2 top-0 ltr:left-2.5 rtl:right-2.5 relative" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2.5 24 24" width="20" fill="currentColor"><path d="M9.378 12H17a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1 1 1 0 0 1 1 1v3.013L9.378 12zM3 0h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-6.958l-6.444 4.808A1 1 0 0 1 2 18.006V14a2 2 0 0 1-2-2V3a3 3 0 0 1 3-3z"></path></svg>
+        @endif
+
+        <x-pill class="mt-2 top-0 ltr:left-2 rtl:right-2">
+            {{ $prompt->ai_type }}
+        </x-pill>
+
         @if (true === $prompt->is_private)
-            <span class="uppercase mt-2 py-1 px-3 top-0 left-2 text-xs relative inline text-center text-accent-500 bg-main-100 dark:bg-main-950 rounded-xl">
+            <x-pill class="mt-2 top-0 ltr:left-2 rtl:right-2">
                 {{ __('private') }}
-            </span>
+            </x-pill>
         @endif
 
         @if (true === $prompt->is_featured)
-            <span class="uppercase mt-2 py-1 px-3 top-0 left-2 text-xs relative inline text-center text-accent-500 bg-main-100 dark:bg-main-950 rounded-xl">
+            <x-pill class="mt-2 top-0 ltr:left-2 rtl:right-2">
                 {{ __('featured') }}
-            </span>
+            </x-pill>
         @endif
-
-        <span class="uppercase mt-2 py-1 px-3 top-0 left-2 text-xs relative inline text-center text-accent-500 bg-main-100 dark:bg-main-950 rounded-xl">
-            {{ $prompt->ai_type }}
-        </span>
     </div>
 
     <section class="self-start flex flex-col w-full">
@@ -85,11 +93,11 @@
 
             <div class="mb-3 cursor-pointer">
                 <span x-show="!more" @click="more = true" class="inline-block whitespace-nowrap text-accent-500 flex gap-1 items-center">
-                    <span>show more</span>
+                    <span>{{ __('show more') }}</span>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="15" fill="currentColor"><path d="M10 11.828L6.464 8.293A1 1 0 0 0 5.05 9.707l4.243 4.243a.997.997 0 0 0 1.414 0l4.243-4.243a1 1 0 1 0-1.414-1.414L10 11.828zM10 20C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10z"></path></svg>
                 </span>
                 <span x-show="more" @click="more = false" class="inline-block whitespace-nowrap text-accent-500 flex gap-1 items-center">
-                    <span>show less</span>
+                    <span>{{ __('show less') }}</span>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="15" fill="currentColor"><path d="M10 9.172l3.536 3.535a1 1 0 0 0 1.414-1.414L10.707 7.05a1 1 0 0 0-1.414 0L5.05 11.293a1 1 0 0 0 1.414 1.414L10 9.172zM10 20C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10z"></path></svg>
                 </span>
             </div>

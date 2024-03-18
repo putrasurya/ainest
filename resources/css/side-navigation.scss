@@ -1,9 +1,9 @@
 #ainest-side-navigation {
     @apply min-h-screen;
-    @apply bg-main-100 border-r border-main-300;
+    @apply bg-main-100 rtl:border-l ltr:border-r border-main-300;
 
     .dark & {
-        @apply bg-main-900 border-r border-main-700;
+        @apply bg-main-900 rtl:border-l ltr:border-r border-main-700;
     }
 
     .wrapper {
@@ -17,10 +17,11 @@
     }
 
     .control-button {
-        @apply absolute w-6 h-6 -right-3 top-14 -mt-1;
+        @apply absolute w-6 h-6 rtl:-left-3 ltr:-right-3 top-14 -mt-1;
         @apply flex items-center justify-center;
         @apply bg-main-50 hover:bg-main-200 rounded-full border border-main-300 text-main-400;
         @apply transition transition-all ease-in-out;
+        @apply rtl:rotate-180 ltr:rotate-0;
 
         .dark & {
             @apply bg-main-950 hover:bg-main-800 rounded-full border border-main-700 text-main-600;
@@ -63,7 +64,7 @@
             @apply relative;
 
             strong {
-                @apply ml-3 px-3 py-1 left-full -top-0.5;
+                @apply ltr:ml-3 rtl:mr-3 px-3 py-1 ltr:left-full rtl:right-full -top-0.5;
                 @apply absolute hidden bg-main-50 rounded-md shadow-xl shadow-main-300/50 transition ease-in-out;
                 @apply text-sm text-main-400 tracking-wider uppercase truncate;
             }
@@ -99,7 +100,7 @@
                 }
 
                 & span {
-                    @apply z-0 left-2 pl-11 py-2 pr-3;
+                    @apply z-0 ltr:left-2 rtl:right-2 ltr:pl-11 rtl:pr-11 py-2 ltr:pr-3 rtl:pl-3;
                     @apply bg-main-50 shadow-xl shadow-accent-100/50 rounded-xl;
                     @apply ring-1 ring-accent-500/50;
                     @apply whitespace-nowrap absolute hidden;
@@ -143,7 +144,7 @@
         }
 
         .control-button {
-            @apply rotate-180;
+            @apply ltr:rotate-180 rtl:rotate-0;
         }
 
         #brand {
@@ -163,7 +164,7 @@
             @apply w-full py-2 -mt-3;
 
             svg {
-                @apply -ml-2;
+                @apply ltr:-ml-2 rtl:-mr-2;
             }
             span {
                 @apply block;
@@ -178,8 +179,8 @@
                     @apply hidden;
                 }
                 strong {
-                    @apply block relative left-auto;
-                    @apply bg-transparent px-0 py-0 ml-0 shadow-none;
+                    @apply block relative ltr:left-auto rtl:right-auto;
+                    @apply bg-transparent px-0 py-0 ltr:ml-0 rtl:mr-0 shadow-none;
                 }
 
                 .dark & {
@@ -193,7 +194,7 @@
                 @apply items-start justify-start;
 
                 span {
-                    @apply z-0 left-0 pl-0 py-0 pr-0;
+                    @apply z-0 ltr:left-0 rtl:right-0 pl-0 py-0 pr-0;
                     @apply bg-transparent shadow-none;
                     @apply ring-0;
                     @apply relative block;
