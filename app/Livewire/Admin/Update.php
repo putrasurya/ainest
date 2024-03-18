@@ -48,7 +48,7 @@ class Update extends Component
 
     public function saveUpload()
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         $validate = $this->validate([
             'zipFile' => 'required|file|mimes:zip|max:102400', // 100MB Max
         ]);
@@ -75,7 +75,7 @@ class Update extends Component
 
     public function deleteZipFile(string $file)
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         \Storage::disk('local')->delete("updates/$file");
         $this->refreshFiles();
     }
@@ -87,7 +87,7 @@ class Update extends Component
 
     public function installing(string $file)
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         $this->resetErrorBag();
 
         $version_target = Helper::GetVersionFromZip("updates/$file");
@@ -117,7 +117,7 @@ class Update extends Component
 
     public function run_step_1()
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         $this->showModal = true;
         $this->step_2 = true;
         $this->step_2_running = true;

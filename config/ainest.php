@@ -2,6 +2,7 @@
 
 return [
     'demo_mode' => env('AINEST_DEMO_MODE', false),
+    'settings_locked' => env('AINEST_SETTINGS_LOCKED', false),
 
     'payment_channel' => [
         'name' => env('AINEST_PAYMENT_CHANNEL_NAME', 'stripe'),

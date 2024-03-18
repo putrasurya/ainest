@@ -55,7 +55,7 @@ class PricingForm extends Component
 
     public function submit(): void
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
 
         if (false === $this->is_updating) {
             $token = $this->form->store();
@@ -69,7 +69,7 @@ class PricingForm extends Component
 
     public function deactivate(): void
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         if (!$this->is_updating) return;
 
         $this->form->model->delete();

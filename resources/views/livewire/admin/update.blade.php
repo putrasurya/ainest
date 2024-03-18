@@ -9,6 +9,12 @@
         </div>
     </x-slot:header>
 
+    @if (\App\Helpers\Helper::IsSettingsLocked())
+    <x-box-yellow class="mb-5">
+        {{ __("Settings is locked. Please update your .ENV file to enable settings.") }}
+    </x-box-yellow>
+    @endif
+
 
     <x-box-yellow class="mb-5">
         {{ __("It's really important to make a copy of your current database, source files, and .env file before installing any new versions or updates. This safety step is highly recommended and will make things easier for you.") }}
@@ -56,7 +62,7 @@
             <form wire:submit.prevent="saveUpload" class="col-span-1">
                 <h3 class="text-main-500 text-lg mb-2">{{ __('Upload New Version or Patch') }}</h3>
 
-                @if (\App\Helpers\Helper::IsDemoMode())
+                @if (\App\Helpers\Helper::IsSettingsLocked())
                 <div class="px-2 py-2 ltr:pl-3 rtl:pr-3 bg-main-50 dark:bg-main-900 rounded-md flex gap-5 items-center max-w-[550px]">
                     <label for="version" class="whitespace-nowrap">{{ __('Select Zip File:') }}</label>
                     <x-input id="version" type="file" class="w-full py-1 px-1" />

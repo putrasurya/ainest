@@ -3,6 +3,12 @@
         <x-mixed.page-title>{{ __('Settings') }}</x-mixed.page-title>
     </x-slot:header>
 
+    @if (\App\Helpers\Helper::IsSettingsLocked())
+    <x-box-yellow class="mb-8">
+        {{ __("Settings is locked. Please update your .ENV file to enable settings.") }}
+    </x-box-yellow>
+    @endif
+
     <form wire:submit="save_theme">
         <x-section card>
             <x-slot:title>{{ __('Theme') }}</x-slot:title>

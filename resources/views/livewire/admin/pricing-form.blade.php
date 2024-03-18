@@ -10,6 +10,12 @@
         </div>
     </x-slot:header>
 
+    @if (\App\Helpers\Helper::IsSettingsLocked())
+    <x-box-yellow class="mb-8">
+        {{ __("Settings is locked. Please update your .ENV file to enable settings.") }}
+    </x-box-yellow>
+    @endif
+
     <form wire:submit="submit">
         <x-section>
             <x-slot:title>{{ __('Pricing Name') }}</x-slot:title>

@@ -255,6 +255,11 @@ class Helper
         return config('ainest.demo_mode', false);
     }
 
+    public static function IsSettingsLocked()
+    {
+        return Helper::IsDemoMode() || config('ainest.settings_locked', false);
+    }
+
     public static function ObfuscateString($str, $exc_first = 3, $exc_last = 5)
     {
         $start = substr($str, 0, $exc_first);

@@ -140,7 +140,7 @@ class Settings extends Component
 
     public function save_theme(): void
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         WebConfig::UpdateConfig(WebConfigEnum::AppMainColor, $this->main_color);
         WebConfig::UpdateConfig(WebConfigEnum::AppAccentColor, $this->accent_color);
         $this->js('window.location.reload(false)');
@@ -148,7 +148,7 @@ class Settings extends Component
 
     public function save_logo_and_background(): void
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         if ($this->file_desktop_logo_light) {
             $filepath = $this->file_desktop_logo_light->storePublicly('public/images/upload');
             WebConfig::UpdateConfig(WebConfigEnum::AppDesktopLogoLight, str_replace('public', 'storage', $filepath));
@@ -174,7 +174,7 @@ class Settings extends Component
 
     public function save_landing_page(): void
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         WebConfig::UpdateConfig(WebConfigEnum::AppLandingPageIsLoginPage, $this->landing_page_is_login_page);
         WebConfig::UpdateConfig(WebConfigEnum::AppLandingPageCustomFilePath, $this->landing_page_custom_path);
         $this->saved_states['landing_page'] = true;
@@ -182,7 +182,7 @@ class Settings extends Component
 
     public function save_3rd_party_login(): void
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         WebConfig::UpdateConfig(WebConfigEnum::OAuthTwitter, $this->login_with_twitter);
         WebConfig::UpdateConfig(WebConfigEnum::OAuthGoogle, $this->login_with_google);
         WebConfig::UpdateConfig(WebConfigEnum::OAuthLinkedIn, $this->login_with_linkedin);
@@ -192,7 +192,7 @@ class Settings extends Component
 
     public function save_number_and_format(): void
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         $validate = $this->validate([
             'currency_code' => 'required',
             'currency_symbol' => 'required',
@@ -210,7 +210,7 @@ class Settings extends Component
 
     public function save_payment_setting(): void
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         $validate = $this->validate([
             'payment_channel_sk' => 'required',
             'payment_channel_pk' => 'required',
@@ -227,7 +227,7 @@ class Settings extends Component
 
     public function save_openai_setting(): void
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         $validate = $this->validate([
             'openai_api_token' => 'required',
             'openai_timeout' => 'required|numeric'
@@ -242,7 +242,7 @@ class Settings extends Component
 
     public function save_ai_model_and_token(): void
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         $validate = $this->validate([
             'gpt_text_model' => 'required',
             'gpt_chat_model' => 'required',
@@ -263,7 +263,7 @@ class Settings extends Component
 
     public function save_other_settings(): void
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         $validate = $this->validate([
             'new_user_initial_token' => 'required|numeric',
         ]);
@@ -277,7 +277,7 @@ class Settings extends Component
 
     public function save_language_setting(): void
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         $validate = $this->validate([
             'app_lang' => 'required',
         ]);
@@ -298,7 +298,7 @@ class Settings extends Component
 
     public function sync_languages(): void
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         $existing_languages = Helper::get_existing_languages();
 
         // delete all rows from Weblang
@@ -323,13 +323,13 @@ class Settings extends Component
 
     public function lang_rtl_change(bool $value, string $code) 
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         Weblang::where('code', $code)->update(['rtl' => $value]);
     }
 
     public function add_lang(): void
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         if (empty($this->new_lang_code)) return;
 
         $code = strtolower($this->new_lang_code);
@@ -351,7 +351,7 @@ class Settings extends Component
 
     function add_lang_step1(string $code): void
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         $this->stream(
             to: 'translating_progress_stream',
             content: __('Translating to '). \Locale::getDisplayName($code) .__(' language...'),
@@ -392,7 +392,7 @@ class Settings extends Component
 
     public function add_lang_step2(): void
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         $this->is_generating_translation = false;
         $this->new_lang_code = '';
         $this->stream(
@@ -404,25 +404,25 @@ class Settings extends Component
 
     public function artisan_migrate(): void
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         Artisan::call('migrate');
     }
 
     public function artisan_cache_clear(): void
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         Artisan::call('cache:clear');
     }
 
     public function artisan_config_clear(): void
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         Artisan::call('config:clear');
     }
 
     public function artisan_route_clear(): void
     {
-        if (Helper::IsDemoMode()) return;
+        if (Helper::IsSettingsLocked()) return;
         Artisan::call('route:clear');
     }
 }
