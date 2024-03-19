@@ -20,7 +20,7 @@
                         <div class="flex flex-col gap-4 items-center">
                             <span class="bg-main-200 dark:bg-main-950 rounded px-1">#{{ $index+1 }}</span>
                             @if (count($form->input_name) > 1)
-                                <button wire:click="remove_input({{ $index }})" class="bg-red-200 dark:bg-red-800 hover:bg-red-300 dark:hover:bg-red-700 rounded px-2">&times;</button>
+                                <button type="button" wire:click="remove_input({{ $index }})" class="bg-red-200 dark:bg-red-800 hover:bg-red-300 dark:hover:bg-red-700 rounded px-2">&times;</button>
                             @endif
                         </div>
                         <div class="flex gap-4 flex-col flex-grow">
@@ -90,7 +90,7 @@
         </x-slot>
 
         <x-slot name="actions">
-            <x-button-secondary wire:click="add_input" class="px-3">{{ __('+ Add more input') }}</x-button-secondary>
+            <x-button-secondary type="button" wire:click="add_input" class="px-3">{{ __('+ Add more input') }}</x-button-secondary>
         </x-slot>
     </x-section>
 
