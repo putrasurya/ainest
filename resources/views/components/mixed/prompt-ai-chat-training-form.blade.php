@@ -56,7 +56,7 @@
                             </div>
                         </div>
                         @if (count($form->chat_training_set_roles) > 1)
-                            <button wire:click="remove_training({{ $index }})" class="mt-2 bg-red-200 dark:bg-red-800 hover:bg-red-300 dark:hover:bg-red-700 rounded px-2">&times;</button>
+                            <button type="button" wire:click="remove_training({{ $index }})" class="mt-2 bg-red-200 dark:bg-red-800 hover:bg-red-300 dark:hover:bg-red-700 rounded px-2">&times;</button>
                         @endif
                     </div>
 
