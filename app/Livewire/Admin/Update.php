@@ -160,7 +160,9 @@ class Update extends Component
         $this->js('$wire.run_step_4()');
 
         Artisan::call('route:clear');
+        sleep(3); // sleep for 1 second to make sure the cache is cleared (if it's not cleared yet
         Artisan::call('config:clear');
+        sleep(3); // sleep for 1 second to make sure the cache is cleared (if it's not cleared yet
         Artisan::call('cache:clear');
 
         try {
