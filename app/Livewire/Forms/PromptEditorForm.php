@@ -209,8 +209,12 @@ class PromptEditorForm extends Form
         $this->prompt_tags = $prompt->tags_string_comma;
         $this->is_private = $prompt->is_private;
         $this->can_use_image = $prompt->can_use_image;
-        $this->chat_training_set_roles = $prompt->chat_training_set_roles;
-        $this->chat_training_set_contents = $prompt->chat_training_set_contents;
+        if (null !== $prompt->chat_training_set_roles && null !== $prompt->chat_training_set_contents) {
+            $this->chat_training_set_roles = $prompt->chat_training_set_roles;
+            $this->chat_training_set_contents = $prompt->chat_training_set_contents;
+        } else {
+            $this->prefilled_pre_conversations();
+        }
     }
 
     protected function refine_tags(): array
