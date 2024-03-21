@@ -68,7 +68,7 @@ class Update extends Component
             return [
                 'name' => basename($file),
                 'size' => Helper::GetReadableFileSize(\Storage::disk('local')->size($file)),
-                'version' => Helper::GetVersionFromZip($file),
+                'version' => Helper::GetVersionFromZip(\Storage::disk('local')->path($file)),
             ];
         })->toArray();
     }
@@ -90,29 +90,35 @@ class Update extends Component
         if (Helper::IsSettingsLocked()) return;
         $this->resetErrorBag();
 
-        $version_target = Helper::GetVersionFromZip("updates/$file");
-        $version_current = Helper::GetVersion();
+        try {
+            $version_target = Helper::GetVersionFromZip(\Storage::disk('local')->path("updates/$file"));
+            $version_current = Helper::GetVersion();
 
-        if (version_compare($version_target, $version_current, '<')) {
-            // set error bag to "exception" and show it to UI
-            $this->addError('exception', __('You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.'));
-            // reset the error bag
-            return;
+            if (version_compare($version_target, $version_current, '<')) {
+                // set error bag to "exception" and show it to UI
+                $this->addError('exception', __('You are trying to install an older version of the application. Please make sure you are installing a newer version or same version.'));
+                // reset the error bag
+                return;
+            }
+
+            $this->installing_file = $file;
+            $this->reset('step_1', 'step_2', 'step_3', 'step_4', 'step_1_running', 'step_2_running', 'step_3_running', 'step_4_running');
+            $this->reset('file_name', 'file_size', 'file_version');
+
+            $this->file_name = $file;
+            $this->file_size = Helper::GetReadableFileSize(\Storage::disk('local')->size("updates/$file"));
+            $this->file_version = Helper::GetVersionFromZip(\Storage::disk('local')->path("updates/$file"));
+
+            $this->showModal = true;
+            $this->step_1 = true;
+            $this->step_1_running = true;
+            $this->js('$wire.run_step_1()');
         }
-
-        return;
-        $this->installing_file = $file;
-        $this->reset('step_1', 'step_2', 'step_3', 'step_4', 'step_1_running', 'step_2_running', 'step_3_running', 'step_4_running');
-        $this->reset('file_name', 'file_size', 'file_version');
-
-        $this->file_name = $file;
-        $this->file_size = Helper::GetReadableFileSize(\Storage::disk('local')->size("updates/$file"));
-        $this->file_version = Helper::GetVersionFromZip("updates/$file");
-
-        $this->showModal = true;
-        $this->step_1 = true;
-        $this->step_1_running = true;
-        $this->js('$wire.run_step_1()');
+        catch (\Throwable $exception) {
+            // set error bag to "exception" and show it to UI
+            $this->addError('exception', $exception->getMessage());
+            // reset the error bag
+        }
     }
 
     public function run_step_1()
