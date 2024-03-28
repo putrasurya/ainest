@@ -514,5 +514,8 @@
     "Use this button to clear routing cache": "השתמש בכפתור זה כדי למחוק מטמון הניתוב",
     "Use this button to clear config cache": "השתמש בכפתור זה כדי למחוק מטמון הגדרות",
     "Use this button to clear app cache": "השתמש בכפתור זה כדי למחוק מטמון היישום",
-    "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "אנא שימו לב שאתם יכולים לבחור את סוג הAI רק פעם אחת. לאחר שנבחרה אפשרות זו, אי אפשר לשנותה."
+    "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "אנא שימו לב שאתם יכולים לבחור את סוג הAI רק פעם אחת. לאחר שנבחרה אפשרות זו, אי אפשר לשנותה.",
+    "Required PHP Modules": "דרישת מודולים של PHP",
+    "If you are not sure how to install PHP modules, please contact your hosting provider for assistance.": "אם אתה לא בטוח איך להתקין מודולים של PHP, אנא צור קשר עם ספק האירוח שלך לעזרה.",
+    "If all the required PHP modules are available, click the \"Next\" button to continue.": "אם כל המודולים הנדרשים של PHP זמינים, לחץ על הכפתור \"הבא\" כדי להמשיך."
 }

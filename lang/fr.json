@@ -519,5 +519,8 @@
     "Use this button to clear routing cache": "Utilisez ce bouton pour effacer le cache de routage",
     "Use this button to clear config cache": "Utilisez ce bouton pour effacer le cache de configuration",
     "Use this button to clear app cache": "Utilisez ce bouton pour effacer le cache de l'application",
-    "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "Veuillez noter que vous ne pouvez sélectionner le type d'IA qu'une seule fois. Cette option, une fois choisie, ne peut être modifiée."
+    "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "Veuillez noter que vous ne pouvez sélectionner le type d'IA qu'une seule fois. Cette option, une fois choisie, ne peut être modifiée.",
+    "Required PHP Modules": "Modules PHP nécessaires",
+    "If you are not sure how to install PHP modules, please contact your hosting provider for assistance.": "Si vous n'êtes pas sûr de comment installer des modules PHP, veuillez contacter votre fournisseur d'hébergement pour de l'aide.",
+    "If all the required PHP modules are available, click the \"Next\" button to continue.": "Si tous les modules PHP nécessaires sont disponibles, cliquez sur le bouton \"Suivant\" pour continuer."
 }

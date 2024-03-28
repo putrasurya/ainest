@@ -519,5 +519,8 @@
     "Use this button to clear routing cache": "Gunakan tombol ini untuk membersihkan cache routing",
     "Use this button to clear config cache": "Gunakan tombol ini untuk membersihkan cache konfigurasi",
     "Use this button to clear app cache": "Gunakan tombol ini untuk membersihkan cache aplikasi",
-    "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "Harap diperhatikan bahwa Anda hanya dapat memilih jenis AI sekali. Opsi ini, sekali dipilih, tidak dapat diubah."
+    "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "Harap diperhatikan bahwa Anda hanya dapat memilih jenis AI sekali. Opsi ini, sekali dipilih, tidak dapat diubah.",
+    "Required PHP Modules": "Modul PHP yang Dibutuhkan",
+    "If you are not sure how to install PHP modules, please contact your hosting provider for assistance.": "Jika Anda tidak yakin bagaimana cara menginstal modul PHP, silakan hubungi penyedia hosting Anda untuk bantuan.",
+    "If all the required PHP modules are available, click the \"Next\" button to continue.": "Jika semua modul PHP yang dibutuhkan tersedia, klik tombol \"Berikutnya\" untuk melanjutkan."
 }

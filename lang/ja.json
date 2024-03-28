@@ -519,5 +519,8 @@
     "Use this button to clear routing cache": "このボタンを使用してルーティングキャッシュをクリアします",
     "Use this button to clear config cache": "このボタンを使用して設定キャッシュをクリアします",
     "Use this button to clear app cache": "このボタンを使用してアプリケーションキャッシュをクリアします",
-    "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "あなたはAIのタイプを一度だけ選択できることに注意してください。選択したオプションは、一度選択すると変更できません。"
+    "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "あなたはAIのタイプを一度だけ選択できることに注意してください。選択したオプションは、一度選択すると変更できません。",
+    "Required PHP Modules": "必要なPHPモジュール",
+    "If you are not sure how to install PHP modules, please contact your hosting provider for assistance.": "PHPモジュールのインストール方法がわからない場合は、ホスティングプロバイダにお問い合わせください。",
+    "If all the required PHP modules are available, click the \"Next\" button to continue.": "必要なPHPモジュールがすべて揃っている場合は、\"次へ\" ボタンをクリックして続行してください。"
 }

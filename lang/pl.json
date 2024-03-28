@@ -519,5 +519,8 @@
     "Use this button to clear routing cache": "Użyj tego przycisku, aby wyczyścić pamięć podręczną trasowania",
     "Use this button to clear config cache": "Użyj tego przycisku, aby wyczyścić pamięć podręczną konfiguracji",
     "Use this button to clear app cache": "Użyj tego przycisku, aby wyczyścić pamięć podręczną aplikacji",
-    "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "Proszę pamiętać, że jesteś w stanie wybrać rodzaj AI tylko raz. Ta opcja, po wyborze, nie może być zmieniona."
+    "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "Proszę pamiętać, że jesteś w stanie wybrać rodzaj AI tylko raz. Ta opcja, po wyborze, nie może być zmieniona.",
+    "Required PHP Modules": "Wymagane moduły PHP",
+    "If you are not sure how to install PHP modules, please contact your hosting provider for assistance.": "Jeśli nie jesteś pewien, jak zainstalować moduły PHP, skontaktuj się z dostawcą hostingu w celu uzyskania pomocy.",
+    "If all the required PHP modules are available, click the \"Next\" button to continue.": "Jeśli wszystkie wymagane moduły PHP są dostępne, kliknij przycisk \"Następny\", aby kontynuować."
 }

@@ -519,5 +519,8 @@
     "Use this button to clear routing cache": "Используйте эту кнопку для очистки кэша маршрутизации",
     "Use this button to clear config cache": "Используйте эту кнопку, чтобы очистить кэш конфигурации",
     "Use this button to clear app cache": "Используйте эту кнопку для очистки кэша приложения",
-    "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "Пожалуйста, обратите внимание, что вы можете выбрать тип AI только один раз. Этот вариант, как только выбран, не может быть изменен."
+    "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "Пожалуйста, обратите внимание, что вы можете выбрать тип AI только один раз. Этот вариант, как только выбран, не может быть изменен.",
+    "Required PHP Modules": "Требуемые модули PHP",
+    "If you are not sure how to install PHP modules, please contact your hosting provider for assistance.": "Если вы не уверены, как установить модули PHP, пожалуйста, обратитесь за помощью к вашему провайдеру хостинга.",
+    "If all the required PHP modules are available, click the \"Next\" button to continue.": "Если все необходимые модули PHP доступны, нажмите кнопку \"Далее\" для продолжения."
 }
