@@ -518,5 +518,6 @@
     "Use this to update to latest DB structure": "Используйте это для обновления до последней структуры БД",
     "Use this button to clear routing cache": "Используйте эту кнопку для очистки кэша маршрутизации",
     "Use this button to clear config cache": "Используйте эту кнопку, чтобы очистить кэш конфигурации",
-    "Use this button to clear app cache": "Используйте эту кнопку для очистки кэша приложения"
+    "Use this button to clear app cache": "Используйте эту кнопку для очистки кэша приложения",
+    "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "Пожалуйста, обратите внимание, что вы можете выбрать тип AI только один раз. Этот вариант, как только выбран, не может быть изменен."
 }

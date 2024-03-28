@@ -520,5 +520,6 @@
     "Use this to update to latest DB structure": "Verwenden Sie dies, um auf die neueste DB-Struktur zu aktualisieren",
     "Use this button to clear routing cache": "Verwenden Sie diese Schaltfläche, um den Routing-Cache zu löschen",
     "Use this button to clear config cache": "Verwenden Sie diese Schaltfläche, um den Config-Cache zu löschen",
-    "Use this button to clear app cache": "Verwenden Sie diese Schaltfläche, um den App-Cache zu löschen"
+    "Use this button to clear app cache": "Verwenden Sie diese Schaltfläche, um den App-Cache zu löschen",
+    "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "Bitte beachten Sie, dass Sie den AI-Typ nur einmal auswählen können. Diese Option kann nach der Auswahl nicht mehr geändert werden."
 }

@@ -511,5 +511,6 @@
     "Use this to update to latest DB structure": "Use this to update to latest DB structure",
     "Use this button to clear routing cache": "Use this button to clear routing cache",
     "Use this button to clear config cache": "Use this button to clear config cache",
-    "Use this button to clear app cache": "Use this button to clear app cache"
+    "Use this button to clear app cache": "Use this button to clear app cache",
+    "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered."
 }

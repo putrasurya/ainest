@@ -518,5 +518,6 @@
     "Use this to update to latest DB structure": "Gunakan ini untuk memperbarui ke struktur DB terbaru",
     "Use this button to clear routing cache": "Gunakan tombol ini untuk membersihkan cache routing",
     "Use this button to clear config cache": "Gunakan tombol ini untuk membersihkan cache konfigurasi",
-    "Use this button to clear app cache": "Gunakan tombol ini untuk membersihkan cache aplikasi"
+    "Use this button to clear app cache": "Gunakan tombol ini untuk membersihkan cache aplikasi",
+    "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "Harap diperhatikan bahwa Anda hanya dapat memilih jenis AI sekali. Opsi ini, sekali dipilih, tidak dapat diubah."
 }

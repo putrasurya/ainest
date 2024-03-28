@@ -520,5 +520,6 @@
     "Use this to update to latest DB structure": "使用此功能更新到最新的DB结构",
     "Use this button to clear routing cache": "使用此按钮清除路由缓存",
     "Use this button to clear config cache": "使用此按钮清除配置缓存",
-    "Use this button to clear app cache": "使用此按钮清除应用缓存"
+    "Use this button to clear app cache": "使用此按钮清除应用缓存",
+    "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "请注意，您只能选择一次AI类型。一旦选择，此选项无法改变。"
 }

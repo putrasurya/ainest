@@ -518,5 +518,6 @@
     "Use this to update to latest DB structure": "これを使用して最新のDB構造に更新します",
     "Use this button to clear routing cache": "このボタンを使用してルーティングキャッシュをクリアします",
     "Use this button to clear config cache": "このボタンを使用して設定キャッシュをクリアします",
-    "Use this button to clear app cache": "このボタンを使用してアプリケーションキャッシュをクリアします"
+    "Use this button to clear app cache": "このボタンを使用してアプリケーションキャッシュをクリアします",
+    "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "あなたはAIのタイプを一度だけ選択できることに注意してください。選択したオプションは、一度選択すると変更できません。"
 }

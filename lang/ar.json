@@ -513,5 +513,6 @@
     "Use this to update to latest DB structure": "استخدم هذا للتحديث إلى أحدث هيكل DB",
     "Use this button to clear routing cache": "استخدم هذا الزر لمسح ذاكرة التخزين المؤقت للتوجيه",
     "Use this button to clear config cache": "استخدم هذا الزر لمسح ذاكرة التخزين المؤقت للتكوين",
-    "Use this button to clear app cache": "استخدم هذا الزر لمسح ذاكرة التخزين المؤقت للتطبيق"
+    "Use this button to clear app cache": "استخدم هذا الزر لمسح ذاكرة التخزين المؤقت للتطبيق",
+    "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "يرجى العلم أنك تستطيع فقط اختيار نوع الذكاء الاصطناعي مرة واحدة. لا يمكن تغيير هذا الخيار بمجرد اختياره."
 }
