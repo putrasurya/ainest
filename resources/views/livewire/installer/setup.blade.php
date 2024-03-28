@@ -7,17 +7,43 @@
             @foreach ($steps as $key => $step)
                 @if ($key === $index)
                     <a class="text-xl text-main-500 bg-main-100 rounded-full text-center w-auto px-2 pr-5 h-9 relative whitespace-nowrap flex gap-3 items-center">
-                        <span class="text-2xl text-white font-bold rounded-full w-6 h-6 bg-accent-500">{{ $key }}</span>
+                        <span class="text-2xl text-white font-bold rounded-full w-6 h-6 bg-accent-500">{{ 1+$key }}</span>
                         <small>{{ $step }}</small>
                     </a>
                 @else
-                    <a class="text-xl text-main-500 bg-main-100 rounded-full w-9 h-9 relative whitespace-nowrap flex gap-3 items-center justify-center">{{ $key }}</a>
+                    <a class="text-xl text-main-500 bg-main-100 rounded-full w-9 h-9 relative whitespace-nowrap flex gap-3 items-center justify-center">{{ 1+$key }}</a>
                 @endif
             @endforeach
         </div>
     </header>
 
     <div class="p-10 bg-white rounded-2xl">
+        @if (0 === $index)
+            <header class="mb-10 -mt-2 text-xl text-main-500 flex gap-4 items-center">
+                <span class="w-4 h-4 bg-accent-500 rounded-full"></span>
+                {{ __('Required PHP Modules') }}
+            </header>
+            <div class="grid grid-cols-3 gap-5">
+                @foreach ($mod_availabilities as $mod => $available)
+                <div wire:key="{{ $mod }}" class="flex gap-3 items-center">
+                    <span class="col-span-1">
+                        @if ($available)
+                            <svg class="text-green-500" xmlns="http://www.w3.org/2000/svg" viewBox="-5 -7 24 24" width="24" fill="currentColor"><path d="M5.486 9.73a.997.997 0 0 1-.707-.292L.537 5.195A1 1 0 1 1 1.95 3.78l3.535 3.535L11.85.952a1 1 0 0 1 1.415 1.414L6.193 9.438a.997.997 0 0 1-.707.292z"></path></svg>
+                        @else
+                            <svg class="text-red-500" xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 24 24" width="24" fill="currentColor"><path d="M7.314 5.9l3.535-3.536A1 1 0 1 0 9.435.95L5.899 4.485 2.364.95A1 1 0 1 0 .95 2.364l3.535 3.535L.95 9.435a1 1 0 1 0 1.414 1.414l3.535-3.535 3.536 3.535a1 1 0 1 0 1.414-1.414L7.314 5.899z"></path></svg>
+                        @endif
+                    </span>
+                    <span class="col-span-1">{{ $mod }}</span>
+                </div>
+                @endforeach
+
+                <x-box-slate class="col-span-3 mt-3">
+                    {{ __('If you are not sure how to install PHP modules, please contact your hosting provider for assistance.') }}
+                    {{ __('If all the required PHP modules are available, click the "Next" button to continue.') }}
+                </x-box-slate>
+            </div>
+        @endif
+
         @if (1 === $index)
             <header class="mb-10 -mt-2 text-xl text-main-500 flex gap-4 items-center">
                 <span class="w-4 h-4 bg-accent-500 rounded-full"></span>
@@ -123,20 +149,28 @@
                     <div class="col-span-2 sm:col-span-1">
                         <x-label>{{ __('Text Model (Content Generator)') }}</x-label>
                         <x-select wire:model="gpt_text_model" class="w-full mt-2">
+                            <option value="gpt-4-vision-preview">{{ __('GPT 4 Vision (Preview)') }}</option>
                             <option value="gpt-4">{{ __('GPT 4') }}</option>
                             <option value="gpt-3.5-turbo">{{ __('GPT 3.5 Turbo') }}</option>
                         </x-select>
                         <x-input-error class="mt-1" for="gpt_text_model" />
                     </div>
-                    {{--                    reserved for next version--}}
-                    {{--                    <div class="col-span-2 sm:col-span-1">--}}
-                    {{--                        <x-label>{{ __('Chat Model (AI Assistant)') }}</x-label>--}}
-                    {{--                        <x-select wire:model="gpt_chat_model" class="w-full mt-2">--}}
-                    {{--                            <option value="gpt-4">GPT 4</option>--}}
-                    {{--                            <option value="gpt-3.5-turbo">GPT 3.5 Turbo</option>--}}
-                    {{--                        </x-select>--}}
-                    {{--                        <x-input-error class="mt-1" for="gpt_chat_model" />--}}
-                    {{--                    </div>--}}
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>{{ __('Chat Model (AI Assistant)') }}</x-label>
+                        <x-select wire:model="gpt_chat_model" class="w-full mt-2">
+                            <option value="gpt-4">GPT 4</option>
+                            <option value="gpt-3.5-turbo">GPT 3.5 Turbo</option>
+                        </x-select>
+                        <x-input-error class="mt-1" for="gpt_chat_model" />
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <x-label>{{ __('Image Model (Image Generator)') }}</x-label>
+                        <x-select wire:model="gpt_image_model" class="w-full mt-2">
+                            <option value="dall-e-2">DALL-E 2</option>
+                            <option value="dall-e-3">DALL-E 3</option>
+                        </x-select>
+                        <x-input-error class="mt-1" for="gpt_image_model" />
+                    </div>
                     <div class="col-span-2 sm:col-span-1">
                         <x-label>{{ __('Token cost for image 256x256') }}</x-label>
                         <x-input-secondary type="number" wire:model="token_image_256x256" class="w-full mt-2" />
@@ -320,7 +354,7 @@
                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.5 -2.5 24 24" width="24" fill="currentColor"><path d="M17.83 4.194l.42-1.377a1 1 0 1 1 1.913.585l-1.17 3.825a1 1 0 0 1-1.248.664l-3.825-1.17a1 1 0 1 1 .585-1.912l1.672.511A7.381 7.381 0 0 0 3.185 6.584l-.26.633a1 1 0 1 1-1.85-.758l.26-.633A9.381 9.381 0 0 1 17.83 4.194zM2.308 14.807l-.327 1.311a1 1 0 1 1-1.94-.484l.967-3.88a1 1 0 0 1 1.265-.716l3.828.954a1 1 0 0 1-.484 1.941l-1.786-.445a7.384 7.384 0 0 0 13.216-1.792 1 1 0 1 1 1.906.608 9.381 9.381 0 0 1-5.38 5.831 9.386 9.386 0 0 1-11.265-3.328z"></path></svg>
                 </span>
             <x-button-primary wire:click="next" type="button" class="pl-7">
-                {{ 5 === $index ? __('Start Installation') : __('Next') }}
+                {{ count($steps)-1 === $index ? __('Start Installation') : __('Next') }}
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 24 24" width="24" fill="currentColor"><path d="M10.586 5.657l-3.95-3.95A1 1 0 0 1 8.05.293l5.657 5.657a.997.997 0 0 1 0 1.414L8.05 13.021a1 1 0 1 1-1.414-1.414l3.95-3.95H1a1 1 0 1 1 0-2h9.586z"></path></svg>
             </x-button-primary>
         </footer>

@@ -15,8 +15,9 @@ class Setup extends Component
 {
     use PasswordValidationRules;
 
-    public int $index = 1;
+    public int $index = 0;
     public array $steps = [
+        0 => 'PHP Modules', 
         1 => 'Database',
         2 => 'Admin Account',
         3 => 'OpenAI & Model',
@@ -47,6 +48,7 @@ class Setup extends Component
     public string $openai_timeout = '60';
     public string $gpt_text_model = 'gpt-4';
     public string $gpt_chat_model = 'gpt-4';
+    public string $gpt_image_model = 'dall-e-2';
     public string $token_image_256x256 = '7000';
     public string $token_image_512x512 = '12000';
     public string $token_image_1024x1024 = '17000';
@@ -66,6 +68,28 @@ class Setup extends Component
     public string $smtp_username = 'no-reply@mydomain.com';
     public string $smtp_password = '';
 
+    public array $mod_required = [
+        'fileinfo',
+        'gd',
+        'mbstring',
+        'openssl',
+        'pdo',
+        'tokenizer',
+        'xml',
+        'json',
+        'ctype',
+        'zip',
+        'curl',
+        'intl'
+    ];
+    public array $mod_availabilities = [];
+    public bool $mod_required_pass = true;
+
+
+    public function mount(): void
+    {
+        $this->check_required_mods();
+    }
 
     public function validate_and_test_connection(): void
     {
@@ -85,6 +109,18 @@ class Setup extends Component
             $this->box_text = $exception->getMessage();
         } finally {
             $this->box_show = true;
+        }
+    }
+
+    public function check_required_mods(): void 
+    {
+        $results = Helper::AreModulesAvailable($this->mod_required);
+
+        foreach ($results as $moduleName => $isAvailable) {
+            $this->mod_availabilities[$moduleName] = $isAvailable;
+            if (!$isAvailable) {
+                $this->mod_required_pass = false;
+            }        
         }
     }
 
@@ -111,6 +147,7 @@ class Setup extends Component
                 'openai_timeout' => 'required|numeric',
                 'gpt_text_model' => 'required',
                 'gpt_chat_model' => 'required',
+                'gpt_image_model' => 'required',
                 'token_image_256x256' => 'required|numeric',
                 'token_image_512x512' => 'required|numeric',
                 'token_image_1024x1024' => 'required|numeric',
@@ -133,7 +170,7 @@ class Setup extends Component
             if (!$validate) return;
         }
 
-        if (count($this->steps) === $this->index) {
+        if (count($this->steps) === ($this->index+1)) {
             $this->js('$wire.run_installation()');
             return;
         }
@@ -144,7 +181,7 @@ class Setup extends Component
 
     public function prev(): void
     {
-        if ($this->index === 1) return;
+        if ($this->index === 0) return;
         $this->index--;
     }
 
@@ -190,6 +227,7 @@ class Setup extends Component
         Helper::ModifyEnvFile('AINEST_OPENAI_TIMEOUT', $this->openai_timeout);
         Helper::ModifyEnvFile('AINEST_OPENAI_TEXT_MODEL', $this->gpt_text_model);
         Helper::ModifyEnvFile('AINEST_OPENAI_CHAT_MODEL', $this->gpt_chat_model);
+        Helper::ModifyEnvFile('AINEST_OPENAI_IMAGE_MODEL', $this->gpt_image_model);
         Helper::ModifyEnvFile('AINEST_OPENAI_IMAGE_TOKEN_256', $this->token_image_256x256);
         Helper::ModifyEnvFile('AINEST_OPENAI_IMAGE_TOKEN_512', $this->token_image_512x512);
         Helper::ModifyEnvFile('AINEST_OPENAI_IMAGE_TOKEN_1024', $this->token_image_1024x1024);

@@ -268,4 +268,15 @@ class Helper
     
         return $start . $middle . $end;
     }
+
+    public static function AreModulesAvailable(array $moduleNames): array
+    {
+        $results = [];
+        $loadedExtensions = array_map('strtolower', get_loaded_extensions());
+        foreach ($moduleNames as $moduleName) {
+            $results[$moduleName] = in_array(strtolower($moduleName), $loadedExtensions);
+        }
+        return $results;
+    }
+    
 }
