@@ -13,7 +13,7 @@ test('current profile information is available', function () {
     expect($component->state['email'])->toEqual($user->email);
 });
 
-test('profile information can be updated', function () {
+test('profile information can be updated except email', function () {
     $this->actingAs($user = User::factory()->create());
 
     Livewire::test(UpdateProfileInformationForm::class)
@@ -23,5 +23,5 @@ test('profile information can be updated', function () {
     expect($user->fresh())
         ->name->toEqual('Test Name')
         ->username->toEqual('testname')
-        ->email->toEqual('test@example.com');
+        ->email->toEqual($user->email);
 });
