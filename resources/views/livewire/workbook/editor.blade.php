@@ -27,7 +27,10 @@
 
         <div class="mt-7">
             <div>
-                <x-input wire:model="form.title" placeholder="{{ __('Workbook Title') }}" type="text" class="mt-1 block w-full max-w-2xl" />
+                <div class="flex items-center">
+                    <x-input wire:model="form.title" placeholder="{{ __('Workbook Title') }}" type="text" class="mt-1 block w-full max-w-2xl" />
+                    <livewire:workbook.button-bookmark wire:key="{{$workbook->id}}" :workbook_id="$workbook->id" :bookmarked="$workbook->bookmarked" />
+                </div>
                 <x-input-error for="form.title" class="mt-2" />
             </div>
 

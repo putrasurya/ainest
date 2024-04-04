@@ -524,5 +524,7 @@
     "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "请注意，您只能选择一次AI类型。一旦选择，此选项无法改变。",
     "Required PHP Modules": "所需的 PHP 模块",
     "If you are not sure how to install PHP modules, please contact your hosting provider for assistance.": "如果您不确定如何安装 PHP 模块，请联系您的托管服务提供商以获取帮助。",
-    "If all the required PHP modules are available, click the \"Next\" button to continue.": "如果所有所需的 PHP 模块都已准备就绪，点击“下一步”按钮继续。"
+    "If all the required PHP modules are available, click the \"Next\" button to continue.": "如果所有所需的 PHP 模块都已准备就绪，点击“下一步”按钮继续。",
+    "show all": "显示所有",
+    "only bookmark": "只显示书签"
 }

@@ -50,10 +50,13 @@
         <div>
             <x-editor-large wire:model="result_content" class="mt-5" id="result-editor">
                 <x-slot name="buttons">
-                    <span class="hidden md:text-xs lg:text-base md:flex text-main-400 dark:text-main-600 flex items-center gap-1">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M11 9h4a1 1 0 0 1 0 2h-5a1 1 0 0 1-1-1V4a1 1 0 1 1 2 0v5zm-1 11C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path></svg>
-                        <span>{{ $result->created_at_long }}</span>
-                    </span>
+                    <div class="flex items-center">
+                        <livewire:prompt.button-marked :result_id="$result->id" :is_marked="$result->marked" />
+                        <span class="hidden md:text-xs lg:text-base md:flex text-main-400 dark:text-main-600 flex items-center gap-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M11 9h4a1 1 0 0 1 0 2h-5a1 1 0 0 1-1-1V4a1 1 0 1 1 2 0v5zm-1 11C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path></svg>
+                            <span>{{ $result->created_at_long }}</span>
+                        </span>
+                    </div>
                 </x-slot>
             </x-editor-large>
 

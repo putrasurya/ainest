@@ -18,6 +18,7 @@ class Workbook extends Component
     // to determine current page
     public bool $is_page_table = false;
     public bool $is_page_editor = false;
+    public bool $show_only_bookmarked = false;
 
     public function mount(): void
     {

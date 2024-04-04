@@ -13,6 +13,10 @@
 
 @if (isset($href))
     <div class="relative flex items-center group w-full">
+        @isset($heading)
+            {{ $heading }}
+        @endisset
+
         <a wire:navigate href="{{ $href }}" class="{{ $css_class }}">
             {{ $slot }}
         </a>

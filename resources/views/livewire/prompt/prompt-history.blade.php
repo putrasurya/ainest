@@ -21,7 +21,11 @@
                                 <svg class="hidden sm:block" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="17" fill="currentColor"><path d="M11 9h4a1 1 0 0 1 0 2h-5a1 1 0 0 1-1-1V4a1 1 0 1 1 2 0v5zm-1 11C4.477 20 0 15.523 0 10S4.477 0 10 0s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path></svg>
                                 <span class="whitespace-nowrap">{{ $history->created_at_long }}</span>
                             </span>
-                            <span class="flex-grow h-0.5 border border-main-300 dark:border-main-700 border-dashed mx-3"></span>
+                            @if ($history->marked)
+                                <span class="flex-grow h-0.5 border border-main-300 dark:border-main-700 border-dashed mx-3 relative"></span>
+                                <svg class="text-main-500" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -2 24 24" width="18" fill="currentColor"><path d="M2 1h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H2v7a1 1 0 0 1-2 0V1a1 1 0 1 1 2 0z"></path></svg>
+                            @endif
+                            <span class="flex-grow h-0.5 border border-main-300 dark:border-main-700 border-dashed mx-3 relative"></span>
                             <span class="whitespace-nowrap">{{ $history->total_tokens }} {{ __('tokens used') }}</span>
                         @endif
                     </a>

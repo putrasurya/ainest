@@ -27,13 +27,15 @@ class PromptResult extends Model
         'user_input_log',
         'user_id',
         'prompt_id',
-        'conversation_is_open'
+        'conversation_is_open',
+        'marked'
     ];
 
     protected $casts = [
         'user_input_log' => 'array',
         'messages' => 'array',
-        'conversation_is_open' => 'bool'
+        'conversation_is_open' => 'bool',
+        'marked' => 'bool',
     ];
 
     protected $dispatchesEvents = [

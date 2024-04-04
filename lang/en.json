@@ -515,5 +515,7 @@
     "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.",
     "Required PHP Modules": "Required PHP Modules",
     "If you are not sure how to install PHP modules, please contact your hosting provider for assistance.": "If you are not sure how to install PHP modules, please contact your hosting provider for assistance.",
-    "If all the required PHP modules are available, click the \"Next\" button to continue.": "If all the required PHP modules are available, click the \"Next\" button to continue."
+    "If all the required PHP modules are available, click the \"Next\" button to continue.": "If all the required PHP modules are available, click the \"Next\" button to continue.",
+    "show all": "show all",
+    "only bookmark": "only bookmark"
 }

@@ -20,7 +20,12 @@ class Workbook extends Model
         'title',
         'content',
         'user_id',
-        'prompt_id'
+        'prompt_id',
+        'bookmarked'
+    ];
+
+    protected $casts = [
+        'bookmarked' => 'boolean'
     ];
 
     public function prompt(): BelongsTo

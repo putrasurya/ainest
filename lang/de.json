@@ -524,5 +524,7 @@
     "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "Bitte beachten Sie, dass Sie den AI-Typ nur einmal auswählen können. Diese Option kann nach der Auswahl nicht mehr geändert werden.",
     "Required PHP Modules": "Erforderliche PHP-Module",
     "If you are not sure how to install PHP modules, please contact your hosting provider for assistance.": "Wenn Sie nicht sicher sind, wie Sie PHP-Module installieren, wenden Sie sich bitte an Ihren Hosting-Anbieter.",
-    "If all the required PHP modules are available, click the \"Next\" button to continue.": "Wenn alle erforderlichen PHP-Module verfügbar sind, klicken Sie auf \"Weiter\", um fortzufahren."
+    "If all the required PHP modules are available, click the \"Next\" button to continue.": "Wenn alle erforderlichen PHP-Module verfügbar sind, klicken Sie auf \"Weiter\", um fortzufahren.",
+    "show all": "alle anzeigen",
+    "only bookmark": "nur Lesezeichen"
 }

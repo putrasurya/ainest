@@ -15,6 +15,9 @@ class Table extends Component
     // delete confirmation
     public Models\Workbook $workbook_to_delete;
     public bool $delete_modal = false;
+    public bool $show_only_bookmarked = false;
+
+    protected $listeners = ['show_only_bookmarked' => 'update_show_only_bookmarked'];
 
     public function toggle_delete_modal(?string $id): void
     {
@@ -33,10 +36,21 @@ class Table extends Component
         $this->reset();
     }
 
+    public function update_show_only_bookmarked(bool $value): void
+    {
+        $this->show_only_bookmarked = $value;
+        $this->render();
+    }
+
     public function render()
     {
         return view('livewire.workbook.table', [
-            'workbooks' => Models\Workbook::where('user_id', auth()->id())->latest()->paginate(25),
+            'workbooks' => Models\Workbook::where('user_id', auth()->id())
+                ->when($this->show_only_bookmarked, 
+                    fn ($query) => $query->where('bookmarked', true),
+                    fn ($query) => $query
+                )
+                ->latest()->paginate(25),
         ]);
     }
 }

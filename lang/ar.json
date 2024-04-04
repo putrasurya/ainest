@@ -517,5 +517,7 @@
     "Please be aware that you are only able to select the type of AI once. This option, once chosen, cannot be altered.": "يرجى العلم أنك تستطيع فقط اختيار نوع الذكاء الاصطناعي مرة واحدة. لا يمكن تغيير هذا الخيار بمجرد اختياره.",
     "Required PHP Modules": "الوحدات البرمجية PHP المطلوبة",
     "If you are not sure how to install PHP modules, please contact your hosting provider for assistance.": "إذا لم تكن متأكداً من كيفية تثبيت وحدات PHP، يرجى الاتصال بمقدم خدمة الاستضافة الخاص بك للمساعدة.",
-    "If all the required PHP modules are available, click the \"Next\" button to continue.": "إذا كانت جميع وحدات PHP المطلوبة متوفرة، انقر على الزر \"التالي\" للمتابعة."
+    "If all the required PHP modules are available, click the \"Next\" button to continue.": "إذا كانت جميع وحدات PHP المطلوبة متوفرة، انقر على الزر \"التالي\" للمتابعة.",
+    "show all": "اظهر الكل",
+    "only bookmark": "المرجعية فقط"
 }
