@@ -119,6 +119,7 @@
         <x-slot name="title">{{ __('Workbook Title') }}</x-slot>
         <x-slot name="content">
             <x-input-secondary wire:model="workbook_title" class="w-full" placeholder="{{ __('Write your workbook title here...') }}" />
+            <x-input-error for="title" class="mt-2"></x-input-error>
         </x-slot>
         <x-slot name="footer">
             <div class="flex justify-between w-full items-center">
