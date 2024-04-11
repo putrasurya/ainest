@@ -16,6 +16,12 @@ class UserToken extends Model
         'token',
     ];
 
+    protected $hidden = [
+        'created_at',
+        'updated_at',
+        'deleted_at',
+    ];
+
     public function tokenFormatted(): Attribute
     {
         return Attribute::get(fn () => Helper::NumberFormat($this->token));

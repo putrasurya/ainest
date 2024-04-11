@@ -53,7 +53,7 @@
                                 {{ __('Settings') }}
                             </x-dropdown-link>
 
-                            @if (Laravel\Jetstream\Jetstream::hasApiFeatures())
+                            @if (Laravel\Jetstream\Jetstream::hasApiFeatures() && App\Helpers\Helper::HasApiAccess())
                                 <x-dropdown-link wire:navigate href="{{ route('api-tokens.index') }}">
                                     {{ __('API Tokens') }}
                                 </x-dropdown-link>
@@ -117,7 +117,7 @@
                     {{ __('Settings') }}
                 </x-responsive-nav-link>
 
-                @if (Laravel\Jetstream\Jetstream::hasApiFeatures())
+                @if (Laravel\Jetstream\Jetstream::hasApiFeatures() && App\Helpers\Helper::HasApiAccess())
                     <x-responsive-nav-link wire:navigate href="{{ route('api-tokens.index') }}" :active="request()->routeIs('api-tokens.index')">
                         {{ __('API Tokens') }}
                     </x-responsive-nav-link>

@@ -2,6 +2,7 @@
 
 namespace App\Helpers;
 
+use App\Enums\ApiAccessEnum;
 use App\Enums\DurationMetricEnum;
 use App\Enums\WebConfigEnum;
 use App\Models\Weblang;
@@ -279,4 +280,21 @@ class Helper
         return $results;
     }
     
+    public static function HasApiAccess(): bool
+    {
+        $r = WebConfig::String(WebConfigEnum::ApiAccess);
+        $config = ApiAccessEnum::from($r);
+
+        if ($config === ApiAccessEnum::Off) {
+            return false;
+        }
+        else if ($config === ApiAccessEnum::On) {
+            return true;
+        }
+        else if ($config === ApiAccessEnum::OnForAdmin && auth()->user()->is_admin()) {
+            return true;
+        }
+
+        return false;
+    }
 }

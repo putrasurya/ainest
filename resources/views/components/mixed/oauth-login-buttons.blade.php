@@ -26,8 +26,8 @@
     {{-- no social login--}}
 @else
     <div class="relative text-center my-7 text-main-500">
-        <div class="absolute top-3 z-0 h-[1px] bg-main-300 w-full"></div>
-        <span class="relative bg-white px-3 z-10 dark:bg-900">{{ __('or sign in with') }}</span>
+        <div class="absolute top-3 z-0 h-[1px] bg-main-300 dark:bg-main-700 w-full"></div>
+        <span class="relative bg-white px-3 z-10 dark:bg-main-900">{{ __('or sign in with') }}</span>
     </div>
 
     <div class="grid grid-cols-1 gap-3">

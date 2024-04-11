@@ -19,4 +19,10 @@ class PromptMetrics extends Model
     protected $casts = [
         'latest_used_timestamp' => 'datetime',
     ];
+
+    protected $hidden = [
+        'created_at',
+        'updated_at',
+        'deleted_at'
+    ];
 }

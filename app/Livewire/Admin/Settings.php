@@ -68,6 +68,7 @@ class Settings extends Component
 
     public string $new_user_initial_token;
     public bool $only_admin_can_create_ai;
+    public string $api_access;
 
     public bool $login_with_facebook;
     public bool $login_with_google;
@@ -125,6 +126,7 @@ class Settings extends Component
 
         $this->new_user_initial_token = WebConfig::String(WebConfigEnum::NewUserInitialToken);
         $this->only_admin_can_create_ai = WebConfig::Boolean(WebConfigEnum::OnlyAdminCanCreateAi);
+        $this->api_access = WebConfig::String(WebConfigEnum::ApiAccess);
 
         $this->login_with_google = WebConfig::Boolean(WebConfigEnum::OAuthGoogle);
         $this->login_with_facebook = WebConfig::Boolean(WebConfigEnum::OAuthFacebook);
@@ -266,11 +268,13 @@ class Settings extends Component
         if (Helper::IsSettingsLocked()) return;
         $validate = $this->validate([
             'new_user_initial_token' => 'required|numeric',
+            'api_access' => 'required|numeric',
         ]);
         if (!$validate) return;
 
         WebConfig::UpdateConfig(WebConfigEnum::NewUserInitialToken, $this->new_user_initial_token);
         WebConfig::UpdateConfig(WebConfigEnum::OnlyAdminCanCreateAi, $this->only_admin_can_create_ai);
+        WebConfig::UpdateConfig(WebConfigEnum::ApiAccess, $this->api_access);
 
         $this->saved_states['other_settings'] = true;
     }

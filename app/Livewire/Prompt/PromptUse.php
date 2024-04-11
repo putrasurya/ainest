@@ -103,12 +103,12 @@ class PromptUse extends Component
 
     public function generate_result(): void
     {
-        if (AiTypeEnum::Chat != $this->prompt->ai_type) {
-            if (!Gate::allows('use-prompt', [$this->prompt, $this->image_size])) {
-                $this->dispatch('show-paywall');
-                return;
-            }
+        if (!Gate::allows('use-prompt', [$this->prompt, $this->image_size])) {
+            $this->dispatch('show-paywall');
+            return;
+        }
 
+        if (AiTypeEnum::Chat != $this->prompt->ai_type) {
             $validator = validator()->make(
                 $this->can_use_image() ? array_merge($this->user_input, ['image_upload' => $this->image_upload]) : $this->user_input,
                 ['*' => 'required'],

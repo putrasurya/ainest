@@ -60,6 +60,12 @@ class Prompt extends Model
         'metrics'
     ];
 
+    protected $hidden = [
+        'chat_training_set_roles',
+        'chat_training_set_contents',
+        'prompt'
+    ];
+
     protected static function booted(): void
     {
         static::addGlobalScope(new DoNotShowPrivateAiExceptForAdminOrCurrentUserOwnScope());

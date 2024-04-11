@@ -71,9 +71,14 @@ class ConfigRetrieval
 
     private static function RetrieveFromDB(string $key)
     {
-        if (Webconfigs::where('key', $key)->exists()) {
-            return Webconfigs::where('key', $key)->first()->value;
+        try {
+            if (Webconfigs::where('key', $key)->exists()) {
+                return Webconfigs::where('key', $key)->first()->value;
+            }
+        } catch (\Exception $e) {
+            // Handle the exception if needed
         }
+        
         return null;
     }
 

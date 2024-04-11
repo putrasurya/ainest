@@ -6,6 +6,11 @@ use App\Enums\WebConfigEnum;
 use App\Helpers\WebConfig;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Middleware\HasAdminRole;
+use App\Http\Middleware\UserApiAccessHasCreatePermission;
+use App\Http\Middleware\UserApiAccessHasDeletePermission;
+use App\Http\Middleware\UserApiAccessHasReadPermission;
+use App\Http\Middleware\UserApiAccessHasUpdatePermission;
+use App\Http\Middleware\UserHasApiAccess;
 use App\Http\Middleware\UserPageOwnership;
 use App\Livewire\Admin\Dashboard;
 use App\Livewire\Admin\Income;
@@ -56,39 +61,71 @@ class AiNest
             config('jetstream.auth_session'),
             'verified',
         ])->group(function () use ($prefix) {
-            Route::get($prefix.'/my', Lists::class)->name('lists.my');
-            Route::get($prefix.'/favorite', Lists::class)->name('lists.favorite');
-            Route::get($prefix.'/explore', Lists::class)->name('lists.explore');
-            Route::get($prefix.'/explore/tags/{tag}', Lists::class)->name('lists.explore.tags');
-            Route::get($prefix.'/prompt/create', FormCreate::class)->name('prompt.create');
-            Route::get($prefix.'/prompt/update/{id}', FormUpdate::class)->name('prompt.update');
-            Route::get($prefix.'/prompt/{id}', PromptPage::class)->name('prompt.page');
-            Route::get($prefix.'/prompt/{id}/discussion', PromptPage::class)->name('prompt.page.discussion');
-            Route::get($prefix.'/prompt/{id}/history', PromptPage::class)->name('prompt.page.history');
-            Route::get($prefix.'/prompt/{id}/history/{result_id}', PromptPage::class)->name('prompt.page.result');
-            Route::get($prefix.'/u/{username}', Profile::class)->name('user.profile');
-            Route::get($prefix.'/u/{username}/following', Profile::class)->name('user.profile.following');
-            Route::get($prefix.'/u/{username}/follower', Profile::class)->name('user.profile.follower');
-            Route::get($prefix.'/u/{username}/purchase', Profile::class)->name('user.profile.purchase')->middleware(UserPageOwnership::class);
-            Route::get($prefix.'/workbook', Workbook::class)->name('workbook');
-            Route::get($prefix.'/workbook/editor/{workbook_id}', Workbook::class)->name('workbook.editor');
-            Route::get($prefix.'/gallery', Gallery::class)->name('gallery');
-            Route::get($prefix.'/checkout/success/{invoice_id}', SuccessPage::class)->name('checkout.success');
-            Route::get($prefix.'/checkout/cancel/{invoice_id}', CancelPage::class)->name('checkout.cancel');
+            Route::get($prefix . '/my', Lists::class)->name('lists.my');
+            Route::get($prefix . '/favorite', Lists::class)->name('lists.favorite');
+            Route::get($prefix . '/explore', Lists::class)->name('lists.explore');
+            Route::get($prefix . '/explore/tags/{tag}', Lists::class)->name('lists.explore.tags');
+            Route::get($prefix . '/prompt/create', FormCreate::class)->name('prompt.create');
+            Route::get($prefix . '/prompt/update/{id}', FormUpdate::class)->name('prompt.update');
+            Route::get($prefix . '/prompt/{id}', PromptPage::class)->name('prompt.page');
+            Route::get($prefix . '/prompt/{id}/discussion', PromptPage::class)->name('prompt.page.discussion');
+            Route::get($prefix . '/prompt/{id}/history', PromptPage::class)->name('prompt.page.history');
+            Route::get($prefix . '/prompt/{id}/history/{result_id}', PromptPage::class)->name('prompt.page.result');
+            Route::get($prefix . '/u/{username}', Profile::class)->name('user.profile');
+            Route::get($prefix . '/u/{username}/following', Profile::class)->name('user.profile.following');
+            Route::get($prefix . '/u/{username}/follower', Profile::class)->name('user.profile.follower');
+            Route::get($prefix . '/u/{username}/purchase', Profile::class)->name('user.profile.purchase')->middleware(UserPageOwnership::class);
+            Route::get($prefix . '/workbook', Workbook::class)->name('workbook');
+            Route::get($prefix . '/workbook/editor/{workbook_id}', Workbook::class)->name('workbook.editor');
+            Route::get($prefix . '/gallery', Gallery::class)->name('gallery');
+            Route::get($prefix . '/checkout/success/{invoice_id}', SuccessPage::class)->name('checkout.success');
+            Route::get($prefix . '/checkout/cancel/{invoice_id}', CancelPage::class)->name('checkout.cancel');
 
             /**
              * Routes for admin role
              */
             Route::middleware(HasAdminRole::class)->group(function () use ($prefix) {
-                Route::get($prefix.'/admin/dashboard', Dashboard::class)->name('admin.dashboard');
-                Route::get($prefix.'/admin/users', Users::class)->name('admin.users');
-                Route::get($prefix.'/admin/income', Income::class)->name('admin.income');
-                Route::get($prefix.'/admin/pricing', Pricing::class)->name('admin.pricing');
-                Route::get($prefix.'/admin/pricing/add', PricingForm::class)->name('admin.pricing.add');
-                Route::get($prefix.'/admin/pricing/edit/{token_id}', PricingForm::class)->name('admin.pricing.edit');
-                Route::get($prefix.'/admin/settings', Settings::class)->name('admin.settings');
-                Route::get($prefix.'/admin/update', Update::class)->name('admin.update');
+                Route::get($prefix . '/admin/dashboard', Dashboard::class)->name('admin.dashboard');
+                Route::get($prefix . '/admin/users', Users::class)->name('admin.users');
+                Route::get($prefix . '/admin/income', Income::class)->name('admin.income');
+                Route::get($prefix . '/admin/pricing', Pricing::class)->name('admin.pricing');
+                Route::get($prefix . '/admin/pricing/add', PricingForm::class)->name('admin.pricing.add');
+                Route::get($prefix . '/admin/pricing/edit/{token_id}', PricingForm::class)->name('admin.pricing.edit');
+                Route::get($prefix . '/admin/settings', Settings::class)->name('admin.settings');
+                Route::get($prefix . '/admin/update', Update::class)->name('admin.update');
             });
+        });
+    }
+
+    public static function DefineApiRoutes(): void
+    {
+        Route::middleware([
+            'auth:sanctum',
+            UserHasApiAccess::class
+        ])->group(function () {
+            Route::get('/v1/list/my', 'App\Http\Controllers\api\AiList@my')->middleware([UserApiAccessHasReadPermission::class]);
+            Route::get('/v1/list/favorite', 'App\Http\Controllers\api\AiList@favorite')->middleware([UserApiAccessHasReadPermission::class]);
+            Route::get('/v1/list/explore', 'App\Http\Controllers\api\AiList@explore')->middleware([UserApiAccessHasReadPermission::class]);
+            Route::get('/v1/list/explore/tag', 'App\Http\Controllers\api\AiList@tag')->middleware([UserApiAccessHasReadPermission::class]);
+            Route::get('/v1/list/saved_tags', 'App\Http\Controllers\api\AiList@saved_tags')->middleware([UserApiAccessHasReadPermission::class]);
+            Route::post('/v1/ai/use', 'App\Http\Controllers\api\Ai@use')->middleware([UserApiAccessHasReadPermission::class, UserApiAccessHasCreatePermission::class]);
+            Route::get('/v1/ai/history', 'App\Http\Controllers\api\Ai@history')->middleware([UserApiAccessHasReadPermission::class]);
+            Route::get('/v1/ai/result', 'App\Http\Controllers\api\Ai@result')->middleware([UserApiAccessHasReadPermission::class]);
+            Route::patch('/v1/ai/result/flag_set', 'App\Http\Controllers\api\Ai@result_flag_set')->middleware([UserApiAccessHasReadPermission::class, UserApiAccessHasUpdatePermission::class]);
+            Route::patch('/v1/ai/result/flag_unset', 'App\Http\Controllers\api\Ai@result_flag_unset')->middleware([UserApiAccessHasReadPermission::class, UserApiAccessHasUpdatePermission::class]);
+            Route::post('/v1/ai/result/save_to_workbook', 'App\Http\Controllers\api\Ai@result_save_to_workbook')->middleware([UserApiAccessHasReadPermission::class, UserApiAccessHasCreatePermission::class]);
+            Route::post('/v1/ai/result/save_to_gallery', 'App\Http\Controllers\api\Ai@result_save_to_gallery')->middleware([UserApiAccessHasReadPermission::class, UserApiAccessHasCreatePermission::class]);
+            Route::get('/v1/ai/discussion', 'App\Http\Controllers\api\Ai@discussion')->middleware([UserApiAccessHasReadPermission::class]);
+            Route::post('/v1/ai/discussion/like_set', 'App\Http\Controllers\api\Ai@discussion_like_set')->middleware([UserApiAccessHasReadPermission::class, UserApiAccessHasCreatePermission::class]);
+            Route::post('/v1/ai/discussion/like_unset', 'App\Http\Controllers\api\Ai@discussion_like_unset')->middleware([UserApiAccessHasReadPermission::class, UserApiAccessHasCreatePermission::class]);
+            Route::post('/v1/ai/discussion/reply', 'App\Http\Controllers\api\Ai@discussion_reply')->middleware([UserApiAccessHasReadPermission::class, UserApiAccessHasCreatePermission::class]);
+            Route::get('/v1/workbook', 'App\Http\Controllers\api\Workbook@workbook')->middleware([UserApiAccessHasReadPermission::class]);
+            Route::post('/v1/workbook/update', 'App\Http\Controllers\api\Workbook@workbook_update')->middleware([UserApiAccessHasReadPermission::class, UserApiAccessHasUpdatePermission::class]);
+            Route::delete('/v1/workbook/delete', 'App\Http\Controllers\api\Workbook@workbook_delete')->middleware([UserApiAccessHasReadPermission::class, UserApiAccessHasDeletePermission::class]);
+            Route::patch('/v1/workbook/bookmark_set', 'App\Http\Controllers\api\Workbook@workbook_bookmark_set')->middleware([UserApiAccessHasReadPermission::class, UserApiAccessHasUpdatePermission::class]);
+            Route::patch('/v1/workbook/bookmark_unset', 'App\Http\Controllers\api\Workbook@workbook_bookmark_unset')->middleware([UserApiAccessHasReadPermission::class, UserApiAccessHasUpdatePermission::class]);
+            Route::get('/v1/gallery', 'App\Http\Controllers\api\Other@gallery')->middleware([UserApiAccessHasReadPermission::class]);
+            Route::get('/v1/token', 'App\Http\Controllers\api\Other@token')->middleware([UserApiAccessHasReadPermission::class]);
         });
     }
 }

@@ -18,6 +18,13 @@ class Tags extends Model
         'tag'
     ];
 
+    protected $hidden = [
+        'created_at',
+        'updated_at',
+        'deleted_at',
+        'pivot'
+    ];
+
     public function prompts(): BelongsToMany
     {
         return $this->belongsToMany(Prompt::class, PromptTags::class, 'tag_id');

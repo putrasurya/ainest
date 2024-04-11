@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Scopes\OrderByLatestScope;
 use App\Models\Traits\HasDateFormat;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -27,6 +28,11 @@ class Workbook extends Model
     protected $casts = [
         'bookmarked' => 'boolean'
     ];
+
+    protected static function booted(): void
+    {
+        static::addGlobalScope(new OrderByLatestScope());
+    }
 
     public function prompt(): BelongsTo
     {

@@ -38,6 +38,10 @@ class PromptResult extends Model
         'marked' => 'bool',
     ];
 
+    protected $hidden = [
+        'messages'
+    ];
+
     protected $dispatchesEvents = [
         'created' => PromptUsedEvent::class,
     ];
