@@ -2,7 +2,11 @@
 
 namespace App\Actions;
 
+use App\Attributes\ExtPage;
+use App\Enums\RouteLevelEnum;
 use App\Enums\WebConfigEnum;
+use App\Helpers\ExtensionReflection;
+use App\Helpers\Helper;
 use App\Helpers\WebConfig;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Middleware\HasAdminRole;
@@ -13,6 +17,7 @@ use App\Http\Middleware\UserApiAccessHasUpdatePermission;
 use App\Http\Middleware\UserHasApiAccess;
 use App\Http\Middleware\UserPageOwnership;
 use App\Livewire\Admin\Dashboard;
+use App\Livewire\Admin\Extension;
 use App\Livewire\Admin\Income;
 use App\Livewire\Admin\Pricing;
 use App\Livewire\Admin\PricingForm;
@@ -29,6 +34,7 @@ use App\Livewire\Prompt\PromptPage;
 use App\Livewire\User\Profile;
 use App\Livewire\Workbook\Workbook;
 use Illuminate\Support\Facades\Route;
+use Livewire;
 
 class AiNest
 {
@@ -39,6 +45,8 @@ class AiNest
         $prefix = WebConfig::String(WebConfigEnum::AppPrefix);
         $landing_page_is_login_page = WebConfig::Boolean(WebConfigEnum::AppLandingPageIsLoginPage);
         $landing_page_custom_path = WebConfig::String(WebConfigEnum::AppLandingPageCustomFilePath);
+        $all_extensions = ExtensionReflection::GetExtensionsClasses();
+        $active_extensions = ExtensionReflection::GetActiveExtensionsClasses();
 
         if ($prefix !== '') $prefix = "/$prefix";
 
@@ -54,13 +62,24 @@ class AiNest
         Route::get('/login/{provider}/callback', [LoginController::class, 'handleProviderCallback'])->name('social.callback');
 
         /**
+         * Routes setup for the extensions that is Public level
+         */
+        foreach ($active_extensions as $extension) {
+            foreach (ExtensionReflection::GetExtensionClassWithAttribute($extension, ExtPage::class) as $page) {
+                if ($page['attribute']->route_level !== RouteLevelEnum::Public) continue;
+                Route::get("$prefix/e/{$page['attribute']->route_path}", $page['class'])->name('e.' . $page['attribute']->route_name);
+                Livewire::component($page['livewire_class'], $page['class']);
+            }
+        }
+
+        /**
          * Routes for the App
          */
         Route::middleware([
             'auth:sanctum',
             config('jetstream.auth_session'),
             'verified',
-        ])->group(function () use ($prefix) {
+        ])->group(function () use ($prefix, $active_extensions, $all_extensions) {
             Route::get($prefix . '/my', Lists::class)->name('lists.my');
             Route::get($prefix . '/favorite', Lists::class)->name('lists.favorite');
             Route::get($prefix . '/explore', Lists::class)->name('lists.explore');
@@ -82,9 +101,20 @@ class AiNest
             Route::get($prefix . '/checkout/cancel/{invoice_id}', CancelPage::class)->name('checkout.cancel');
 
             /**
+             * Routes setup for the extensions that is User level
+             */
+            foreach ($active_extensions as $extension) {
+                foreach (ExtensionReflection::GetExtensionClassWithAttribute($extension, ExtPage::class) as $page) {
+                    if ($page['attribute']->route_level !== RouteLevelEnum::User) continue;
+                    Route::get("$prefix/e/{$page['attribute']->route_path}", $page['class'])->name('e.' . $page['attribute']->route_name);
+                    Livewire::component($page['livewire_class'], $page['class']);
+                }
+            }
+
+            /**
              * Routes for admin role
              */
-            Route::middleware(HasAdminRole::class)->group(function () use ($prefix) {
+            Route::middleware(HasAdminRole::class)->group(function () use ($prefix, $active_extensions, $all_extensions) {
                 Route::get($prefix . '/admin/dashboard', Dashboard::class)->name('admin.dashboard');
                 Route::get($prefix . '/admin/users', Users::class)->name('admin.users');
                 Route::get($prefix . '/admin/income', Income::class)->name('admin.income');
@@ -93,6 +123,26 @@ class AiNest
                 Route::get($prefix . '/admin/pricing/edit/{token_id}', PricingForm::class)->name('admin.pricing.edit');
                 Route::get($prefix . '/admin/settings', Settings::class)->name('admin.settings');
                 Route::get($prefix . '/admin/update', Update::class)->name('admin.update');
+                Route::get($prefix . '/admin/extension', Extension::class)->name('admin.extension');
+
+                /**
+                 * Routes setup for the extensions setting
+                 */
+                foreach ($all_extensions as $extension) {
+                    Route::get("$prefix/admin/extension/" . Helper::CCDC($extension) . "/setting", "Extensions\\$extension\\$extension" . '_Setting')->name("admin.extension." . Helper::CCDC($extension) . ".setting");
+                    Livewire::component('extensions.' . Helper::CCDC($extension) . '.' . Helper::CCDC($extension) . '_-setting', "Extensions\\$extension\\$extension" . '_Setting');
+                }
+
+                /**
+                 * Routes setup for the extensions that is Admin level
+                 */
+                foreach ($active_extensions as $extension) {
+                    foreach (ExtensionReflection::GetExtensionClassWithAttribute($extension, ExtPage::class) as $page) {
+                        if ($page['attribute']->route_level !== RouteLevelEnum::Admin) continue;
+                        Route::get("$prefix/admin/e/{$page['attribute']->route_path}", $page['class'])->name('e.' . $page['attribute']->route_name);
+                        Livewire::component($page['livewire_class'], $page['class']);
+                    }
+                }
             });
         });
     }

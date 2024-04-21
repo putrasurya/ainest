@@ -3,7 +3,6 @@
 namespace App\Livewire\Workbook;
 
 use App\Models;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Route;
 use Livewire\Attributes\Layout;
 use Livewire\Component;

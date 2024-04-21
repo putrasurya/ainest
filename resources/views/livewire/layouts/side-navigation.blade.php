@@ -63,6 +63,13 @@
                         </a>
                         <a
                             wire:navigate
+                            href="{{ route('admin.extension') }}"
+                            class="{{ Route::is('admin.extension') ? 'is_active' : '' }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -2 24 24" width="24" fill="currentColor"><path d="M2 9v3.5A3.5 3.5 0 0 0 5.5 16h1a3.5 3.5 0 0 0 3.5-3.5V9H2zm6-2V1a1 1 0 1 1 2 0v6a2 2 0 0 1 2 2v3.5a5.502 5.502 0 0 1-4.155 5.334A1.5 1.5 0 0 1 6.5 20h-1a1.5 1.5 0 0 1-1.345-2.166A5.502 5.502 0 0 1 0 12.5V9a2 2 0 0 1 2-2V1a1 1 0 1 1 2 0v6h4z"></path></svg>
+                            <span>{{ __('Extension') }}</span>
+                        </a>
+                        <a
+                            wire:navigate
                             href="{{ route('admin.settings') }}"
                             class="{{ Route::is('admin.settings') ? 'is_active' : '' }}">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -2 24 24" width="24" fill="currentColor"><path d="M9.815 3.094a3.467 3.467 0 0 1-2.78-1.09l-.084-.001a3.467 3.467 0 0 1-2.781 1.09 3.477 3.477 0 0 1-1.727 2.51 3.471 3.471 0 0 1 0 2.794 3.477 3.477 0 0 1 1.727 2.51 3.467 3.467 0 0 1 2.78 1.09h.084a3.467 3.467 0 0 1 2.78-1.09 3.477 3.477 0 0 1 1.727-2.51 3.471 3.471 0 0 1 0-2.794 3.477 3.477 0 0 1-1.726-2.51zM14 5.714a1.474 1.474 0 0 0 0 2.572l-.502 1.684a1.473 1.473 0 0 0-1.553 2.14l-1.443 1.122A1.473 1.473 0 0 0 8.143 14l-2.304-.006a1.473 1.473 0 0 0-2.352-.765l-1.442-1.131A1.473 1.473 0 0 0 .5 9.968L0 8.278a1.474 1.474 0 0 0 0-2.555l.5-1.69a1.473 1.473 0 0 0 1.545-2.13L3.487.77A1.473 1.473 0 0 0 5.84.005L8.143 0a1.473 1.473 0 0 0 2.358.768l1.444 1.122a1.473 1.473 0 0 0 1.553 2.14L14 5.714zm-5.812 9.198a7.943 7.943 0 0 0 2.342-.73 3.468 3.468 0 0 1-.087.215 3.477 3.477 0 0 1 1.727 2.51 3.467 3.467 0 0 1 2.78 1.09h.084a3.467 3.467 0 0 1 2.78-1.09 3.477 3.477 0 0 1 1.727-2.51 3.471 3.471 0 0 1 0-2.794 3.477 3.477 0 0 1-1.726-2.51 3.467 3.467 0 0 1-2.78-1.09h-.084l-.015.016a8.077 8.077 0 0 0 .002-2.016L16.144 6a1.473 1.473 0 0 0 2.358.768l1.444 1.122a1.473 1.473 0 0 0 1.553 2.14L22 11.714a1.474 1.474 0 0 0 0 2.572l-.502 1.684a1.473 1.473 0 0 0-1.553 2.14l-1.443 1.122a1.473 1.473 0 0 0-2.359.768l-2.304-.006a1.473 1.473 0 0 0-2.352-.765l-1.442-1.131a1.473 1.473 0 0 0-1.545-2.13l-.312-1.056zM7 10a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-2a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm8 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-2a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"></path></svg>
@@ -75,6 +82,15 @@
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 24 24" width="24" fill="currentColor"><path d="M8 3.414v5.642a1 1 0 1 1-2 0V3.414L4.879 4.536A1 1 0 0 1 3.464 3.12L6.293.293a1 1 0 0 1 1.414 0l2.829 2.828A1 1 0 1 1 9.12 4.536L8 3.414zM1 12h12a1 1 0 0 1 0 2H1a1 1 0 0 1 0-2z"></path></svg>
                             <span>{{ __('Update') }}</span>
                         </a>
+                        @foreach ($extension_group_links['admin'] as $link)
+                        <a
+                            wire:navigate
+                            href="{{ route('e.'.$link['route_name']) }}"
+                            class="{{ Route::is('e.'.$link['route_name']) ? 'is_active' : '' }}">
+                            {!! $link['link_svg_icon'] !!}
+                            <span>{{ $link['link_label'] }}</span>
+                        </a>
+                        @endforeach
                     </nav>
                 </div>
             @endif
@@ -121,8 +137,41 @@
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 24 24" width="24" fill="currentColor"><path d="M2 8v10h12V8H2zm2-2V2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2v4a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2zm2 0h8a2 2 0 0 1 2 2v4h2V2H6v4zm0 9a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-2a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"></path><path d="M7 6a3 3 0 1 1 6 0h-2a1 1 0 0 0-2 0H7zm1.864 13.518l2.725-4.672a1 1 0 0 1 1.6-.174l1.087 1.184 1.473-1.354-1.088-1.183a3 3 0 0 0-4.8.52L7.136 18.51l1.728 1.007zm6.512-12.969a2.994 2.994 0 0 1 3.285.77l1.088 1.183-1.473 1.354-1.087-1.184A1 1 0 0 0 16 8.457V8c0-.571-.24-1.087-.624-1.451z"></path></svg>
                         <span>{{ __('Gallery') }}</span>
                     </a>
+                    @foreach ($extension_group_links['user'] as $link)
+                    <a
+                        wire:navigate
+                        href="{{ route('e.'.$link['route_name']) }}"
+                        class="{{ Route::is('e.'.$link['route_name']) ? 'is_active' : '' }}">
+                        {!! $link['link_svg_icon'] !!}
+                        <span>{{ $link['link_label'] }}</span>
+                    </a>
+                    @endforeach
                 </nav>
             </div>
+
+            @foreach ($extension_group_links as $group => $links)
+                @if ($group == 'admin' || $group == 'user')
+                    @continue
+                @endif
+                <div role="navigation" class="nav-group">
+                    <div class="nav-group-label">
+                        <strong>{{ $group }}</strong>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -9 24 24" width="24" fill="currentColor"><path d="M3 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 2a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm14 0a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-2a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-7 2a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0-2a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"></path></svg>
+                    </div>
+
+                    <nav>
+                        @foreach ($links as $link)
+                        <a
+                            wire:navigate
+                            href="{{ route('e.'.$link['route_name']) }}"
+                            class="{{ Route::is('e.'.$link['route_name']) ? 'is_active' : '' }}">
+                            {!! $link['link_svg_icon'] !!}
+                            <span>{{ $link['link_label'] }}</span>
+                        </a>
+                        @endforeach
+                    </nav>
+                </div>
+            @endforeach
 
             <div role="navigation" class="nav-group">
                 <div class="nav-group-label">

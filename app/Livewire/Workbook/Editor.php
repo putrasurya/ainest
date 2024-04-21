@@ -2,8 +2,11 @@
 
 namespace App\Livewire\Workbook;
 
+use App\Attributes\ExtWorkbookTool;
+use App\Helpers\ExtensionReflection;
 use App\Livewire\Forms\WorkbookForm;
 use App\Models;
+use Illuminate\Support\Facades\Crypt;
 use Livewire\Component;
 
 class Editor extends Component
@@ -18,6 +21,7 @@ class Editor extends Component
     public bool $delete_modal = false;
 
     public bool $is_saved = false;
+    public array $ext_buttons = [];
 
     public function toggle_delete_modal(): void
     {
@@ -27,12 +31,12 @@ class Editor extends Component
     public function mount(): void
     {
         $this->fetch_workbook();
+        $this->retrieve_button_tools();
     }
 
     protected function fetch_workbook(): void
     {
         if (!isset($this->workbook_id)) return;
-
         $this->workbook = Models\Workbook::findOrFail($this->workbook_id);
         $this->form->fill($this->workbook);
     }
@@ -55,5 +59,26 @@ class Editor extends Component
     public function render()
     {
         return view('livewire.workbook.editor');
+    }
+
+    public function invoke_button_tool(string $method): void
+    {
+        [$class, $method] = explode('::', Crypt::decryptString($method));
+        $instance = new $class();
+        $instance->$method($this->workbook);
+    }
+
+    public function retrieve_button_tools()
+    {
+        $this->ext_buttons = [];
+
+        $classes = ExtensionReflection::GetActiveExtensionsClasses();
+
+        foreach ($classes as $class) {
+            $methods = ExtensionReflection::GetExtensionMethodWithAttribute($class, ExtWorkbookTool::class);
+            foreach ($methods as $method) {
+                $this->ext_buttons[$method['nscrypted']] = $method['attribute']->label;
+            }
+        }
     }
 }

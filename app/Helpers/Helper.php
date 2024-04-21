@@ -297,4 +297,10 @@ class Helper
 
         return false;
     }
+
+    public static function CCDC(string $name)
+    {
+        // converting camelCase to dash-case
+        return strtolower(preg_replace('/(?<!^)[A-Z]/', '-$0', $name));
+    }
 }

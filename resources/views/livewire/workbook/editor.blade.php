@@ -7,7 +7,7 @@
                 <span>{{ __('Back') }}</span>
             </a>
 
-            <div class="flex gap-7 items-end">
+            <div class="flex gap-7 items-center">
                 <button type="submit" class="text-md flex items-center gap-1 hover:text-accent-600">
                     @if ($is_saved)
                         <svg class="text-green-500" xmlns="http://www.w3.org/2000/svg" viewBox="-5 -7 24 24" width="24" fill="currentColor"><path d="M5.486 9.73a.997.997 0 0 1-.707-.292L.537 5.195A1 1 0 1 1 1.95 3.78l3.535 3.535L11.85.952a1 1 0 0 1 1.415 1.414L6.193 9.438a.997.997 0 0 1-.707.292z"></path></svg>
@@ -20,8 +20,25 @@
                 <button type="button" x-data="{ copied: false }" x-cloak @click="copyEditor('#workbook-editor .tiptap'); copied = true" class="text-md flex items-center gap-1 hover:text-accent-600">
                     <svg xmlns="http://www.w3.org/2000/svg" x-show="copied" class="text-green-500" viewBox="-5 -7 24 24" width="20" fill="currentColor"><path d="M5.486 9.73a.997.997 0 0 1-.707-.292L.537 5.195A1 1 0 1 1 1.95 3.78l3.535 3.535L11.85.952a1 1 0 0 1 1.415 1.414L6.193 9.438a.997.997 0 0 1-.707.292z"></path></svg>
                     <svg xmlns="http://www.w3.org/2000/svg" x-show="!copied" viewBox="-3 -2 24 24" width="20" fill="currentColor"><path d="M6 15H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3h3l3 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-3zm0-2V7a2 2 0 0 1 2-2h2V2H2v11h4zm8.172-6H8v11h8V8.828L14.172 7z"></path></svg>
-                    <span>{{ __('Copy') }}</span>
+                    <span class="hidden md:inline">{{ __('Copy') }}</span>
                 </button>
+
+                @if (count($ext_buttons) > 0)
+                    <x-dropdown>
+                        <x-slot:trigger>
+                            <button type='button' class="hover:text-accent-600 flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -1 24 24" width="20" fill="currentColor"><path d="M2 8.654l2.813 2.822 6.332-6.35-2.814-2.823-6.332 6.35zm4.441 8.128l2.11-2.117a.993.993 0 0 1 1.408 0 1 1 0 0 1 0 1.411l-2.11 2.117a1 1 0 0 1 0 1.411L6.44 21.015a.993.993 0 0 1-1.407 0l-1.407-1.41a1 1 0 0 1 0-1.412l1.407-1.411a.993.993 0 0 1 1.407 0zm9.146-6.35l6.331-6.35-1.407-1.412-6.331 6.35c-.777-.78-.912-1.907-.302-2.52L19.406.956c.61-.612 1.735-.477 2.512.303l1.407 1.41c.778.78.913 1.909.302 2.52l-5.528 5.545c-.61.612-1.735.477-2.512-.303zm-.924 3.866L9.738 9.36l-.704.706 4.925 4.939.704-.706zm1.407 1.412l-.704.705 1.759 1.764c.194.195.51.195.703 0a.5.5 0 0 0 0-.705L16.07 15.71zM2.06 5.77a1.5 1.5 0 0 1 .291-1.704l1.407-1.41a1.49 1.49 0 0 1 1.699-.293L6.924.892a1.986 1.986 0 0 1 2.814 0l2.814 2.823a2 2 0 0 1 0 2.822l-1.407 1.411 8.09 8.114a2.5 2.5 0 0 1 0 3.528 2.482 2.482 0 0 1-3.517 0l-8.09-8.114-1.408 1.411c-.777.78-2.037.78-2.814 0L.592 10.065a2 2 0 0 1 0-2.823l1.467-1.47z"></path></svg>
+                                <span class="hidden md:inline">Tools</span>
+                            </button>
+                        </x-slot:trigger>
+
+                        <x-slot:content>
+                            @foreach ($ext_buttons as $classmethod => $label)
+                            <button type='button' class="w-full px-2 py-1 hover:bg-main-100 hover:dark:bg-main-900" wire:click="invoke_button_tool('{{ $classmethod }}')">{{ $label }}</button>
+                            @endforeach
+                        </x-slot:content>
+                    </x-dropdown>
+                @endif
             </div>
         </header>
 
