@@ -556,5 +556,21 @@
     "Set bookmark to a workbook": "Установить закладку в рабочую тетрадь",
     "Unset bookmark from a workbook": "Удалить закладку из рабочей тетради",
     "Fetch gallery": "Запросить галерею",
-    "Get info about remaining token": "Получить информацию о оставшемся токене"
+    "Get info about remaining token": "Получить информацию о оставшемся токене",
+    "Extension": "Расширение",
+    "This extension is not compatible with the current version of AiNest.": "Это расширение не совместимо с текущей версией AiNest.",
+    "Extension Version": "Версия расширения",
+    "AiNest Version": "Версия AiNest",
+    "Please select at least one workbook": "Пожалуйста, выберите хотя бы одну книгу",
+    "Title is required": "Название обязательно",
+    "Select workbooks below to compile": "Выберите книги ниже для компиляции",
+    "Enter title for the compiled workbook": "Введите название для скомпилированной книги",
+    "Download as PDF": "Скачать в формате PDF",
+    "Open in a new tab": "Открыть в новой вкладке",
+    "Enable Print Workbook": "Включить печать книги",
+    "This option allows users to print the workbook by opening it in a new tab.": "Эта опция позволяет пользователям печатать книгу, открыв ее в новой вкладке.",
+    "Enable Workbook Export To PDF": "Включить экспорт книги в PDF",
+    "This option allows users to export the workbook to PDF and download it.": "Эта опция позволяет пользователям экспортировать книгу в PDF и скачать ее.",
+    "Enable Compile Workbook": "Включить компиляцию книг",
+    "This feature allows users to select multiple workbooks and compile them into a single workbook": "Эта функция позволяет пользователям выбирать несколько книг и компилировать их в одну книгу"
 }

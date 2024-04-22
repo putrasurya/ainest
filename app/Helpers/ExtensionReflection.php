@@ -2,6 +2,7 @@
 
 namespace App\Helpers;
 
+use Composer\Semver\Semver;
 use Illuminate\Support\Facades\Crypt;
 
 class ExtensionReflection {
@@ -40,9 +41,11 @@ class ExtensionReflection {
             $extensionPath = base_path('extensions/' . $entry);
             if (is_dir($extensionPath)) {
                 $configPath = $extensionPath . '/config.json';
-                if (file_exists($configPath)) {
+                $infoPath = $extensionPath . '/extension.json';
+                if (file_exists($configPath) && file_exists($infoPath)) {
                     $config = json_decode(file_get_contents($configPath), true);
-                    if ($config['enabled'] ?? false) {
+                    $info = json_decode(file_get_contents($infoPath), true);
+                    if (true === $config['enabled'] && true === Semver::satisfies(Helper::GetVersion(), $info['ainest_version'])) {
                         $extensions[] = $entry;
                     }
                 }

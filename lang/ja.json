@@ -556,5 +556,21 @@
     "Set bookmark to a workbook": "ワークブックにブックマークを設定",
     "Unset bookmark from a workbook": "ワークブックからブックマークを解除",
     "Fetch gallery": "ギャラリーを取得",
-    "Get info about remaining token": "残りのトークンに関する情報を取得"
+    "Get info about remaining token": "残りのトークンに関する情報を取得",
+    "Extension": "拡張機能",
+    "This extension is not compatible with the current version of AiNest.": "この拡張機能は、現在のAiNestのバージョンと互換性がありません。",
+    "Extension Version": "拡張機能バージョン",
+    "AiNest Version": "AiNest バージョン",
+    "Please select at least one workbook": "少なくとも1つのワークブックを選択してください",
+    "Title is required": "タイトルが必要です",
+    "Select workbooks below to compile": "コンパイルするワークブックを以下から選択してください",
+    "Enter title for the compiled workbook": "コンパイルしたワークブックのタイトルを入力してください",
+    "Download as PDF": "PDF としてダウンロード",
+    "Open in a new tab": "新しいタブで開く",
+    "Enable Print Workbook": "ワークブックの印刷を有効にする",
+    "This option allows users to print the workbook by opening it in a new tab.": "このオプションにより、ユーザーは新しいタブでワークブックを開いて印刷できます。",
+    "Enable Workbook Export To PDF": "PDF へのワークブックエクスポートを有効にする",
+    "This option allows users to export the workbook to PDF and download it.": "このオプションにより、ユーザーはワークブックを PDF にエクスポートしてダウンロードできます。",
+    "Enable Compile Workbook": "ワークブックのコンパイルを有効にする",
+    "This feature allows users to select multiple workbooks and compile them into a single workbook": "この機能により、ユーザーは複数のワークブックを選択して1つのワークブックにコンパイルできます"
 }

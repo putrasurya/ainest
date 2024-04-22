@@ -551,5 +551,21 @@
     "Set bookmark to a workbook": "הגדר סימניה לספר עבודה",
     "Unset bookmark from a workbook": "הסר סימניה מספר עבודה",
     "Fetch gallery": "הבא גלריה",
-    "Get info about remaining token": "קבל מידע על האסימון הנותר"
+    "Get info about remaining token": "קבל מידע על האסימון הנותר",
+    "Extension": "הרחבה",
+    "This extension is not compatible with the current version of AiNest.": "הרחבה זו אינה תואמת לגרסה הנוכחית של AiNest.",
+    "Extension Version": "גרסת ההרחבה",
+    "AiNest Version": "גרסת AiNest",
+    "Please select at least one workbook": "יש לבחור לפחות חוברת אחת",
+    "Title is required": "יש למלא כותרת",
+    "Select workbooks below to compile": "יש לבחור חוברות להכנס",
+    "Enter title for the compiled workbook": "יש להזין כותרת לחוברת שהוכנסה",
+    "Download as PDF": "הורדה כקובץ PDF",
+    "Open in a new tab": "פתיחה בכרטיסייה חדשה",
+    "Enable Print Workbook": "אפשר הדפסת חוברת",
+    "This option allows users to print the workbook by opening it in a new tab.": "אפשרות זו מאפשרת למשתמשים להדפיס את החוברת על ידי פתיחתה בכרטיסייה חדשה.",
+    "Enable Workbook Export To PDF": "אפשר ייצוא חוברת לקובץ PDF",
+    "This option allows users to export the workbook to PDF and download it.": "אפשרות זו מאפשרת למשתמשים לייצא את החוברת לקובץ PDF ולהוריד אותו.",
+    "Enable Compile Workbook": "אפשר הכנסת חוברת",
+    "This feature allows users to select multiple workbooks and compile them into a single workbook": "תכונה זו מאפשרת למשתמשים לבחור מספר חוברות ולהכניס אותן לחוברת אחת"
 }

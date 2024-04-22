@@ -549,5 +549,21 @@
     "Set bookmark to a workbook": "Set bookmark to a workbook",
     "Unset bookmark from a workbook": "Unset bookmark from a workbook",
     "Fetch gallery": "Fetch gallery",
-    "Get info about remaining token": "Get info about remaining token"
+    "Get info about remaining token": "Get info about remaining token",
+    "Extension": "Extension",
+    "This extension is not compatible with the current version of AiNest.": "This extension is not compatible with the current version of AiNest.",
+    "Extension Version": "Extension Version",
+    "AiNest Version": "AiNest Version",
+    "Please select at least one workbook": "Please select at least one workbook",
+    "Title is required": "Title is required",
+    "Select workbooks below to compile": "Select workbooks below to compile",
+    "Enter title for the compiled workbook": "Enter title for the compiled workbook",
+    "Download as PDF": "Download as PDF",
+    "Open in a new tab": "Open in a new tab",
+    "Enable Print Workbook": "Enable Print Workbook",
+    "This option allows users to print the workbook by opening it in a new tab.": "This option allows users to print the workbook by opening it in a new tab.",
+    "Enable Workbook Export To PDF": "Enable Workbook Export To PDF",
+    "This option allows users to export the workbook to PDF and download it.": "This option allows users to export the workbook to PDF and download it.",
+    "Enable Compile Workbook": "Enable Compile Workbook",
+    "This feature allows users to select multiple workbooks and compile them into a single workbook": "This feature allows users to select multiple workbooks and compile them into a single workbook"
 }

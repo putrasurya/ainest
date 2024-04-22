@@ -70,6 +70,13 @@ class DetectUnlistedSentences extends Command
             }
         }
 
+        $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(base_path('extensions')));
+        foreach ($iterator as $file) {
+            if ($file->isFile() && $file->getExtension() === 'php') {
+                $files[] = $file->getPathname();
+            }
+        }
+
         foreach ($files as $file) {
             $content = file_get_contents($file);
 

@@ -557,5 +557,21 @@
     "Unset bookmark from a workbook": "Usuń zakładkę ze skoroszytu",
     "Fetch gallery": "Pobierz galerię",
     "Get info about remaining token": "Uzyskaj informacje o pozostałych tokenach",
-    "form-data, or text\/json or application\/json": "form-data, lub text\/json lub application\/json"
+    "form-data, or text\/json or application\/json": "form-data, lub text\/json lub application\/json",
+    "Extension": "Rozszerzenie",
+    "This extension is not compatible with the current version of AiNest.": "To rozszerzenie nie jest kompatybilne z obecną wersją AiNest.",
+    "Extension Version": "Wersja rozszerzenia",
+    "AiNest Version": "Wersja AiNest",
+    "Please select at least one workbook": "Proszę wybrać co najmniej jedną skoroszyt",
+    "Title is required": "Tytuł jest wymagany",
+    "Select workbooks below to compile": "Wybierz poniżej skoroszyty do skompilowania",
+    "Enter title for the compiled workbook": "Wprowadź tytuł dla skompilowanego skoroszytu",
+    "Download as PDF": "Pobierz jako PDF",
+    "Open in a new tab": "Otwórz w nowej karcie",
+    "Enable Print Workbook": "Włącz drukowanie skoroszytu",
+    "This option allows users to print the workbook by opening it in a new tab.": "Ta opcja umożliwia użytkownikom drukowanie skoroszytu, otwierając go w nowej karcie.",
+    "Enable Workbook Export To PDF": "Włącz eksportowanie skoroszytu do PDF",
+    "This option allows users to export the workbook to PDF and download it.": "Ta opcja umożliwia użytkownikom wyeksportowanie skoroszytu do PDF i pobranie go.",
+    "Enable Compile Workbook": "Włącz kompilowanie skoroszytu",
+    "This feature allows users to select multiple workbooks and compile them into a single workbook": "Ta funkcja pozwala użytkownikom wybrać wiele skoroszytów i skompilować je w jeden skoroszyt"
 }

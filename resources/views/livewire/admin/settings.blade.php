@@ -484,7 +484,7 @@
                         </x-slot:header>   
 
                         @foreach ($weblangs as $lang)
-                        <x-table-row cols='6'>
+                        <x-table-row>
                             <div class="px-2 col-span-2">{{ $lang->code }}</div>
                             <div class="px-2 col-span-3">{{ $lang->name }}</div>
                             <div class="px-2 col-span-1 text-right">

@@ -556,5 +556,21 @@
     "Set bookmark to a workbook": "Setel penanda ke buku kerja",
     "Unset bookmark from a workbook": "Hapus penanda dari buku kerja",
     "Fetch gallery": "Dapatkan galeri",
-    "Get info about remaining token": "Dapatkan info tentang token yang tersisa"
+    "Get info about remaining token": "Dapatkan info tentang token yang tersisa",
+    "Extension": "Ekstensi",
+    "This extension is not compatible with the current version of AiNest.": "Ekstensi ini tidak kompatibel dengan versi saat ini AiNest.",
+    "Extension Version": "Versi Ekstensi",
+    "AiNest Version": "Versi AiNest",
+    "Please select at least one workbook": "Harap pilih setidaknya satu buku kerja",
+    "Title is required": "Judul diperlukan",
+    "Select workbooks below to compile": "Pilih buku kerja di bawah untuk dikompilasi",
+    "Enter title for the compiled workbook": "Masukkan judul untuk buku kerja yang dikompilasi",
+    "Download as PDF": "Unduh sebagai PDF",
+    "Open in a new tab": "Buka dalam tab baru",
+    "Enable Print Workbook": "Aktifkan Cetak Buku Kerja",
+    "This option allows users to print the workbook by opening it in a new tab.": "Opsi ini memungkinkan pengguna mencetak buku kerja dengan membukanya di tab baru.",
+    "Enable Workbook Export To PDF": "Aktifkan Ekspor Buku Kerja Ke PDF",
+    "This option allows users to export the workbook to PDF and download it.": "Opsi ini memungkinkan pengguna mengekspor buku kerja ke PDF dan mengunduhnya.",
+    "Enable Compile Workbook": "Aktifkan Kompilasi Buku Kerja",
+    "This feature allows users to select multiple workbooks and compile them into a single workbook": "Fitur ini memungkinkan pengguna memilih beberapa buku kerja dan mengkompilasinya menjadi satu buku kerja"
 }

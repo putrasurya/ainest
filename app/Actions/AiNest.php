@@ -9,6 +9,7 @@ use App\Helpers\ExtensionReflection;
 use App\Helpers\Helper;
 use App\Helpers\WebConfig;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Controller;
 use App\Http\Middleware\HasAdminRole;
 use App\Http\Middleware\UserApiAccessHasCreatePermission;
 use App\Http\Middleware\UserApiAccessHasDeletePermission;
@@ -35,6 +36,7 @@ use App\Livewire\User\Profile;
 use App\Livewire\Workbook\Workbook;
 use Illuminate\Support\Facades\Route;
 use Livewire;
+use Livewire\Component;
 
 class AiNest
 {
@@ -67,8 +69,13 @@ class AiNest
         foreach ($active_extensions as $extension) {
             foreach (ExtensionReflection::GetExtensionClassWithAttribute($extension, ExtPage::class) as $page) {
                 if ($page['attribute']->route_level !== RouteLevelEnum::Public) continue;
-                Route::get("$prefix/e/{$page['attribute']->route_path}", $page['class'])->name('e.' . $page['attribute']->route_name);
-                Livewire::component($page['livewire_class'], $page['class']);
+                if (is_subclass_of($page['class'], Component::class)) {
+                    Route::get("$prefix/e/{$page['attribute']->route_path}", $page['class'])->name('e.' . $page['attribute']->route_name);
+                    Livewire::component($page['livewire_class'], $page['class']);
+                }
+                if (is_subclass_of($page['class'], Controller::class)) {
+                    Route::get("$prefix/e/{$page['attribute']->route_path}", $page['class'] . '@index')->name('e.' . $page['attribute']->route_name);
+                }
             }
         }
 
@@ -106,8 +113,13 @@ class AiNest
             foreach ($active_extensions as $extension) {
                 foreach (ExtensionReflection::GetExtensionClassWithAttribute($extension, ExtPage::class) as $page) {
                     if ($page['attribute']->route_level !== RouteLevelEnum::User) continue;
-                    Route::get("$prefix/e/{$page['attribute']->route_path}", $page['class'])->name('e.' . $page['attribute']->route_name);
-                    Livewire::component($page['livewire_class'], $page['class']);
+                    if (is_subclass_of($page['class'], Component::class)) {
+                        Route::get("$prefix/e/{$page['attribute']->route_path}", $page['class'])->name('e.' . $page['attribute']->route_name);
+                        Livewire::component($page['livewire_class'], $page['class']);
+                    }
+                    if (is_subclass_of($page['class'], Controller::class)) {
+                        Route::get("$prefix/e/{$page['attribute']->route_path}", $page['class'] . '@index')->name('e.' . $page['attribute']->route_name);
+                    }
                 }
             }
 
@@ -139,8 +151,13 @@ class AiNest
                 foreach ($active_extensions as $extension) {
                     foreach (ExtensionReflection::GetExtensionClassWithAttribute($extension, ExtPage::class) as $page) {
                         if ($page['attribute']->route_level !== RouteLevelEnum::Admin) continue;
-                        Route::get("$prefix/admin/e/{$page['attribute']->route_path}", $page['class'])->name('e.' . $page['attribute']->route_name);
-                        Livewire::component($page['livewire_class'], $page['class']);
+                        if (is_subclass_of($page['class'], Component::class)) {
+                            Route::get("$prefix/admin/e/{$page['attribute']->route_path}", $page['class'])->name('e.' . $page['attribute']->route_name);
+                            Livewire::component($page['livewire_class'], $page['class']);
+                        }
+                        if (is_subclass_of($page['class'], Controller::class)) {
+                            Route::get("$prefix/e/{$page['attribute']->route_path}", $page['class'] . '@index')->name('e.' . $page['attribute']->route_name);
+                        }
                     }
                 }
             });

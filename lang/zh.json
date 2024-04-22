@@ -558,5 +558,21 @@
     "Set bookmark to a workbook": "给工作簿设置书签",
     "Unset bookmark from a workbook": "取消工作簿的书签",
     "Fetch gallery": "获取画廊",
-    "Get info about remaining token": "获取剩余标记的信息"
+    "Get info about remaining token": "获取剩余标记的信息",
+    "Extension": "擴展",
+    "This extension is not compatible with the current version of AiNest.": "此擴展與當前版本的 AiNest 不兼容。",
+    "Extension Version": "擴展版本",
+    "AiNest Version": "AiNest 版本",
+    "Please select at least one workbook": "請至少選擇一個工作簿",
+    "Title is required": "標題是必需的",
+    "Select workbooks below to compile": "選擇以下要編譯的工作簿",
+    "Enter title for the compiled workbook": "輸入要編譯的工作簿的標題",
+    "Download as PDF": "下載為 PDF",
+    "Open in a new tab": "在新標籤頁中打開",
+    "Enable Print Workbook": "啟用列印工作簿",
+    "This option allows users to print the workbook by opening it in a new tab.": "此選項允許用戶通過在新標籤頁中打開來打印工作簿。",
+    "Enable Workbook Export To PDF": "啟用導出工作簿至 PDF",
+    "This option allows users to export the workbook to PDF and download it.": "此選項允許用戶將工作簿導出為 PDF 並下載。",
+    "Enable Compile Workbook": "啟用編譯工作簿",
+    "This feature allows users to select multiple workbooks and compile them into a single workbook": "此功能允許用戶選擇多個工作簿並將它們編譯成一個工作簿"
 }

@@ -557,5 +557,21 @@
     "Set bookmark to a workbook": "워크북에 북마크 설정",
     "Unset bookmark from a workbook": "워크북에서 북마크 설정 취소",
     "Fetch gallery": "갤러리 가져오기",
-    "Get info about remaining token": "남은 토큰에 대한 정보 얻기"
+    "Get info about remaining token": "남은 토큰에 대한 정보 얻기",
+    "Extension": "확장",
+    "This extension is not compatible with the current version of AiNest.": "이 확장은 현재 AiNest 버전과 호환되지 않습니다.",
+    "Extension Version": "확장 버전",
+    "AiNest Version": "AiNest 버전",
+    "Please select at least one workbook": "최소한 하나의 워크북을 선택하십시오",
+    "Title is required": "제목은 필수입니다",
+    "Select workbooks below to compile": "컴파일할 워크북을 아래에서 선택하십시오",
+    "Enter title for the compiled workbook": "컴파일된 워크북의 제목을 입력하십시오",
+    "Download as PDF": "PDF로 다운로드",
+    "Open in a new tab": "새 탭에서 열기",
+    "Enable Print Workbook": "인쇄 워크북 활성화",
+    "This option allows users to print the workbook by opening it in a new tab.": "이 옵션을 사용하면 사용자가 새 탭에서 열어서 워크북을 인쇄할 수 있습니다.",
+    "Enable Workbook Export To PDF": "PDF로 워크북 내보내기 활성화",
+    "This option allows users to export the workbook to PDF and download it.": "이 옵션을 사용하면 사용자가 워크북을 PDF로 내보내어 다운로드할 수 있습니다.",
+    "Enable Compile Workbook": "워크북 컴파일 활성화",
+    "This feature allows users to select multiple workbooks and compile them into a single workbook": "이 기능을 사용하면 사용자가 여러 워크북을 선택하고 이를 하나의 워크북으로 컴파일할 수 있습니다."
 }

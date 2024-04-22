@@ -556,5 +556,21 @@
     "Set bookmark to a workbook": "Mettre un signet dans un classeur",
     "Unset bookmark from a workbook": "Retirer un signet d'un classeur",
     "Fetch gallery": "Récupérer la galerie",
-    "Get info about remaining token": "Obtenir des informations sur le jeton restant"
+    "Get info about remaining token": "Obtenir des informations sur le jeton restant",
+    "Extension": "Extension",
+    "This extension is not compatible with the current version of AiNest.": "Cette extension n'est pas compatible avec la version actuelle de AiNest.",
+    "Extension Version": "Version de l'extension",
+    "AiNest Version": "Version de AiNest",
+    "Please select at least one workbook": "Veuillez sélectionner au moins un classeur",
+    "Title is required": "Le titre est requis",
+    "Select workbooks below to compile": "Sélectionnez les classeurs ci-dessous à compiler",
+    "Enter title for the compiled workbook": "Entrez le titre du classeur compilé",
+    "Download as PDF": "Télécharger au format PDF",
+    "Open in a new tab": "Ouvrir dans un nouvel onglet",
+    "Enable Print Workbook": "Activer l'impression du classeur",
+    "This option allows users to print the workbook by opening it in a new tab.": "Cette option permet aux utilisateurs d'imprimer le classeur en l'ouvrant dans un nouvel onglet.",
+    "Enable Workbook Export To PDF": "Activer l'exportation du classeur au format PDF",
+    "This option allows users to export the workbook to PDF and download it.": "Cette option permet aux utilisateurs d'exporter le classeur au format PDF et de le télécharger.",
+    "Enable Compile Workbook": "Activer la compilation du classeur",
+    "This feature allows users to select multiple workbooks and compile them into a single workbook": "Cette fonctionnalité permet aux utilisateurs de sélectionner plusieurs classeurs et de les compiler en un seul classeur"
 }

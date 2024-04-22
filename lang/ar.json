@@ -551,5 +551,21 @@
     "Set bookmark to a workbook": "تعيين علامة مرجعية لدفتر العمل",
     "Unset bookmark from a workbook": "إزالة علامة مرجعية من دفتر العمل",
     "Fetch gallery": "جلب المعرض",
-    "Get info about remaining token": "الحصول على معلومات حول الرمز المتبقي"
+    "Get info about remaining token": "الحصول على معلومات حول الرمز المتبقي",
+    "Extension": "تمديد",
+    "This extension is not compatible with the current version of AiNest.": "هذا التمديد غير متوافق مع الإصدار الحالي من AiNest.",
+    "Extension Version": "إصدار التمديد",
+    "AiNest Version": "إصدار AiNest",
+    "Please select at least one workbook": "يرجى تحديد على الأقل مصدر عمل واحد",
+    "Title is required": "العنوان مطلوب",
+    "Select workbooks below to compile": "حدد المصادر التي تود تجميعها أدناه",
+    "Enter title for the compiled workbook": "أدخل عنوانًا للمصدر المجمع",
+    "Download as PDF": "تنزيل كملف PDF",
+    "Open in a new tab": "فتح في علامة تبويب جديدة",
+    "Enable Print Workbook": "تمكين طباعة المصدر",
+    "This option allows users to print the workbook by opening it in a new tab.": "تتيح هذه الخيارات للمستخدمين طباعة المصدر عن طريق فتحه في علامة تبويب جديدة.",
+    "Enable Workbook Export To PDF": "تمكين تصدير المصدر إلى ملف PDF",
+    "This option allows users to export the workbook to PDF and download it.": "تتيح هذه الخيارات للمستخدمين تصدير المصدر إلى ملف PDF وتنزيله.",
+    "Enable Compile Workbook": "تمكين تجميع المصدر",
+    "This feature allows users to select multiple workbooks and compile them into a single workbook": "يتيح هذا الميزة للمستخدمين اختيار مصادر متعددة وتجميعها في مصدر واحد"
 }

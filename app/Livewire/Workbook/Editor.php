@@ -65,7 +65,7 @@ class Editor extends Component
     {
         [$class, $method] = explode('::', Crypt::decryptString($method));
         $instance = new $class();
-        $instance->$method($this->workbook);
+        $instance->$method($this, $this->workbook);
     }
 
     public function retrieve_button_tools()

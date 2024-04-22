@@ -24,6 +24,9 @@
     </x-mixed.page-title>
 
     <section class="mt-6">
+        @if (!Composer\Semver\Semver::satisfies(Helper::GetVersion(), $extension->ainest_version))
+        <x-box-red class="mb-5">{{ __('This extension is not compatible with the current version of AiNest.') }}</x-box-red>
+        @endif
         <p>{{ $extension->description }}</p>
     </section>
 </div>

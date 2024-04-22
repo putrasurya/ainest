@@ -138,6 +138,11 @@ class Settings extends Component
 
         $this->langs = Helper::get_available_languages();
         $this->weblangs = Weblang::all()->sortBy('name');
+
+        if ($this->weblangs->isEmpty()) {
+            $this->sync_languages();
+            $this->weblangs = Weblang::all()->sortBy('name');
+        }
     }
 
     public function save_theme(): void

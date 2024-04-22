@@ -49,6 +49,12 @@ class SideNavigation extends Component
         foreach ($active_extensions as $extension) {
             foreach (ExtensionReflection::GetExtensionClassWithAttribute($extension, ExtPage::class) as $page) {
                 list('attribute' => $attribute) = $page;
+                if ($attribute->hidden_page) {
+                    continue;
+                }
+                if (empty($attribute->link_label)) {
+                    $attribute->link_label = $attribute->id;
+                }
                 if (empty($attribute->link_group)) {
                     $this->extension_group_links[$attribute->route_level->value][] = get_object_vars($attribute);
                 } else {

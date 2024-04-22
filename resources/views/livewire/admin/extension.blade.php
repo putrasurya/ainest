@@ -24,7 +24,13 @@
                         </div>
                         <div class="px-2 col-span-4 truncate">{{ $extension->description }}</div>
                         <div class="px-2 col-span-1 text-right truncate">{{ $extension->ext_version }}</div>
-                        <div class="px-2 col-span-1 text-right truncate">{{ $extension->ainest_version }}</div>
+                        <div class="px-2 col-span-1 text-right truncate">
+                            @if (!Composer\Semver\Semver::satisfies($ainest_version, $extension->ainest_version))
+                            <span class="text-red-500">{{ $extension->ainest_version }}</span>
+                            @else
+                            {{ $extension->ainest_version }}
+                            @endif
+                        </div>
                     </x-table-row>
                 </a>
                 @endforeach

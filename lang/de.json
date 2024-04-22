@@ -558,5 +558,21 @@
     "Set bookmark to a workbook": "Ein Lesezeichen für ein Arbeitsbuch setzen",
     "Unset bookmark from a workbook": "Lesezeichen von einem Arbeitsbuch entfernen",
     "Fetch gallery": "Galerie abrufen",
-    "Get info about remaining token": "Informationen über verbleibende Tokens erhalten"
+    "Get info about remaining token": "Informationen über verbleibende Tokens erhalten",
+    "Extension": "Erweiterung",
+    "This extension is not compatible with the current version of AiNest.": "Diese Erweiterung ist nicht mit der aktuellen Version von AiNest kompatibel.",
+    "Extension Version": "Erweiterungsversion",
+    "AiNest Version": "AiNest Version",
+    "Please select at least one workbook": "Bitte wählen Sie mindestens eine Arbeitsmappe aus",
+    "Title is required": "Titel ist erforderlich",
+    "Select workbooks below to compile": "Wählen Sie unten die Arbeitsmappen aus, die kompiliert werden sollen",
+    "Enter title for the compiled workbook": "Geben Sie einen Titel für die kompilierte Arbeitsmappe ein",
+    "Download as PDF": "Als PDF herunterladen",
+    "Open in a new tab": "In einem neuen Tab öffnen",
+    "Enable Print Workbook": "Drucken der Arbeitsmappe aktivieren",
+    "This option allows users to print the workbook by opening it in a new tab.": "Diese Option ermöglicht es Benutzern, die Arbeitsmappe zu drucken, indem sie sie in einem neuen Tab öffnen.",
+    "Enable Workbook Export To PDF": "Export der Arbeitsmappe als PDF aktivieren",
+    "This option allows users to export the workbook to PDF and download it.": "Diese Option ermöglicht es Benutzern, die Arbeitsmappe als PDF zu exportieren und herunterzuladen.",
+    "Enable Compile Workbook": "Kompilieren der Arbeitsmappe aktivieren",
+    "This feature allows users to select multiple workbooks and compile them into a single workbook": "Diese Funktion ermöglicht es Benutzern, mehrere Arbeitsmappen auszuwählen und sie zu einer einzigen Arbeitsmappe zu kompilieren"
 }

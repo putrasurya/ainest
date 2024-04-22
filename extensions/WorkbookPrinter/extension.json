@@ -1,0 +1,6 @@
+{
+    "name": "Workbook Printer",
+    "description": "Print a workbook to pdf, or compile workbooks into a single pdf file.",
+    "ext_version": "1.0.0",
+    "ainest_version": "^1.1.4"
+}
