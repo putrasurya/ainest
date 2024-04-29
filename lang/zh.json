@@ -574,5 +574,8 @@
     "Enable Workbook Export To PDF": "啟用導出工作簿至 PDF",
     "This option allows users to export the workbook to PDF and download it.": "此選項允許用戶將工作簿導出為 PDF 並下載。",
     "Enable Compile Workbook": "啟用編譯工作簿",
-    "This feature allows users to select multiple workbooks and compile them into a single workbook": "此功能允許用戶選擇多個工作簿並將它們編譯成一個工作簿"
+    "This feature allows users to select multiple workbooks and compile them into a single workbook": "此功能允許用戶選擇多個工作簿並將它們編譯成一個工作簿",
+    "This extension requires no configuration.": "此扩展不需要配置。",
+    "Video Description": "视频描述",
+    "Embed a video URL to your AI description. (optional)": "将视频URL嵌入到您的AI描述中。（可选）"
 }

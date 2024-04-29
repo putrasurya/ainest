@@ -1,0 +1,6 @@
+{
+    "name": "Video Description",
+    "description": "Allow your user to embed videos from YouTube, Vimeo, or DailyMotion to their AI description.",
+    "ext_version": "1.0.0",
+    "ainest_version": "^1.1.4"
+}

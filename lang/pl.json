@@ -573,5 +573,8 @@
     "Enable Workbook Export To PDF": "Włącz eksportowanie skoroszytu do PDF",
     "This option allows users to export the workbook to PDF and download it.": "Ta opcja umożliwia użytkownikom wyeksportowanie skoroszytu do PDF i pobranie go.",
     "Enable Compile Workbook": "Włącz kompilowanie skoroszytu",
-    "This feature allows users to select multiple workbooks and compile them into a single workbook": "Ta funkcja pozwala użytkownikom wybrać wiele skoroszytów i skompilować je w jeden skoroszyt"
+    "This feature allows users to select multiple workbooks and compile them into a single workbook": "Ta funkcja pozwala użytkownikom wybrać wiele skoroszytów i skompilować je w jeden skoroszyt",
+    "This extension requires no configuration.": "To rozszerzenie nie wymaga konfiguracji.",
+    "Video Description": "Opis wideo",
+    "Embed a video URL to your AI description. (optional)": "Umieść adres URL wideo w opisie swojego AI. (opcjonalnie)"
 }

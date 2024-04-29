@@ -565,5 +565,8 @@
     "Enable Workbook Export To PDF": "Enable Workbook Export To PDF",
     "This option allows users to export the workbook to PDF and download it.": "This option allows users to export the workbook to PDF and download it.",
     "Enable Compile Workbook": "Enable Compile Workbook",
-    "This feature allows users to select multiple workbooks and compile them into a single workbook": "This feature allows users to select multiple workbooks and compile them into a single workbook"
+    "This feature allows users to select multiple workbooks and compile them into a single workbook": "This feature allows users to select multiple workbooks and compile them into a single workbook",
+    "This extension requires no configuration.": "This extension requires no configuration.",
+    "Video Description": "Video Description",
+    "Embed a video URL to your AI description. (optional)": "Embed a video URL to your AI description. (optional)"
 }

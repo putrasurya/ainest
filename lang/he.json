@@ -567,5 +567,8 @@
     "Enable Workbook Export To PDF": "אפשר ייצוא חוברת לקובץ PDF",
     "This option allows users to export the workbook to PDF and download it.": "אפשרות זו מאפשרת למשתמשים לייצא את החוברת לקובץ PDF ולהוריד אותו.",
     "Enable Compile Workbook": "אפשר הכנסת חוברת",
-    "This feature allows users to select multiple workbooks and compile them into a single workbook": "תכונה זו מאפשרת למשתמשים לבחור מספר חוברות ולהכניס אותן לחוברת אחת"
+    "This feature allows users to select multiple workbooks and compile them into a single workbook": "תכונה זו מאפשרת למשתמשים לבחור מספר חוברות ולהכניס אותן לחוברת אחת",
+    "This extension requires no configuration.": "הרחבה זו אינה דורשת תצורה.",
+    "Video Description": "תיאור וידיאו",
+    "Embed a video URL to your AI description. (optional)": "הטמע כתובת אתר של וידיאו בתיאור ה-AI שלך. (אופציונלי)"
 }

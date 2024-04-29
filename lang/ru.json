@@ -572,5 +572,8 @@
     "Enable Workbook Export To PDF": "Включить экспорт книги в PDF",
     "This option allows users to export the workbook to PDF and download it.": "Эта опция позволяет пользователям экспортировать книгу в PDF и скачать ее.",
     "Enable Compile Workbook": "Включить компиляцию книг",
-    "This feature allows users to select multiple workbooks and compile them into a single workbook": "Эта функция позволяет пользователям выбирать несколько книг и компилировать их в одну книгу"
+    "This feature allows users to select multiple workbooks and compile them into a single workbook": "Эта функция позволяет пользователям выбирать несколько книг и компилировать их в одну книгу",
+    "This extension requires no configuration.": "Это расширение не требует настройки.",
+    "Video Description": "Описание видео",
+    "Embed a video URL to your AI description. (optional)": "Вставьте URL-адрес видео в описание вашего AI (необязательно)"
 }

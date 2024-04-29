@@ -27,6 +27,10 @@
     </div>
 @else
     <div class="relative flex items-center group w-full">
+        @isset($heading)
+            {{ $heading }}
+        @endisset
+
         <div class="{{ $css_class }}">
             {{ $slot }}
         </div>

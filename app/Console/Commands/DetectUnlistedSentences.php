@@ -81,7 +81,9 @@ class DetectUnlistedSentences extends Command
             $content = file_get_contents($file);
 
             preg_match_all('/__\((\'|")(.*?)(\'|")\)/', $content, $matches);
+            $allSentences = array_merge($allSentences, $matches[2]);
 
+            preg_match_all('/\/\*__\(\*\/(\'|")(.*?)(\'|")\/\*\)\*\//', $content, $matches);
             $allSentences = array_merge($allSentences, $matches[2]);
         }
 

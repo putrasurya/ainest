@@ -572,5 +572,8 @@
     "Enable Workbook Export To PDF": "Aktifkan Ekspor Buku Kerja Ke PDF",
     "This option allows users to export the workbook to PDF and download it.": "Opsi ini memungkinkan pengguna mengekspor buku kerja ke PDF dan mengunduhnya.",
     "Enable Compile Workbook": "Aktifkan Kompilasi Buku Kerja",
-    "This feature allows users to select multiple workbooks and compile them into a single workbook": "Fitur ini memungkinkan pengguna memilih beberapa buku kerja dan mengkompilasinya menjadi satu buku kerja"
+    "This feature allows users to select multiple workbooks and compile them into a single workbook": "Fitur ini memungkinkan pengguna memilih beberapa buku kerja dan mengkompilasinya menjadi satu buku kerja",
+    "This extension requires no configuration.": "Ekstensi ini tidak memerlukan konfigurasi.",
+    "Video Description": "Deskripsi Video",
+    "Embed a video URL to your AI description. (optional)": "Tempel URL video ke deskripsi AI Anda. (opsional)"
 }

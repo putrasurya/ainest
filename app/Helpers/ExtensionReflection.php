@@ -102,23 +102,23 @@ class ExtensionReflection {
                 continue;
             }
             $filePath = $extensionPath . '/' . $entry;
-            if (is_file($filePath) && pathinfo($filePath, PATHINFO_EXTENSION) == 'php') {
-                require_once $filePath;
-                $classes = get_declared_classes();
-                foreach ($classes as $class) {
-                    $reflection = new \ReflectionClass($class);
-                    $attributes = $reflection->getAttributes($attribute);
-                    if (count($attributes) > 0) {
-                        $attribute_instance = $attributes[0]->newInstance();
-                        if (!$ignore_exclude && self::IdentifierOfAttributeIsExcluded($extension, $attribute_instance->id)) {
-                            continue;
-                        }
-                        $extensionClasses[$class] = [
-                            'class' => $class,
-                            'livewire_class' => str_replace('.-', '.', str_replace('\\', '.', Helper::CCDC($class))),
-                            'attribute' => $attribute_instance
-                        ];
+            if (is_file($filePath) 
+                && pathinfo($filePath, PATHINFO_EXTENSION) == 'php'
+                && !str_ends_with($filePath, '.blade.php')) {
+                require_once $extensionPath . '/' . $entry;
+                $class = "Extensions\\$extension\\" . str_replace('.php', '', $entry);
+                $reflection = new \ReflectionClass($class);
+                $attributes = $reflection->getAttributes($attribute);
+                if (count($attributes) > 0) {
+                    $attribute_instance = $attributes[0]->newInstance();
+                    if (!$ignore_exclude && self::IdentifierOfAttributeIsExcluded($extension, $attribute_instance->id)) {
+                        continue;
                     }
+                    $extensionClasses[$class] = [
+                        'class' => $class,
+                        'livewire_class' => str_replace('.-', '.', str_replace('\\', '.', Helper::CCDC($class))),
+                        'attribute' => $attribute_instance
+                    ];
                 }
             }
         }

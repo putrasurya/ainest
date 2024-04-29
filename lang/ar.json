@@ -567,5 +567,8 @@
     "Enable Workbook Export To PDF": "تمكين تصدير المصدر إلى ملف PDF",
     "This option allows users to export the workbook to PDF and download it.": "تتيح هذه الخيارات للمستخدمين تصدير المصدر إلى ملف PDF وتنزيله.",
     "Enable Compile Workbook": "تمكين تجميع المصدر",
-    "This feature allows users to select multiple workbooks and compile them into a single workbook": "يتيح هذا الميزة للمستخدمين اختيار مصادر متعددة وتجميعها في مصدر واحد"
+    "This feature allows users to select multiple workbooks and compile them into a single workbook": "يتيح هذا الميزة للمستخدمين اختيار مصادر متعددة وتجميعها في مصدر واحد",
+    "This extension requires no configuration.": "هذه الإضافة لا تتطلب أي تهيئة.",
+    "Video Description": "وصف الفيديو",
+    "Embed a video URL to your AI description. (optional)": "قم بتضمين رابط الفيديو في وصف الذكاء الاصطناعي الخاص بك. (اختياري)"
 }

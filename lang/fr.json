@@ -572,5 +572,8 @@
     "Enable Workbook Export To PDF": "Activer l'exportation du classeur au format PDF",
     "This option allows users to export the workbook to PDF and download it.": "Cette option permet aux utilisateurs d'exporter le classeur au format PDF et de le télécharger.",
     "Enable Compile Workbook": "Activer la compilation du classeur",
-    "This feature allows users to select multiple workbooks and compile them into a single workbook": "Cette fonctionnalité permet aux utilisateurs de sélectionner plusieurs classeurs et de les compiler en un seul classeur"
+    "This feature allows users to select multiple workbooks and compile them into a single workbook": "Cette fonctionnalité permet aux utilisateurs de sélectionner plusieurs classeurs et de les compiler en un seul classeur",
+    "This extension requires no configuration.": "Cette extension ne nécessite aucune configuration.",
+    "Video Description": "Description de la vidéo",
+    "Embed a video URL to your AI description. (optional)": "Intégrez une URL de vidéo à votre description d'IA. (facultatif)"
 }

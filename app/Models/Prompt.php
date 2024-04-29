@@ -27,6 +27,7 @@ class Prompt extends Model
     protected $fillable = [
         'title',
         'description',
+        'url_video_description',
         'prompt',
         'ai_type',
         'ai_agent_name',

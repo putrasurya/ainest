@@ -15,6 +15,28 @@
     </x-slot>
 
     <form wire:submit="save" class="py-7">
+
+        @foreach ($extension_forms[App\Enums\ExtPromptFormLocation::BeforeGeneralSection->value] as [$_title, $_description, $_form])
+        <div wire:key="{{ App\Enums\ExtPromptFormLocation::BeforeGeneralSection->value }}--{{ $_form }}">
+            <x-section>
+                <x-slot name="title">
+                    {{ __($_title) }}
+                </x-slot>
+
+                <x-slot name="description">
+                    {{ __($_description) }}
+                </x-slot>
+
+                <x-slot name="form">
+                    <div class="col-span-6">
+                        @include($_form)
+                    </div>
+                </x-slot>
+            </x-section>
+            <x-section-border />
+        </div>
+        @endforeach
+
         <x-section>
             <x-slot name="title">
                 {{ __('General') }}
@@ -40,6 +62,27 @@
 
         <x-section-border />
 
+        @foreach ($extension_forms[App\Enums\ExtPromptFormLocation::AfterGeneralSection->value] as [$_title, $_description, $_form])
+        <div wire:key="{{ App\Enums\ExtPromptFormLocation::AfterGeneralSection->value }}--{{ $_form }}">
+            <x-section>
+                <x-slot name="title">
+                    {{ __($_title) }}
+                </x-slot>
+
+                <x-slot name="description">
+                    {{ __($_description) }}
+                </x-slot>
+
+                <x-slot name="form">
+                    <div class="col-span-6">
+                        @include($_form)
+                    </div>
+                </x-slot>
+            </x-section>
+            <x-section-border />
+        </div>
+        @endforeach
+
         <x-mixed.prompt-ai-type-form :ai_type="$ai_type" :is_update="isset($is_update) && true === $is_update" />
 
         @if ($ai_type === \App\Enums\AiTypeEnum::Text || $ai_type === \App\Enums\AiTypeEnum::Image)
@@ -51,6 +94,27 @@
         @endif
 
         <x-section-border />
+
+        @foreach ($extension_forms[App\Enums\ExtPromptFormLocation::BeforeTagsSection->value] as [$_title, $_description, $_form])
+        <div wire:key="{{ App\Enums\ExtPromptFormLocation::BeforeTagsSection->value }}--{{ $_form }}">
+            <x-section>
+                <x-slot name="title">
+                    {{ __($_title) }}
+                </x-slot>
+
+                <x-slot name="description">
+                    {{ __($_description) }}
+                </x-slot>
+
+                <x-slot name="form">
+                    <div class="col-span-6">
+                        @include($_form)
+                    </div>
+                </x-slot>
+            </x-section>
+            <x-section-border />
+        </div>
+        @endforeach
 
         <x-section class="mt-7 sm:mt-0">
             <x-slot name="title">
@@ -71,6 +135,27 @@
         </x-section>
 
         <x-section-border />
+
+        @foreach ($extension_forms[App\Enums\ExtPromptFormLocation::AfterTagsSection->value] as [$_title, $_description, $_form])
+        <div wire:key="{{ App\Enums\ExtPromptFormLocation::AfterTagsSection->value }}--{{ $_form }}">
+            <x-section>
+                <x-slot name="title">
+                    {{ __($_title) }}
+                </x-slot>
+
+                <x-slot name="description">
+                    {{ __($_description) }}
+                </x-slot>
+
+                <x-slot name="form">
+                    <div class="col-span-6">
+                        @include($_form)
+                    </div>
+                </x-slot>
+            </x-section>
+            <x-section-border />
+        </div>
+        @endforeach
 
         <x-section class="mt-7 sm:mt-0">
             <x-slot name="title">

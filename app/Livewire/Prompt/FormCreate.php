@@ -5,56 +5,21 @@ namespace App\Livewire\Prompt;
 use App\Enums\AiTypeEnum;
 use App\Enums\WebConfigEnum;
 use App\Helpers\WebConfig;
-use App\Livewire\Forms\PromptEditorForm;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
-use Livewire\Attributes\Rule;
-use Livewire\Component;
-use Livewire\Attributes\Computed;
 
-class FormCreate extends Component
+class FormCreate extends FormPrompt
 {
-    public PromptEditorForm $form;
-    public string $title = 'Create AI';
-    public AiTypeEnum $ai_type = AiTypeEnum::Text;
-    public int $appx_prompt_token_size = 0;
+    public function mount()
+    {
+        $this->populate_extension_forms();
+        $this->title = __('Create AI');
+    }
 
     public function set_ai_type(string $ai_type)
     {
         $this->ai_type = AiTypeEnum::from($ai_type);
         $this->form->reset_fields();
-    }
-
-    public function add_input(): void
-    {
-        $this->form->add_input();
-    }
-
-    public function remove_input($index): void
-    {
-        $this->form->remove_input($index);
-    }
-
-    public function add_training(): void
-    {
-        $this->form->add_training();
-    }
-
-    public function remove_training($index): void
-    {
-        $this->form->remove_training($index);
-    }
-
-    public function validate_prompt_token_size(): void
-    {
-        $this->appx_prompt_token_size = $this->form->get_prompt_token_size();
-    }
-
-    #[Computed()]
-    public function is_using_gpt_vision(): bool
-    {
-        return str_contains(strtolower(WebConfig::String(WebConfigEnum::OpenAiModelText)), 'vision')
-            && $this->ai_type === AiTypeEnum::Text;
     }
 
     public function save(): void
@@ -65,7 +30,13 @@ class FormCreate extends Component
         }
 
         $this->form->ai_type = $this->ai_type;
-        $prompt = $this->form->store();
+
+        $validated = $this->validate_form();
+
+        $prompt = $this->form->store($validated);
+
+        $this->extension_forms_save($prompt->id, $this->extension_models);
+
         session()->flash('flash.bannerStyle', 'success');
         session()->flash('flash.banner', __('AI has been created and published successfully'));
         $this->redirect(route('prompt.update', ['id' => $prompt->id]), navigate: true);

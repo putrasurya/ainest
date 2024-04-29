@@ -574,5 +574,8 @@
     "Enable Workbook Export To PDF": "Export der Arbeitsmappe als PDF aktivieren",
     "This option allows users to export the workbook to PDF and download it.": "Diese Option ermöglicht es Benutzern, die Arbeitsmappe als PDF zu exportieren und herunterzuladen.",
     "Enable Compile Workbook": "Kompilieren der Arbeitsmappe aktivieren",
-    "This feature allows users to select multiple workbooks and compile them into a single workbook": "Diese Funktion ermöglicht es Benutzern, mehrere Arbeitsmappen auszuwählen und sie zu einer einzigen Arbeitsmappe zu kompilieren"
+    "This feature allows users to select multiple workbooks and compile them into a single workbook": "Diese Funktion ermöglicht es Benutzern, mehrere Arbeitsmappen auszuwählen und sie zu einer einzigen Arbeitsmappe zu kompilieren",
+    "This extension requires no configuration.": "Diese Erweiterung erfordert keine Konfiguration.",
+    "Video Description": "Videobeschreibung",
+    "Embed a video URL to your AI description. (optional)": "Fügen Sie eine Video-URL zu Ihrer KI-Beschreibung hinzu. (optional)"
 }

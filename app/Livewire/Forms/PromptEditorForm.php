@@ -10,82 +10,28 @@ use App\Models\Prompt;
 use App\Models\PromptMetrics;
 use App\Models\PromptTags;
 use App\Models\Tags;
-use App\Rules\NoReservedNames;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Rule;
+use App\Rules\NoReservedNames;
 use Livewire\Form;
 
 class PromptEditorForm extends Form
 {
     public ?Prompt $model;
 
-    #[Rule('required|max:100')]
     public string $title = '';
-
-    #[Rule('required|max:3000')]
     public string $description = '';
-
-    #[Rule('required|max:5000')]
     public string $prompt = '';
-
-    #[Rule('required|max:50')]
     public string $ai_agent_name = 'AI';
-
-    #[Rule([
-        'form.input_name' => 'array_unique',
-        'form.input_name.*' => ['required', 'alpha_dash', 'max:25', new NoReservedNames]
-    ], attribute: [
-        'form.input_name.*' => 'hook name'
-    ])]
     public array $input_name = [''];
-
-    #[Rule([
-        'form.input_label' => 'array_size_match:form.input_name',
-        'form.input_label.*' => 'required|max:80'
-    ], attribute: [
-        'form.input_label.*' => 'input label'
-    ])]
     public array $input_label = [''];
-
-    #[Rule([
-        'form.input_type' => 'array_size_match:form.input_name',
-        'form.input_type.*' => 'required|max:80'
-    ], message: [
-        'form.input_type.*' => 'Required'
-    ])]
     public array $input_type = [''];
-
-    #[Rule([
-        'form.input_options' => 'array_size_match:form.input_name',
-        'form.input_options.*' => 'max:80'
-    ], message: [
-        'form.input_options.*' => 'Required'
-    ])]
     public array $input_options = [''];
-
-    #[Rule([
-        'form.chat_training_set_roles.*' => 'required|alpha_dash|max:25'
-    ], attribute: [
-        'form.chat_training_set_roles.*' => 'Role'
-    ])]
     public array $chat_training_set_roles = ['system', 'user'];
-
-    #[Rule([
-        'form.chat_training_set_contents' => 'array_size_match:form.chat_training_set_roles',
-        'form.chat_training_set_contents.*' => 'required|max:500'
-    ], message: [
-        'form.chat_training_set_contents.*' => 'Required'
-    ])]
     public array $chat_training_set_contents = ['You are a helpful assistant.', 'I will ask anything about healthy food.'];
-
     public string $prompt_tags = '';
-
     public AiTypeEnum $ai_type = AiTypeEnum::Text;
-
-    #[Rule('sometimes')]
     public bool $is_private = false;
-
-    #[Rule('sometimes')]
     public bool $can_use_image = false;
 
     public function add_input(): void
@@ -137,10 +83,9 @@ class PromptEditorForm extends Form
         $this->chat_training_set_contents = ['You are a helpful assistant.'];
     }
 
-    public function store(): Prompt
+    public function store(array $prompt_values): Prompt
     {
-        $prompt = null;
-
+        $prompt = new Prompt;
 
         if ($this->ai_type === AiTypeEnum::Chat) {
             $this->prefilled_input_hooks();
@@ -148,14 +93,13 @@ class PromptEditorForm extends Form
             $this->prefilled_pre_conversations();
         }
 
-        $prompt_values = $this->validate();
-        $prompt_values['ai_type'] = $this->ai_type;
+        $prompt_values['form']['ai_type'] = $this->ai_type;
 
         $exception = DB::transaction(function () use (&$prompt, $prompt_values) {
             $prompt = auth()
                 ->user()
                 ->prompts()
-                ->create($prompt_values);
+                ->create($prompt_values['form']);
 
             PromptMetrics::create(['prompt_id' => $prompt->id]);
 
@@ -172,13 +116,12 @@ class PromptEditorForm extends Form
         return $prompt;
     }
 
-    public function update(): void
+    public function update(array $validated): void
     {
-        $validated = $this->validate();
         $model = $this->model;
 
         $exception = DB::transaction(function () use ($model, $validated) {
-            $model->update($validated);
+            $model->update($validated['form']);
             $tag_ids = [];
 
             foreach ($this->refine_tags() as $tagName) {
@@ -242,10 +185,59 @@ class PromptEditorForm extends Form
     public function get_prompt_token_size()
     {
         if ($this->ai_type === AiTypeEnum::Chat) {
-            $text = implode("\n", $this->chat_training_set_contents); 
+            $text = implode("\n", $this->chat_training_set_contents);
             return Helper::ApproximateTokenCount($text, WebConfig::String(WebConfigEnum::OpenAiModelChat));
         }
 
         return Helper::ApproximateTokenCount($this->prompt, WebConfig::String(WebConfigEnum::OpenAiModelText));
+    }
+
+    public function validation_rules()
+    {
+        $rules = [
+            'form.title' => 'required|max:100',
+            'form.description' => 'required|max:3000',
+            'form.ai_agent_name' => 'required|max:50',
+            'form.is_private' => 'sometimes',
+            'form.can_use_image' => 'sometimes',
+            'form.ai_type' => 'required',
+        ];
+
+        if ($this->ai_type === AiTypeEnum::Chat) {
+            $rules = array_merge($rules, [
+                'form.chat_training_set_roles.*' => 'required|alpha_dash|max:25',
+                'form.chat_training_set_contents' => 'array_size_match:form.chat_training_set_roles',
+                'form.chat_training_set_contents.*' => 'required|max:500',
+                'form.chat_training_set_contents' => ['nullable', 'array'],
+            ]);
+        }
+
+        if ($this->ai_type !== AiTypeEnum::Chat) {
+            $rules = array_merge($rules, [
+                'form.prompt' => 'required|max:5000',
+                'form.input_name' => 'array_unique',
+                'form.input_name.*' => ['required', 'alpha_dash', 'max:25', new NoReservedNames],
+                'form.input_label' => 'array_size_match:form.input_name',
+                'form.input_label.*' => 'required|max:80',
+                'form.input_type' => 'array_size_match:form.input_name',
+                'form.input_type.*' => 'required|max:80',
+                'form.input_options' => 'array_size_match:form.input_name',
+                'form.input_options.*' => 'max:80',
+            ]);
+        }
+
+        $messages = [
+            'form.input_type.*' => 'Required',
+            'form.input_options.*' => 'Required',
+            'form.chat_training_set_contents.*' => 'Required'
+        ];
+
+        $attributes = [
+            'form.input_name.*' => 'hook name',
+            'form.input_label.*' => 'input label',
+            'form.chat_training_set_roles.*' => 'Role'
+        ];
+
+        return [$rules, $messages, $attributes];
     }
 }
