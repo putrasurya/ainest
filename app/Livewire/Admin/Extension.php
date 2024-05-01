@@ -3,7 +3,7 @@
 namespace App\Livewire\Admin;
 
 use App\Enums\WebConfigEnum;
-use App\Helpers\ExtensionReflection;
+use App\Helpers\ExtensionHelper;
 use App\Helpers\Helper;
 use App\Helpers\WebConfig;
 use App\Models\TokenInvoice;
@@ -21,9 +21,9 @@ class Extension extends Component
     {
         $this->ainest_version = Helper::GetVersion();
 
-        foreach (ExtensionReflection::GetExtensionsClasses() as $dir) {
+        foreach (ExtensionHelper::GetExtensionsClasses() as $dir) {
             $this->extensions[$dir] = json_decode(file_get_contents(base_path("extensions/$dir/extension.json")));
-            $this->configs[$dir] = json_decode(file_get_contents(base_path("extensions/$dir/config.json")));
+            $this->configs[$dir] = ExtensionHelper::GetConfig($dir);
         }
     }
 

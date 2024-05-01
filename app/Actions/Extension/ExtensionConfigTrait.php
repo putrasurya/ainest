@@ -2,9 +2,12 @@
 
 namespace App\Actions\Extension;
 
+use App\Helpers\ExtensionHelper;
+use stdClass;
+
 trait ExtensionConfigTrait
 {
-    private array $config;
+    private stdClass $config;
 
     public function getExtensionName()
     {
@@ -16,12 +19,12 @@ trait ExtensionConfigTrait
     {
         if (isset($this->config))
             return;
-        $this->config = json_decode(file_get_contents(base_path("extensions/{$this->getExtensionName()}/config.json")), true) ?? [];
+        $this->config = ExtensionHelper::GetConfig($this->getExtensionName());
     }
 
     public function saveConfig()
     {
-        file_put_contents(base_path("extensions/{$this->getExtensionName()}/config.json"), json_encode($this->config, JSON_PRETTY_PRINT));
+        ExtensionHelper::SaveConfig($this->getExtensionName(), $this->config);
     }
 
     public function getConfig(string $key, $default = null)
@@ -43,17 +46,10 @@ trait ExtensionConfigTrait
         return isset($this->config[$key]);
     }
 
-    public function forgetConfig(string $key)
-    {
-        $this->loadConfig();
-        unset($this->config[$key]);
-        $this->saveConfig();
-    }
-
     public function excludeIdentifierHas(string $identifier): bool
     {
         $this->loadConfig();
-        return isset($this->config['exclude_identifiers']) && in_array($identifier, $this->config['exclude_identifiers']);
+        return isset($this->config->exclude_identifiers) && in_array($identifier, $this->config->exclude_identifiers);
     }
 
     public function excludeIdentifierHasNot(string $identifier): bool
@@ -64,26 +60,26 @@ trait ExtensionConfigTrait
     public function excludeIdentifierSet(string $identifier)
     {
         $this->loadConfig();
-        if (!isset($this->config['exclude_identifiers'])) {
-            $this->config['exclude_identifiers'] = [];
+        if (!isset($this->config->exclude_identifiers)) {
+            $this->config->exclude_identifiers = [];
         }
 
-        if (in_array($identifier, $this->config['exclude_identifiers'])) {
+        if (in_array($identifier, $this->config->exclude_identifiers)) {
             return; // Identifier already exists, no need to add it again
         }
 
-        $this->config['exclude_identifiers'][] = $identifier;
+        $this->config->exclude_identifiers[] = $identifier;
         $this->saveConfig();
     }
 
     public function excludeIdentifierUnset(string $identifier)
     {
         $this->loadConfig();
-        if (!isset($this->config['exclude_identifiers'])) {
+        if (!isset($this->config->exclude_identifiers)) {
             return;
         }
 
-        $this->config['exclude_identifiers'] = array_values(array_filter($this->config['exclude_identifiers'], function ($value) use ($identifier) {
+        $this->config->exclude_identifiers = array_values(array_filter($this->config->exclude_identifiers, function ($value) use ($identifier) {
             return $value !== $identifier;
         }));
 

@@ -6,7 +6,7 @@ use App\Attributes\ExtPromptForm;
 use App\Enums\AiTypeEnum;
 use App\Enums\ExtPromptFormLocation;
 use App\Enums\WebConfigEnum;
-use App\Helpers\ExtensionReflection;
+use App\Helpers\ExtensionHelper;
 use App\Helpers\WebConfig;
 use App\Livewire\Forms\PromptEditorForm;
 use Livewire\Attributes\Computed;
@@ -84,10 +84,10 @@ class FormPrompt extends Component
 
     public function populate_extension_forms()
     {
-        $active_extensions = ExtensionReflection::GetActiveExtensionsClasses();
+        $active_extensions = ExtensionHelper::GetActiveExtensionsClasses();
 
         foreach ($active_extensions as $extension) {
-            foreach (ExtensionReflection::GetExtensionClassWithAttribute($extension, ExtPromptForm::class) as $extform) {
+            foreach (ExtensionHelper::GetExtensionClassWithAttribute($extension, ExtPromptForm::class) as $extform) {
                 $attribute = $extform['attribute'];
                 $extformclass = new $extform['class'];
 

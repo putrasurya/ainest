@@ -3,7 +3,7 @@
 namespace App\Providers;
 
 use App\Attributes\ExtComponent;
-use App\Helpers\ExtensionReflection;
+use App\Helpers\ExtensionHelper;
 use App\Models\PromptDiscussion;
 use App\Models\Webconfigs;
 use App\Observers\PromptDiscussionObserver;
@@ -40,8 +40,8 @@ class AppServiceProvider extends ServiceProvider
 
     private function loadExtensionComponents()
     {
-        foreach (ExtensionReflection::GetActiveExtensionsClasses() as $extension) {
-            foreach (ExtensionReflection::GetExtensionClassWithAttribute($extension, ExtComponent::class, true) as $class) {
+        foreach (ExtensionHelper::GetActiveExtensionsClasses() as $extension) {
+            foreach (ExtensionHelper::GetExtensionClassWithAttribute($extension, ExtComponent::class, true) as $class) {
                 Livewire::component($class['livewire_class'], $class['class']);
             }
         }

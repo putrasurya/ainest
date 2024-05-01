@@ -4,12 +4,12 @@ namespace App\Helpers;
 
 use Composer\Semver\Semver;
 use Illuminate\Support\Facades\Crypt;
+use stdClass;
 
-class ExtensionReflection {
+class ExtensionHelper {
 
     public static function GetExtensionsClasses(): array
     {
-        // scan extensions directory and check if the config.json file exists
         $extensions = [];
         $directory = dir(base_path('extensions'));
         while (false !== ($entry = $directory->read())) {
@@ -18,10 +18,7 @@ class ExtensionReflection {
             }
             $extensionPath = base_path('extensions/' . $entry);
             if (is_dir($extensionPath)) {
-                $configPath = $extensionPath . '/config.json';
-                if (file_exists($configPath)) {
-                    $extensions[] = $entry;
-                }
+                $extensions[] = $entry;
             }
         }
 
@@ -30,8 +27,6 @@ class ExtensionReflection {
 
     public static function GetActiveExtensionsClasses(): array
     {
-        // scan extensions directory and check if the config.json file exists
-        // and have property "enabled" set to true
         $extensions = [];
         $directory = dir(base_path('extensions'));
         while (false !== ($entry = $directory->read())) {
@@ -40,12 +35,11 @@ class ExtensionReflection {
             }
             $extensionPath = base_path('extensions/' . $entry);
             if (is_dir($extensionPath)) {
-                $configPath = $extensionPath . '/config.json';
                 $infoPath = $extensionPath . '/extension.json';
-                if (file_exists($configPath) && file_exists($infoPath)) {
-                    $config = json_decode(file_get_contents($configPath), true);
+                if (file_exists($infoPath)) {
+                    $config = self::GetConfig($entry);
                     $info = json_decode(file_get_contents($infoPath), true);
-                    if (true === $config['enabled'] && true === Semver::satisfies(Helper::GetVersion(), $info['ainest_version'])) {
+                    if (true === $config->enabled && true === Semver::satisfies(Helper::GetVersion(), $info['ainest_version'])) {
                         $extensions[] = $entry;
                     }
                 }
@@ -128,12 +122,86 @@ class ExtensionReflection {
 
     public static function IdentifierOfAttributeIsExcluded(string $extension, string $identifier): bool
     {
+        $config = self::GetConfig($extension);
+        return in_array($identifier, $config->exclude_identifiers ?? []);
+    }
+
+    public static function GetConfig(string $extension): stdClass
+    {
+        if (false === self::HasSafeConfig($extension)) {
+            self::CreateSafeConfig($extension);
+        }
+        
+        self::CompareConfigVersionAndUpgradeIfPossible($extension);
+
+        return json_decode(
+            json_encode(self::GetExtensionSafeConfig($extension)),
+            false
+        );
+    }
+
+    public static function SaveConfig(string $extension, $config): void
+    {
+        $safeConfigPath = base_path('extensions_config/' . $extension . '.json');
+        file_put_contents($safeConfigPath, json_encode($config, JSON_PRETTY_PRINT));
+    }
+
+    private static function GetExtensionFreshConfig(string $extension): array
+    {
         $extensionPath = base_path('extensions/' . $extension);
         $configPath = $extensionPath . '/config.json';
         if (file_exists($configPath)) {
-            $config = json_decode(file_get_contents($configPath), true);
-            return in_array($identifier, $config['exclude_identifiers'] ?? []);
+            return json_decode(file_get_contents($configPath), true);
         }
-        return true;
+        return [];
+    }
+
+    public static function GetExtensionVersion(string $extension): string
+    {
+        $extensionPath = base_path('extensions/' . $extension);
+        $infoPath = $extensionPath . '/extension.json';
+        if (file_exists($infoPath)) {
+            $info = json_decode(file_get_contents($infoPath), true);
+            return $info['ext_version'];
+        }
+        return '';
+    }
+
+    private static function HasSafeConfig(string $extension): bool
+    {
+        $safeConfigPath = base_path('extensions_config/' . $extension . '.json');
+        return file_exists($safeConfigPath);
+    }
+
+    private static function GetExtensionSafeConfig(string $extension): array
+    {
+        $safeConfigPath = base_path('extensions_config/' . $extension . '.json');
+        if (file_exists($safeConfigPath)) {
+            return json_decode(file_get_contents($safeConfigPath), true);
+        }
+        return [];
+    }
+
+    private static function CreateSafeConfig(string $extension): void
+    {
+        $freshConfig = self::GetExtensionFreshConfig($extension);
+        $freshConfig['__from_version'] = self::GetExtensionVersion($extension);
+
+        $safeConfigPath = base_path('extensions_config/' . $extension . '.json');
+        file_put_contents($safeConfigPath, json_encode($freshConfig, JSON_PRETTY_PRINT));
+    }
+
+    private static function CompareConfigVersionAndUpgradeIfPossible(string $extension): void
+    {
+        $safeConfig = self::GetExtensionSafeConfig($extension);
+        $freshConfig = self::GetExtensionFreshConfig($extension);
+        $freshConfigVersion = self::GetExtensionVersion($extension);
+
+        if ($safeConfig['__from_version'] !== $freshConfigVersion) {
+            $safeConfig['__from_version'] = $freshConfigVersion;
+            $safeConfig = Helper::AppendObjectBToObjectARecursivelyOnlyIfNotExists($safeConfig, $freshConfig);
+            $safeConfigPath = base_path('extensions_config/' . $extension . '.json');
+            file_put_contents($safeConfigPath, json_encode($safeConfig, JSON_PRETTY_PRINT));
+        }
     }
 }

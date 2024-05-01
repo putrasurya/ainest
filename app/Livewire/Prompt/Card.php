@@ -3,7 +3,7 @@
 namespace App\Livewire\Prompt;
 
 use App\Attributes\ExtPromptCard;
-use App\Helpers\ExtensionReflection;
+use App\Helpers\ExtensionHelper;
 use App\Models\Prompt;
 use Livewire;
 use Livewire\Component;
@@ -45,10 +45,10 @@ class Card extends Component
 
     private function load_extension_components()
     {
-        $active_extension = ExtensionReflection::GetActiveExtensionsClasses();
+        $active_extension = ExtensionHelper::GetActiveExtensionsClasses();
 
         foreach ($active_extension as $extension) {
-            foreach (ExtensionReflection::GetExtensionClassWithAttribute($extension, ExtPromptCard::class) as $class) {
+            foreach (ExtensionHelper::GetExtensionClassWithAttribute($extension, ExtPromptCard::class) as $class) {
                 Livewire::component($class['livewire_class'], $class['class']);
                 $this->render_extension_components[] = $class['livewire_class'];
             }

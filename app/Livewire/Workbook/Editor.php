@@ -3,7 +3,7 @@
 namespace App\Livewire\Workbook;
 
 use App\Attributes\ExtWorkbookTool;
-use App\Helpers\ExtensionReflection;
+use App\Helpers\ExtensionHelper;
 use App\Livewire\Forms\WorkbookForm;
 use App\Models;
 use Illuminate\Support\Facades\Crypt;
@@ -72,10 +72,10 @@ class Editor extends Component
     {
         $this->ext_buttons = [];
 
-        $classes = ExtensionReflection::GetActiveExtensionsClasses();
+        $classes = ExtensionHelper::GetActiveExtensionsClasses();
 
         foreach ($classes as $class) {
-            $methods = ExtensionReflection::GetExtensionMethodWithAttribute($class, ExtWorkbookTool::class);
+            $methods = ExtensionHelper::GetExtensionMethodWithAttribute($class, ExtWorkbookTool::class);
             foreach ($methods as $method) {
                 $this->ext_buttons[$method['nscrypted']] = $method['attribute']->label;
             }

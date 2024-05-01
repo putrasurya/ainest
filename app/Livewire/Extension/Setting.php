@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Extension;
 
+use App\Helpers\ExtensionHelper;
 use Artisan;
 
 class Setting extends \Livewire\Component
@@ -14,16 +15,16 @@ class Setting extends \Livewire\Component
 
     public function mount()
     {
-        // get extension.json and config.json 
+        // get extension.json and config 
         $this->extension = json_decode(file_get_contents(base_path("extensions/$this->ns/extension.json")));
-        $this->config = json_decode(file_get_contents(base_path("extensions/$this->ns/config.json")));
+        $this->config = ExtensionHelper::GetConfig($this->ns);
         $this->enabled = $this->config->enabled ?? false;
     }
 
     public function update_enabled()
     {
         $this->config->enabled = $this->enabled;
-        file_put_contents(base_path("extensions/$this->ns/config.json"), json_encode($this->config, JSON_PRETTY_PRINT));
+        ExtensionHelper::SaveConfig($this->ns, $this->config);
         Artisan::call('route:clear');
     }
 

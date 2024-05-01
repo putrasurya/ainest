@@ -5,7 +5,7 @@ namespace App\Actions;
 use App\Attributes\ExtPage;
 use App\Enums\RouteLevelEnum;
 use App\Enums\WebConfigEnum;
-use App\Helpers\ExtensionReflection;
+use App\Helpers\ExtensionHelper;
 use App\Helpers\Helper;
 use App\Helpers\WebConfig;
 use App\Http\Controllers\Auth\LoginController;
@@ -47,8 +47,8 @@ class AiNest
         $prefix = WebConfig::String(WebConfigEnum::AppPrefix);
         $landing_page_is_login_page = WebConfig::Boolean(WebConfigEnum::AppLandingPageIsLoginPage);
         $landing_page_custom_path = WebConfig::String(WebConfigEnum::AppLandingPageCustomFilePath);
-        $all_extensions = ExtensionReflection::GetExtensionsClasses();
-        $active_extensions = ExtensionReflection::GetActiveExtensionsClasses();
+        $all_extensions = ExtensionHelper::GetExtensionsClasses();
+        $active_extensions = ExtensionHelper::GetActiveExtensionsClasses();
 
         if ($prefix !== '') $prefix = "/$prefix";
 
@@ -67,7 +67,7 @@ class AiNest
          * Routes setup for the extensions that is Public level
          */
         foreach ($active_extensions as $extension) {
-            foreach (ExtensionReflection::GetExtensionClassWithAttribute($extension, ExtPage::class) as $page) {
+            foreach (ExtensionHelper::GetExtensionClassWithAttribute($extension, ExtPage::class) as $page) {
                 if ($page['attribute']->route_level !== RouteLevelEnum::Public) continue;
                 if (is_subclass_of($page['class'], Component::class)) {
                     Route::get("$prefix/e/{$page['attribute']->route_path}", $page['class'])->name('e.' . $page['attribute']->route_name);
@@ -111,7 +111,7 @@ class AiNest
              * Routes setup for the extensions that is User level
              */
             foreach ($active_extensions as $extension) {
-                foreach (ExtensionReflection::GetExtensionClassWithAttribute($extension, ExtPage::class) as $page) {
+                foreach (ExtensionHelper::GetExtensionClassWithAttribute($extension, ExtPage::class) as $page) {
                     if ($page['attribute']->route_level !== RouteLevelEnum::User) continue;
                     if (is_subclass_of($page['class'], Component::class)) {
                         Route::get("$prefix/e/{$page['attribute']->route_path}", $page['class'])->name('e.' . $page['attribute']->route_name);
@@ -149,7 +149,7 @@ class AiNest
                  * Routes setup for the extensions that is Admin level
                  */
                 foreach ($active_extensions as $extension) {
-                    foreach (ExtensionReflection::GetExtensionClassWithAttribute($extension, ExtPage::class) as $page) {
+                    foreach (ExtensionHelper::GetExtensionClassWithAttribute($extension, ExtPage::class) as $page) {
                         if ($page['attribute']->route_level !== RouteLevelEnum::Admin) continue;
                         if (is_subclass_of($page['class'], Component::class)) {
                             Route::get("$prefix/admin/e/{$page['attribute']->route_path}", $page['class'])->name('e.' . $page['attribute']->route_name);

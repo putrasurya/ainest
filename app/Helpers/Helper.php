@@ -303,4 +303,18 @@ class Helper
         // converting camelCase to dash-case
         return strtolower(preg_replace('/(?<!^)[A-Z]/', '-$0', $name));
     }
+
+    public static function AppendObjectBToObjectARecursivelyOnlyIfNotExists($a, $b)
+    {
+        foreach ($b as $key => $value) {
+            if (is_array($value) && is_string($key)) {
+                $a[$key] = self::AppendObjectBToObjectARecursivelyOnlyIfNotExists($a[$key], $value);
+            } else {
+                if (is_string($key) && !isset($a[$key])) {
+                    $a[$key] = $value;
+                }
+            }
+        }
+        return $a;
+    }
 }

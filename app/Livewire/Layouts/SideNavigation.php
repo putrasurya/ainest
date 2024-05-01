@@ -3,7 +3,7 @@
 namespace App\Livewire\Layouts;
 
 use App\Attributes\ExtPage;
-use App\Helpers\ExtensionReflection;
+use App\Helpers\ExtensionHelper;
 use App\Models\UserState;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -45,9 +45,9 @@ class SideNavigation extends Component
 
     private function populate_extension_links()
     {
-        $active_extensions = ExtensionReflection::GetActiveExtensionsClasses();
+        $active_extensions = ExtensionHelper::GetActiveExtensionsClasses();
         foreach ($active_extensions as $extension) {
-            foreach (ExtensionReflection::GetExtensionClassWithAttribute($extension, ExtPage::class) as $page) {
+            foreach (ExtensionHelper::GetExtensionClassWithAttribute($extension, ExtPage::class) as $page) {
                 list('attribute' => $attribute) = $page;
                 if ($attribute->hidden_page) {
                     continue;
