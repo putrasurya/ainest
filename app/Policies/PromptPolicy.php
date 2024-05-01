@@ -2,6 +2,8 @@
 
 namespace App\Policies;
 
+use App\Enums\WebConfigEnum;
+use App\Helpers\WebConfig;
 use App\Models\Prompt;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
@@ -32,6 +34,9 @@ class PromptPolicy
 
     public function delete(User $user, Prompt $prompt): bool
     {
+        if (WebConfig::Boolean(WebConfigEnum::AllowAiDeletion)) {
+            return $prompt->author()->is($user);
+        }
         return false;
     }
 

@@ -13,6 +13,7 @@ class FormUpdate extends FormPrompt
 
     public bool $is_saved = false;
     public bool $is_update = true;
+    public bool $is_deleted = false;
 
     public function mount($id): void
     {
@@ -24,7 +25,7 @@ class FormUpdate extends FormPrompt
 
     public function setPrompt($id): void
     {
-        $this->prompt = Prompt::find($id);
+        $this->prompt = Prompt::findOrFail($id);
         $this->form->setPrompt($this->prompt);
         $this->ai_type = $this->prompt->ai_type;
         $this->validate_prompt_token_size();
@@ -37,6 +38,13 @@ class FormUpdate extends FormPrompt
         $this->extension_forms_save($this->id, $this->extension_models);
         $this->form->update($validated);
         $this->is_saved = true;
+    }
+
+    public function deactivate(): void
+    {
+        $this->authorize('delete', $this->prompt);
+        $this->prompt->delete();
+        $this->is_deleted = true;
     }
 
     #[Layout('layouts.app')]

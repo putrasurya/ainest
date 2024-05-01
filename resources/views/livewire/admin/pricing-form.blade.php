@@ -117,6 +117,7 @@
     </form>
 
     @if ($is_updating)
+    <div>
         <x-section-border />
 
         <x-section class="mt-8 sm:mt-0">
@@ -129,5 +130,6 @@
                 </div>
             </x-slot:plain>
         </x-section>
+    </div>
     @endif
 </div>

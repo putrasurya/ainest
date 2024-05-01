@@ -572,6 +572,21 @@
                         <x-input-error for="api_access" />
                     </div>
                 </div>
+                <hr class="border-main-300 dark:border-main-800">
+                <div class="col-span-6 grid grid-cols-2 gap-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        <span>{{ __("If you enable users to delete their AI, it will be a soft delete. All data associated with the AI, such as prompts, result history, and discussions, will remain in the database") }}</span>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <div class="flex flex-col gap-3">
+                            <label for="allow_ai_deletion" class="flex gap-2.5 items-center">
+                                <input type="checkbox" value="0" name="allow_ai_deletion" wire:model="allow_ai_deletion" />
+                                <span>{{ __('Permit users to remove their AI') }}</span>
+                            </label>
+                        </div>
+                        <x-input-error for="allow_ai_deletion" />
+                    </div>
+                </div>
             </x-slot:form>
             <x-slot:actions>
                 @if ($saved_states['other_settings'])
@@ -617,7 +632,7 @@
                 <div class="col-span-6 grid grid-cols-2 gap-5">
                     <div class="col-span-2 sm:col-span-1">
                         <span class="block">{{ __('Use this button to clear config cache') }}</span>
-                        <code class='text-xs py-1 px-2 rounded bg-main-100 dark:bg-main-950'>» php artisan config:clear</code>
+                        <code class='text-xs py-1 px-2 rounded bg-main-100 dark:bg-main-950'>» php artisan config:cache</code>
                     </div>
                     <div class="col-span-2 sm:col-span-1">
                         <div class="flex w-full gap-3 items-center">

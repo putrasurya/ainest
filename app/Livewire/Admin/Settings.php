@@ -69,6 +69,7 @@ class Settings extends Component
     public string $new_user_initial_token;
     public bool $only_admin_can_create_ai;
     public string $api_access;
+    public bool $allow_ai_deletion;
 
     public bool $login_with_facebook;
     public bool $login_with_google;
@@ -127,6 +128,7 @@ class Settings extends Component
         $this->new_user_initial_token = WebConfig::String(WebConfigEnum::NewUserInitialToken);
         $this->only_admin_can_create_ai = WebConfig::Boolean(WebConfigEnum::OnlyAdminCanCreateAi);
         $this->api_access = WebConfig::String(WebConfigEnum::ApiAccess);
+        $this->allow_ai_deletion = WebConfig::String(WebConfigEnum::AllowAiDeletion);
 
         $this->login_with_google = WebConfig::Boolean(WebConfigEnum::OAuthGoogle);
         $this->login_with_facebook = WebConfig::Boolean(WebConfigEnum::OAuthFacebook);
@@ -280,6 +282,7 @@ class Settings extends Component
         WebConfig::UpdateConfig(WebConfigEnum::NewUserInitialToken, $this->new_user_initial_token);
         WebConfig::UpdateConfig(WebConfigEnum::OnlyAdminCanCreateAi, $this->only_admin_can_create_ai);
         WebConfig::UpdateConfig(WebConfigEnum::ApiAccess, $this->api_access);
+        WebConfig::UpdateConfig(WebConfigEnum::AllowAiDeletion, $this->allow_ai_deletion);
 
         $this->saved_states['other_settings'] = true;
     }
@@ -426,7 +429,7 @@ class Settings extends Component
     public function artisan_config_clear(): void
     {
         if (Helper::IsSettingsLocked()) return;
-        Artisan::call('config:clear');
+        Artisan::call('config:cache');
     }
 
     public function artisan_route_clear(): void

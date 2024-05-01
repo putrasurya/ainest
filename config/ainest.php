@@ -48,7 +48,8 @@ return [
     'other' => [
         'new_user_initial_token' => env('AINEST_OTHER_NEW_USER_INITIAL_TOKEN', 10000),
         'only_admin_can_create_ai' => env('AINEST_OTHER_ONLY_ADMIN_CAN_CREATE_AI', false),
-        'api_access' => env('AINEST_OTHER_API_ACCESS', 0)
+        'api_access' => env('AINEST_OTHER_API_ACCESS', 0),
+        'allow_ai_deletion' => env('AINEST_OTHER_ALLOW_AI_DELETION', true)
     ],
 
     'oauth' => [

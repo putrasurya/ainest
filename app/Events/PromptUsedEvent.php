@@ -18,7 +18,7 @@ class PromptUsedEvent
 
     public function __construct($result)
     {
-        $prompt = Prompt::find($result->prompt_id);
+        $prompt = Prompt::findOrFail($result->prompt_id);
 
         if ($result instanceof PromptResult && $prompt->ai_type !== AiTypeEnum::Chat) {
             $this->prompt_id = $result->prompt_id;

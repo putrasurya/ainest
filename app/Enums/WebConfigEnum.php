@@ -69,6 +69,8 @@ enum WebConfigEnum {
     case OnlyAdminCanCreateAi;
     #[ConfigRetrieval(path: 'ainest.other.api_access')]
     case ApiAccess; // 0: off, 1: on, 2: on only for admin user
+    #[ConfigRetrieval(path: 'ainest.other.allow_ai_deletion')]
+    case AllowAiDeletion;
 
     #[ConfigRetrieval(path: 'ainest.oauth.facebook')]
     case OAuthFacebook;
