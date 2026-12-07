@@ -1,66 +1,116 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AINest — The AI Generator for Everyone
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+AINest is a self-hosted SaaS platform where anyone can **build, share and use custom AI tools** without writing code. A user turns a prompt into a reusable "AI" with its own input form; other users discover it, run it, discuss it and save the results. The platform owner monetizes usage through a token-based billing system.
 
-## About Laravel
+I built AINest solo and sold it as a commercial product on CodeCanyon (v1.0 released December 2023, followed by four updates through v1.1.4 in 2024) before withdrawing it from the marketplace. It is published here as a portfolio project.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+> 📸 _Screenshots / demo video: coming soon_
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Features
 
-## Learning Laravel
+### For users
+- **No-code AI builder.** Create an AI from a prompt template with dynamic input fields (name, label, type, options). Three AI types:
+  - **Text**: fill-in-the-form generators (e.g. "product description writer").
+  - **Chat**: conversational assistants with a configurable system prompt and few-shot training messages.
+  - **Image**: image generation with selectable sizes.
+- **Image input** on prompts that support it.
+- **Explore & discover.** Browse public AIs, filter by tags, save favorite tags, mark favorites.
+- **Results history.** Every run is stored; results can be flagged, saved to a **Workbook** (rich-text editor built on Tiptap) or to a personal **Gallery**.
+- **Community.** User profiles, follow/followers, threaded discussions with likes on each AI.
+- **Private AIs.** Keep an AI to yourself or publish it.
+- **Personal REST API** (Laravel Sanctum) with read / create / update permissions per token, plus an in-app API reference page.
+- Light/dark mode and multi-language UI with per-user language preference.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### For the platform owner (admin)
+- **Token economy.** New users receive starter tokens; usage is metered per request (text tokens counted with `tiktoken`, images priced per size).
+- **Payments with Stripe.** Admin-defined token packages, checkout, invoices and gift tokens. Payment providers sit behind a `PaymentInterface`, so new gateways can be added.
+- **Dashboard & income reports** with ECharts.
+- **Settings UI** for OpenAI models, branding (logos, colors, landing page), API access policy and more, with an optional settings lock and demo mode.
+- **Web installer** for first-time setup and an **in-app updater**.
+- **Extension (plugin) system.** Extensions live in `extensions/`, declare a manifest (`extension.json`), can register their own pages and admin settings, and hook into the AI editor form at defined locations. Bundled example: *Video Description* (embed YouTube / Vimeo / DailyMotion videos in an AI's description).
+- Social login support (Google, Facebook, LinkedIn, Twitter) via Socialite.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Tech stack
 
-## Laravel Sponsors
+| Layer | Technology |
+|---|---|
+| Backend | PHP 8.2, Laravel 10, Jetstream (Fortify, Sanctum) |
+| Frontend | Livewire 3, Blade, Tailwind CSS, Vite, Tiptap, ECharts |
+| AI | OpenAI API (`openai-php/client`): text, chat and image models; `yethee/tiktoken` for token counting |
+| Payments | Stripe |
+| Testing | Pest |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+---
 
-### Premium Partners
+## Architecture overview
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+```
+app/
+├── Actions/
+│   ├── AiNest.php          # Route registration (web + API), extension route loading
+│   ├── Installer.php       # First-run installer
+│   ├── Ai/                 # GenerateOpenAiText / Chat / Image (shared base: GenerateOpenAi)
+│   ├── Payments/           # PaymentInterface + Stripe implementation
+│   └── Commands/           # Token operations: invoices, gifts, starter tokens
+├── Livewire/               # UI components: Prompt, Workbook, Gallery, Admin, Checkout, ...
+├── Http/Controllers/Api/   # Public REST API
+├── Models/                 # Prompt, PromptResult, Workbook, UserToken, TokenInvoice, ...
+├── Observers/              # Side effects (e.g. paid invoice → credit tokens)
+└── Enums/                  # AI types, API access levels, extension hook locations, ...
+extensions/                 # Plugins (each with extension.json + config.json)
+```
 
-## Contributing
+Key design decisions:
+- **Livewire over a separate SPA.** It let one developer ship a reactive UI quickly while keeping all logic in PHP.
+- **Token ledger.** Balances change only through invoices and logged usage (`user_token_logs`), so every credit and debit is auditable.
+- **Payment abstraction.** The active gateway is resolved from configuration (`AINEST_PAYMENT_CHANNEL_INSTANCE`), keeping Stripe-specific code isolated.
+- **Extensions as first-class modules.** They are autoloaded under the `Extensions\` namespace, registered at boot, and can add routes, settings pages and form sections without touching core code.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## Getting started
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Requirements
+PHP 8.2+, Composer, Node.js 18+, MySQL/MariaDB (or another Laravel-supported database), an OpenAI API key and (optionally) a Stripe account.
 
-## Security Vulnerabilities
+### Installation
+```bash
+git clone https://github.com/putrasurya/ai-nest.git
+cd ai-nest
+composer install
+npm install && npm run build
+cp .env.example .env
+php artisan key:generate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Set your database credentials in `.env`, then open the app in the browser: the **web installer** runs automatically on first launch, creates the database schema and sets up the admin account.
+
+Main AINest settings in `.env` (they can also be changed later from the admin settings page):
+
+| Variable | Purpose |
+|---|---|
+| `AINEST_OPENAI_API_TOKEN` | OpenAI API key |
+| `AINEST_OPENAI_TEXT_MODEL` / `_CHAT_MODEL` / `_IMAGE_MODEL` | Models used per AI type |
+| `AINEST_PAYMENT_CHANNEL_PUBLIC_KEY` / `_SECRET_KEY` | Stripe keys |
+| `AINEST_CURRENCY_CODE`, `AINEST_CURRENCY_SYMBOL` | Pricing currency |
+| `AINEST_OTHER_NEW_USER_INITIAL_TOKEN` | Starter tokens for new users |
+| `AINEST_DEMO_MODE`, `AINEST_SETTINGS_LOCKED` | Demo / locked-settings modes |
+
+### Running tests
+```bash
+php artisan test
+```
+
+---
+
+## Status
+
+AINest is no longer actively maintained. The default OpenAI models reflect what was current in 2024 (`gpt-4`, `gpt-3.5-turbo`, `dall-e-2`); you can point them at newer models through the settings.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Released under the [MIT License](LICENSE).

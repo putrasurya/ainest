@@ -3,7 +3,7 @@
     "type": "project",
     "description": "The AI Generator For Everyone",
     "keywords": ["laravel", "framework"],
-    "license": "Proprietary",
+    "license": "MIT",
     "version": "1.1.4",
     "require": {
         "php": "^8.2",
