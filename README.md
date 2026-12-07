@@ -2,7 +2,7 @@
 
 AINest is a self-hosted SaaS platform where anyone can **build, share and use custom AI tools** without writing code. A user turns a prompt into a reusable "AI" with its own input form; other users discover it, run it, discuss it and save the results. The platform owner monetizes usage through a token-based billing system.
 
-I built AINest solo and sold it as a commercial product on CodeCanyon (v1.0 released December 2023, followed by four updates through v1.1.4 in 2024) before withdrawing it from the marketplace. It is published here as a portfolio project.
+I designed and built AINest solo between 2023 and 2024 (v1.0 in December 2023, followed by four updates through v1.1.4). It is published here as a portfolio project.
 
 > 📸 _Screenshots / demo video: coming soon_
 
