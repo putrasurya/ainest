@@ -4,7 +4,8 @@ AINest is a self-hosted SaaS platform where anyone can **build, share and use cu
 
 I designed and built AINest solo between 2023 and 2024 (v1.0 in December 2023, followed by four updates through v1.1.4). It is published here as a portfolio project.
 
-> 📸 _Screenshots / demo video: coming soon_
+![AINest Explore page](docs/screenshots/explore.png)
+<sub>Explore page after login (demo data).</sub>
 
 ---
 
